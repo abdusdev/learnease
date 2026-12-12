@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { createBrowserRouter, createRoutesFromElements, Outlet, Route, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, createRoutesFromElements, Navigate, Outlet, Route, RouterProvider } from 'react-router-dom';
 import RouteEffects from './RouteEffects.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import RouteContent from './RouteContent.jsx';
@@ -73,7 +73,8 @@ const router = createBrowserRouter(createRoutesFromElements(
         {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
         <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
         <Route path="/role" element={<ProtectedRoute><RouteContent><RolePage /></RouteContent></ProtectedRoute>} />
-        <Route path="/teach" element={<ProtectedRoute role="teacher"><RouteContent><TeachPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/teach" element={<Navigate to="/teacher" replace />} />
+        <Route path="/teacher" element={<ProtectedRoute role="teacher"><RouteContent><TeachPage /></RouteContent></ProtectedRoute>} />
         <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
         <Route path="/quiz/:courseId" element={<ProtectedRoute><RouteContent><CourseQuizPage /></RouteContent></ProtectedRoute>} />
         <Route path="/certificate/:courseId" element={<ProtectedRoute><RouteContent><CertificatePage /></RouteContent></ProtectedRoute>} />
