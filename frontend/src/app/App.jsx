@@ -22,6 +22,7 @@ import ProtectedRoute from '../components/layout/ProtectedRoute.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import UndoDeleteProvider from '../components/ui/UndoDeleteProvider.jsx';
 import ClassNotification from '../features/planner/components/Notification.jsx';
+import FirstTimeGuide from '../features/help/components/FirstTimeGuide.jsx';
 import Courselist from '../features/courses/components/CourseList.jsx';
 const CoursePage = lazy(() => import('../features/courses/pages/CoursePage.jsx'));
 const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningPage.jsx'));
@@ -38,6 +39,7 @@ function AppLayout() {
       <a href="#main-content" className="skip-link">Skip to content</a>
       <RouteEffects />
       <Navbar />
+      <FirstTimeGuide />
    
       <Outlet />
       <Footer />

@@ -112,3 +112,5 @@ Text size (#41): Customizability is shown by the footer's persisted A−/A/A+ gr
 Clerk/footer (#42): Consistency and memorability use the same primary/surface/field tokens in account UI and auth pages, with matching navbar/footer wording and destinations.
 
 Reminders (#47): Dialogue initiative and customizability use explicit Turn on/off controls, scoped saved preferences, permission recovery and visible open-app delivery limits.
+
+Guide/help (#52): Learnability and intuitiveness use three short steps, labelled Back/Next/Skip controls, account-menu reopening and concrete field hints; About describes the working flow.

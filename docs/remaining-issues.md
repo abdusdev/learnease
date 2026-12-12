@@ -49,3 +49,11 @@ The existing Notification component is now one account-scoped scheduler outside 
 How to test: open Timetable and confirm no browser permission prompt. Press Turn on reminders; accept; create a slot 11 minutes from the current local time and keep the app open. Navigate to another page; verify one alert at ten minutes before start. Two slots at the same time each alert once. Edit/delete the slot before its reminder and verify stale alerts are absent; Undo keeps the slot eligible. Turn reminders off and check no alert occurs. Refresh to verify the setting and no duplicate alert. Test denied/unsupported permission, blocked storage, failed slot load with Retry and account switching. Browser automation uses an isolated notification fixture, not claimed OS notification delivery. Closes #47.
 
 #47 validation: frontend lint/build and 63 frontend tests passed. Backend unchanged.
+
+## #52 — First-time guide and help
+
+The shared dialog shows a three-step guide once per signed-in user/browser on Home. A first-time deep link is left uninterrupted; the guide waits for Home. Skip/Escape dismisses, Back/Next navigates, Done closes, and the account menu reopens it anywhere. Being shown is saved immediately, so refresh does not force it again. Blocked storage gives a visit-only note. About now explains the actual learning/planning/teacher flow and browser-local progress instead of unsupported study/research claims. Complex lesson fields have short examples/hints; existing planner date/course hints are retained.
+
+How to test: use a fresh browser account on Home; complete all three steps using keyboard and Back. Reload and check the guide stays closed. Reopen Quick guide from the account menu and use Skip/Escape; verify focus returns. Start from a lesson deep link with a fresh guide key and verify it waits for Home. Switch accounts; each gets its own guide. Block storage and check the note. Read About and follow Browse courses. Closes #52.
+
+#52 validation: frontend lint/build and 63 frontend tests passed. Backend unchanged.
