@@ -1,13 +1,9 @@
-import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import SyllabusList from "../../courses/components/SyllabusList.jsx";
-
+import { useId, useState } from 'react';
+import { Box, Title } from '@mantine/core';
+import { ChevronDown } from 'lucide-react';
+import Button from '../../../components/ui/Button.jsx';
+import SyllabusList from '../../courses/components/SyllabusList.jsx';
 export default function PlayerSyllabus({ course, lectureId, completedLectureIds }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const contentId = useId();
-  return <aside aria-label="Course chapters" className="min-w-0 lg:sticky lg:top-24">
-    <h2 className="mb-4 hidden text-2xl font-bold lg:block">Course chapters</h2>
-    <button type="button" aria-expanded={mobileOpen} aria-controls={contentId} onClick={() => setMobileOpen(!mobileOpen)} className="mb-3 flex min-h-11 w-full items-center justify-between gap-2 rounded-control border border-outline bg-surface px-4 py-3 text-left font-semibold lg:hidden">Course chapters <ChevronDown aria-hidden="true" className={mobileOpen ? "rotate-180" : ""} /></button>
-    <div id={contentId} className={`${mobileOpen ? "block" : "hidden"} lg:block lg:max-h-[calc(100dvh-12rem)] lg:overflow-y-auto`}><SyllabusList key={course.id} course={course} currentLessonId={lectureId} completedLectureIds={completedLectureIds} player /></div>
-  </aside>;
+  const [open, setOpen] = useState(false); const id = useId();
+  return <Box component="aside" aria-label="Course chapters" style={{ position: 'sticky', top: 88 }}><Title order={2} mb="md" visibleFrom="lg">Course chapters</Title><Box hiddenFrom="lg" mb="sm"><Button fullWidth variant="secondary" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} rightSection={<ChevronDown size={18} aria-hidden="true" />}>Course chapters</Button></Box><Box id={id} display={{ base: open ? 'block' : 'none', lg: 'block' }}><SyllabusList key={course.id} course={course} currentLessonId={lectureId} completedLectureIds={completedLectureIds} player /></Box></Box>;
 }

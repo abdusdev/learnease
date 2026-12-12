@@ -5,7 +5,7 @@ Base: `d708026` from latest main, including the reminder refresh and pending Lea
 ## Delivery
 
 1. Theme, shell and dashboards — implemented. Mantine core/hooks **9.9.1**, pinned to the latest verified React 19.2-compatible registry release. CSS order is Tailwind theme/base → Mantine layer → app components → utilities. One theme owns palette/type/spacing/radius and supplies CSS variables/Clerk appearance. AppShell supplies the desktop sidebar, a focus-trapped mobile drawer and a slim title bar. Public visitors retain a simple header/landing. The student dashboard derives resume/progress, deadlines, today's slots and streak; the teacher dashboard lists only their real published records and can switch to the student view. No invented enrolment numbers/statistics.
-2. Courses and learning — pending.
+2. Courses and learning — implemented. Course rows replace image-card grids; course details group the outline and a single next-step panel (above details on mobile). My Learning uses progress rows and course menus; player uses a video workspace and persistent chapter outline; quizzes use native labelled radio options and divider-based answer reviews; certificate screen and one-page landscape printing are rebuilt.
 3. Planner — pending.
 4. Teach, auth, help and remaining pages — pending.
 5. Remove unused UI/styles and final review — pending.
@@ -23,3 +23,7 @@ Step 1: frontend lint/build passed; 67 frontend tests and 10 backend tests passe
 - The existing Planner URLs/query tabs remain canonical so deep links and preserved drafts keep working.
 - React Toastify remains the single toast system; Mantine supplies controls/dialogs, not a second notification system.
 - Mantine style-layer reference: https://mantine.dev/styles/mantine-styles/ . AppShell reference: https://mantine.dev/core/app-shell/ .
+
+Closes #72.
+
+Step 2: lint/build and 67 frontend tests passed. Browser checks exercised filtering, enrolment, completion, C shortcut/help, a fully graded quiz/results, issuance and every learning route at both widths. Print produced one landscape PDF page with no sidebar/header. Mobile layout checks wait for responsive offsets to settle. No production writes.

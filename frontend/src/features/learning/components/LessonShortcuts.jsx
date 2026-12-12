@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Group, Kbd, Stack, Switch, Text } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../../components/ui/Button.jsx';
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx';
@@ -30,11 +31,5 @@ export default function LessonShortcuts({ userId, course, lectureId, completed, 
     try { localStorage.setItem(shortcutKey(userId), value ? 'on' : 'off'); setNotice(''); }
     catch { setNotice('Changed for this visit. Your browser could not save this setting.'); }
   }
-  return <><Button variant="secondary" className="mt-4" onClick={() => setOpen(true)}>Shortcuts</Button>
-    <ConfirmDialog open={open} title="Lesson shortcuts" description="Use these keys on the lesson page, outside the video and other controls. Keys do nothing while you type or a menu is open." confirmLabel="Done" cancelLabel={null} confirmVariant="primary" onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)}>
-      <ul className="mb-4 space-y-2"><li><kbd>N</kbd> — Next lesson</li><li><kbd>P</kbd> — Previous lesson</li><li><kbd>C</kbd> — Mark complete</li></ul>
-      <p className="mb-4 text-muted">At the first or last lesson, only available lessons can be opened. C keeps a completed lesson complete. Use the completion button to undo.</p>
-      <label className="mb-4 flex min-h-11 items-center gap-3"><input type="checkbox" className="h-6 w-6 shrink-0" checked={enabled} onChange={event => toggle(event.target.checked)} />Enable lesson shortcuts</label>
-      {notice && <p role="status" className="mb-4">{notice}</p>}
-    </ConfirmDialog></>;
+  return <><Button variant="subtle" onClick={() => setOpen(true)}>Shortcuts</Button><ConfirmDialog open={open} title="Lesson shortcuts" description="Use these keys outside the video and other controls. They do nothing while you type or a menu is open." confirmLabel="Done" cancelLabel={null} confirmVariant="primary" onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)}><Stack gap="md">{[['N', 'Next lesson'], ['P', 'Previous lesson'], ['C', 'Mark complete']].map(([key, label]) => <Group key={key} justify="space-between"><Text>{label}</Text><Kbd>{key}</Kbd></Group>)}<Text size="sm" c="dimmed">Only available lessons open. C keeps a completed lesson complete; use the completion button to undo.</Text><Switch checked={enabled} onChange={event => toggle(event.currentTarget.checked)} label="Enable lesson shortcuts" styles={{ root: { minHeight: 44, display: 'flex', alignItems: 'center' }, label: { cursor: 'pointer' } }} />{notice && <Text role="status" size="sm">{notice}</Text>}</Stack></ConfirmDialog></>;
 }

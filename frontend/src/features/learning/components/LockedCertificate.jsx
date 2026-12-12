@@ -1,29 +1,12 @@
-import { CheckCircle2, LockKeyhole } from "lucide-react";
-import Button from "../../../components/ui/Button.jsx";
-import Card from "../../../components/ui/Card.jsx";
-import { certificateStatus, nextLecture } from "../../../lib/learningStore.js";
-import { courseQuizPath, hasCourseQuiz, lessonPlayerPath } from "../../../lib/learningNavigation.js";
-import { QUIZ_PASS_PERCENT } from "../../../lib/learningRules.js";
-
+import { Group, Paper, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { CheckCircle2, CircleDashed, LockKeyhole } from 'lucide-react';
+import Button from '../../../components/ui/Button.jsx';
+import { certificateStatus, nextLecture } from '../../../lib/learningStore.js';
+import { courseQuizPath, hasCourseQuiz, lessonPlayerPath } from '../../../lib/learningNavigation.js';
+import { QUIZ_PASS_PERCENT } from '../../../lib/learningRules.js';
 export default function LockedCertificate({ course, record }) {
-  const status = certificateStatus(course, record);
-  const next = nextLecture(course, record);
-  const coursePath = `/course-page/${encodeURIComponent(course.id)}`;
-  return <Card className="space-y-6" aria-labelledby="certificate-locked-title">
-    <h2 id="certificate-locked-title" className="flex items-center gap-2 text-2xl font-bold"><LockKeyhole aria-hidden="true" />Certificate locked</h2>
-    <p className="text-muted">Complete these requirements to unlock your course certificate.</p>
-    {!status.enrolled && <section className="space-y-3"><h3 className="font-semibold">Enrol in this course</h3><p className="text-muted">Enrol first to save your lessons and quiz result for this account.</p><Button to={coursePath}>Enrol in course</Button></section>}
-    <section className="space-y-3 border-t border-outline pt-5">
-      <h3 className="flex items-center gap-2 font-semibold">{status.lessonsComplete && <CheckCircle2 size={20} aria-hidden="true" />}{status.lessonsComplete ? "All lessons complete" : "Complete all lessons"}</h3>
-      {status.total > 0 ? <p className="text-muted">{status.remaining} {status.remaining === 1 ? "lesson" : "lessons"} left — {status.completed} of {status.total} complete.</p> : <p className="text-muted">This course has no lessons available yet. View the course or choose another course.</p>}
-      {status.enrolled && status.remaining > 0 && next && <Button to={lessonPlayerPath(course.id, next.lectureId)}>Finish lessons</Button>}
-      {status.total === 0 && <Button to={coursePath} variant="secondary">View course</Button>}
-    </section>
-    <section className="space-y-3 border-t border-outline pt-5">
-      <h3 className="flex items-center gap-2 font-semibold">{status.quizPassed && <CheckCircle2 size={20} aria-hidden="true" />}{status.quizPassed ? "Quiz passed" : "Pass the quiz"}</h3>
-      <p className="text-muted">{record?.quizBest == null ? "No saved quiz score yet." : `Best saved score: ${record.quizBest}%.`} The pass mark is {QUIZ_PASS_PERCENT}%.</p>
-      {status.enrolled && !status.quizPassed && (hasCourseQuiz(course.id) ? <Button to={courseQuizPath(course.id)}>Pass the quiz</Button> : <><p className="text-muted">No quiz has been published for this course. Your lesson progress is still saved.</p><Button to={coursePath} variant="secondary">View course</Button></>)}
-    </section>
-    <div className="flex flex-wrap gap-3 border-t border-outline pt-5"><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
-  </Card>;
+  const status = certificateStatus(course, record), next = nextLecture(course, record), path = `/course-page/${encodeURIComponent(course.id)}`;
+  const requirements = [{ title: 'Enrol in this course', done: status.enrolled, copy: status.enrolled ? 'Your enrolment is saved.' : 'Enrol to save your lessons and quiz score.' }, { title: 'Complete all lessons', done: status.lessonsComplete, copy: status.total ? `${status.remaining} lessons left · ${status.completed} of ${status.total} complete.` : 'No lessons are available yet.' }, { title: 'Pass the quiz', done: status.quizPassed, copy: `${record?.quizBest == null ? 'No saved quiz score.' : `Best score: ${record.quizBest}%.`} Pass mark: ${QUIZ_PASS_PERCENT}%.` }];
+  const primary = !status.enrolled ? { path, label: 'Enrol in course' } : status.remaining > 0 && next ? { path: lessonPlayerPath(course.id, next.lectureId), label: 'Finish lessons' } : !status.quizPassed && hasCourseQuiz(course.id) ? { path: courseQuizPath(course.id), label: 'Pass the quiz' } : { path, label: 'Back to course' };
+  return <Paper><Stack gap="lg"><Group gap="sm"><ThemeIcon variant="light" size={44}><LockKeyhole size={22} aria-hidden="true" /></ThemeIcon><Title order={2}>Certificate locked</Title></Group><Text c="dimmed">Your certificate will unlock when these requirements are met.</Text><Stack gap={0}>{requirements.map(item => <Group key={item.title} align="flex-start" wrap="nowrap" py="md" style={{ borderBottom: '1px solid var(--le-border)' }}>{item.done ? <CheckCircle2 size={22} aria-hidden="true" /> : <CircleDashed size={22} aria-hidden="true" />}<div><Text fw={600}>{item.title} {item.done && '— Done'}</Text><Text size="sm" c="dimmed">{item.copy}</Text></div></Group>)}</Stack>{!hasCourseQuiz(course.id) && <Text size="sm" c="dimmed">No quiz has been published for this course. Your lesson progress is still saved.</Text>}<Group><Button to={primary.path}>{primary.label}</Button><Button to="/my-learning" variant="secondary">My Learning</Button></Group></Stack></Paper>;
 }

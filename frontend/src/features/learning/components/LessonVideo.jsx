@@ -1,26 +1,13 @@
-import { useEffect, useState } from "react";
-import { ExternalLink } from "lucide-react";
-import Button from "../../../components/ui/Button.jsx";
-import ErrorState from "../../../components/ui/ErrorState.jsx";
-import { lessonVideo } from "../lib/lessonVideo.js";
-
+import { useEffect, useState } from 'react';
+import { Anchor, AspectRatio, Box, Group, Text } from '@mantine/core';
+import { ExternalLink, RotateCw } from 'lucide-react';
+import Button from '../../../components/ui/Button.jsx';
+import ErrorState from '../../../components/ui/ErrorState.jsx';
+import { lessonVideo } from '../lib/lessonVideo.js';
 export default function LessonVideo({ lesson, courseTitle }) {
-  const video = lessonVideo(lesson, courseTitle);
-  const [status, setStatus] = useState("loading");
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (!video.embed || status !== "loading") return;
-    const timeout = setTimeout(() => setStatus("failed"), 12000);
-    return () => clearTimeout(timeout);
-  }, [video.embed, status, attempt]);
-
-  return <section aria-label="Lesson video" className="min-w-0 space-y-4">
-    {video.embed && status !== "failed" ? <div className="relative aspect-video overflow-hidden rounded-panel border border-outline bg-black">
-      {status === "loading" && <p role="status" className="absolute inset-0 flex items-center justify-center bg-surface p-4 text-center">Loading lesson video…</p>}
-      <iframe key={attempt} src={video.embed} title={`${lesson.lectureTitle} — YouTube video`} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setStatus("ready")} onError={() => setStatus("failed")} className="absolute inset-0 h-full w-full" />
-    </div> : video.embed ? <ErrorState message="The video could not be loaded. Check your connection, retry, or open it on YouTube." retryLabel="Retry video" onRetry={() => { setAttempt(attempt + 1); setStatus("loading"); }} />
-      : <div role="status" className="rounded-panel border border-outline bg-surface p-6"><h2 className="mb-2 text-xl font-semibold">Video link unavailable</h2><p className="text-muted">This lesson has no usable video link. Open on YouTube to search for this lesson, or choose another lesson.</p></div>}
-    <div className="space-y-2"><a href={video.external} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded text-primary underline">Open on YouTube <ExternalLink size={18} aria-hidden="true" /><span className="sr-only">{video.isSearch ? ": search for this lesson" : `: ${lesson.lectureTitle}`} (new tab)</span></a><p className="text-sm text-muted">{video.isSearch ? "Opens YouTube search; the original lesson link needs to be corrected." : "If the video is unavailable or cannot play here, open it on YouTube. Playback starts only when you choose Play."}</p></div>
-    {video.embed && status === "ready" && <Button variant="secondary" onClick={() => { setAttempt(attempt + 1); setStatus("loading"); }}>Reload video</Button>}
-  </section>;
+  const video = lessonVideo(lesson, courseTitle); const [status, setStatus] = useState('loading'); const [attempt, setAttempt] = useState(0);
+  useEffect(() => { if (!video.embed || status !== 'loading') return; const timer = setTimeout(() => setStatus('failed'), 12000); return () => clearTimeout(timer); }, [video.embed, status, attempt]);
+  function retry() { setAttempt(value => value + 1); setStatus('loading'); }
+  return <Box component="section" aria-label="Lesson video">{video.embed && status !== 'failed' ? <AspectRatio ratio={16 / 9} style={{ overflow: 'hidden', borderRadius: 'var(--mantine-radius-md)', background: 'var(--le-ink)' }}>{status === 'loading' && <Text role="status" p="lg" c="white">Loading lesson video…</Text>}<iframe key={attempt} src={video.embed} title={`${lesson.lectureTitle} — YouTube video`} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setStatus('ready')} onError={() => setStatus('failed')} style={{ border: 0 }} /></AspectRatio> : video.embed ? <ErrorState message="The video could not be loaded. Retry or open it on YouTube." onRetry={retry} retryLabel="Retry video" /> : <ErrorState message="This lesson has no usable video link. Search for it on YouTube or choose another lesson." />}
+    <Group justify="space-between" mt="sm" gap="sm"><Anchor href={video.external} target="_blank" rel="noopener noreferrer" size="sm" style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 6 }}>Open on YouTube<ExternalLink size={15} aria-hidden="true" /><span className="sr-only">{video.isSearch ? ': search for this lesson' : `: ${lesson.lectureTitle}`} (new tab)</span></Anchor>{video.embed && status === 'ready' && <Button variant="subtle" onClick={retry} leftSection={<RotateCw size={16} aria-hidden="true" />}>Reload video</Button>}</Group><Text size="sm" c="dimmed">{video.isSearch ? 'The original link needs to be corrected. Opens YouTube search.' : 'Playback starts when you choose Play. If it cannot play here, use YouTube.'}</Text></Box>;
 }

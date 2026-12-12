@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Text } from "@mantine/core";
 import { toast } from "react-toastify";
 import QuizAttempt from "./QuizAttempt.jsx";
 import QuizResults from "./QuizResults.jsx";
@@ -31,5 +32,5 @@ export default function QuizSession({ course, questions, learning }) {
     });
   };
   if (attempt) return <QuizResults course={course} questions={questions} record={record} {...attempt} onSave={() => save(attempt.result)} onRetry={retry} />;
-  return <>{record.quizBest !== null && <p className="mb-6 font-semibold">Best saved score: {record.quizBest}%</p>}<QuizAttempt questions={questions} userId={learning.userId} courseId={course.id} onSubmit={submit} /></>;
+  return <>{record.quizBest !== null && <Text mb="lg" fw={550}>Best saved score: {record.quizBest}%</Text>}<QuizAttempt questions={questions} userId={learning.userId} courseId={course.id} onSubmit={submit} /></>;
 }

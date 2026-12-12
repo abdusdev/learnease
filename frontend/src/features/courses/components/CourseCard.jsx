@@ -1,25 +1,10 @@
-import { useId, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, GraduationCap } from "lucide-react";
-import Badge from "../../../components/ui/Badge.jsx";
-
-export default function CourseCard({ course, catalogueSearch = "", to, actionLabel, children, headingLevel = 3 }) {
-  const Heading = headingLevel === 2 ? "h2" : "h3";
-  const titleId = useId();
-  const [failedImage, setFailedImage] = useState(null);
-  const image = course.img || course.image;
-  const lessonCount = (course.courseContent || []).reduce((total, chapter) => total + (chapter.chapterContent?.length || 0), 0);
-  return <Link to={to || `/course-page/${course.id}`} state={{ catalogueSearch }} className="group block h-full min-w-0 overflow-hidden rounded-panel border border-outline bg-surface shadow-md transition hover:border-outline hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-300">
-    {image && failedImage !== image
-      ? <img src={image} alt={`${course.courseTitle} course`} loading="lazy" onError={() => setFailedImage(image)} className="h-44 w-full object-cover" />
-      : <div role="img" aria-label={`${course.courseTitle} image unavailable`} className="flex h-44 items-center justify-center bg-surface"><BookOpen size={40} aria-hidden="true" /></div>}
-    <div className="space-y-3 p-page">
-      <Heading id={titleId} className="text-xl font-semibold text-ink group-hover:underline">{course.courseTitle}</Heading>
-      <Badge icon={GraduationCap}>{course.level}</Badge>
-      <p className="text-sm text-muted">{lessonCount} {lessonCount === 1 ? "lesson" : "lessons"} · Free</p>
-      <p className="text-sm leading-relaxed text-muted">{course.shortDescription}</p>
-      {children}
-      {actionLabel && <span className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline">{actionLabel}<ArrowRight size={18} aria-hidden="true" /></span>}
-    </div>
-  </Link>;
+import { useState } from 'react';
+import { Anchor, Avatar, Box, Group, Stack, Text, Title } from '@mantine/core';
+import { Link } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
+import Button from '../../../components/ui/Button.jsx';
+export default function CourseCard({ course, catalogueSearch = '', to, actionLabel, children, headingLevel = 3 }) {
+  const [failed, setFailed] = useState(false); const image = course.img || course.image;
+  const count = (course.courseContent || []).reduce((total, chapter) => total + (chapter.chapterContent?.length || 0), 0);
+  return <Box component="article" py="lg" style={{ borderBottom: '1px solid var(--le-border)', minWidth: 0 }}><Group align="flex-start" gap="md" wrap="nowrap"><Avatar src={!failed ? image : null} onError={() => setFailed(true)} alt={`${course.courseTitle} course`} size={56} radius="md" color="brand" variant="light"><BookOpen size={24} aria-hidden="true" /></Avatar><Stack gap={6} style={{ flex: 1, minWidth: 0 }}><Title order={headingLevel}><Anchor component={Link} to={`/course-page/${course.id}`} state={{ catalogueSearch }} fw={600} c="var(--le-ink)">{course.courseTitle}</Anchor></Title><Text size="sm" c="dimmed">{course.category} · {course.level} · {count} {count === 1 ? 'lesson' : 'lessons'} · Free</Text><Text size="sm" c="dimmed" maw={700}>{course.shortDescription}</Text>{children}{actionLabel && <Group mt="sm"><Button to={to || `/course-page/${course.id}`} variant="secondary">{actionLabel}</Button></Group>}</Stack></Group></Box>;
 }
