@@ -1,46 +1,13 @@
-import { Link } from "react-router-dom";
 import { useCourses } from "../../../hooks/useCourses.js";
+import PageHeader from "../../../components/ui/PageHeader.jsx";
+import CourseCard from "./CourseCard.jsx";
 import CourseSyncStatus from "./CourseSyncStatus.jsx";
 
-function Courselist() {
-  const { courses: data, loading, error, retry } = useCourses();
-
-  return (
-    <>
-      <div className='mt-[100px]'>
-        <p className=' font-bold text-white text-4xl text-center underline'>Course List</p>
-      </div>
-
-      <div className="p-6 max-w-7xl mx-auto mt-[20px] md:mt-[30px] lg:mt-[40px] mb-[15px] lg:mb-[30px]">
-        <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
-      {/* Courses Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
-          {data.map((item, index) => (
-            <Link 
-              key={index} 
-              to={`/course-page/${item.id}`} // yahan slug ya id use karo
-              className="border border-gray-300 rounded-xl w-full max-w-sm shadow-md bg-white text-slate-900 hover:shadow-lg transition-shadow duration-300"
-            >
-              {/* Image Section */}
-              <div>
-                <img
-                  className="rounded-t-xl w-full h-44 object-cover"
-                  src={item.img}
-                  alt={item.courseTitle}
-                />
-              </div>
-
-              {/* Content Section */}
-              <div className="flex flex-col gap-3 p-4">
-                <p className="font-semibold text-lg text-gray-800 h-[50px]">{item.courseTitle}</p>
-                <p className="font-bold text-lg">Free</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </>
-  );
+export default function CourseList() {
+  const { courses, loading, error, retry } = useCourses();
+  return <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6">
+    <PageHeader title="Courses" description="Choose a free coding path and explore its lessons." />
+    <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{courses.map((course) => <CourseCard key={course.id} course={course} />)}</div>
+  </main>;
 }
-
-export default Courselist;

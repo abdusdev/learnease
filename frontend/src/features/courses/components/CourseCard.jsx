@@ -1,56 +1,22 @@
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import { useCourses } from "../../../hooks/useCourses.js";
-import CourseSyncStatus from "./CourseSyncStatus.jsx";
+import { BookOpen, GraduationCap } from "lucide-react";
+import Badge from "../../../components/ui/Badge.jsx";
 
-function Coursecard() {
-  const { courses: data, loading, error, retry } = useCourses();
-
-  return (
-    <div className="p-6 max-w-7xl mx-auto mt-[20px] md:mt-[30px] lg:mt-[40px] mb-[15px] lg:mb-[30px]">
-        <p className='font-bold text-white text-center text-4xl mb-14 underline '>Course Section</p>
-      <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
-      {/* Courses Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
-      
-        {data.slice(-4).map((item, index) => (
-          <Link
-            key={index} 
-              to={`/course-page/${item.id}`} // yahan slug ya id use karo
-              className="border border-gray-300 rounded-xl w-full max-w-sm shadow-md bg-white text-slate-900 hover:shadow-lg transition-shadow duration-300"
-          >
-            {/* Image Section */}
-            <div>
-              <img
-                className="rounded-t-xl w-full h-44 object-cover"
-                src={item.img}
-                alt={item.courseTitle}
-              />
-            </div>
-
-            {/* Content Section */}
-            <div className="flex flex-col gap-3 p-4">
-              <p className="font-semibold text-lg text-gray-800 h-[50px]">{item.courseTitle}</p>
-              <p className="font-bold text-lg">Free</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {/* Button Section */}
-      <Link to="/courselist">
-      <div className="flex justify-center mt-10">
-        <button
-          className="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-lg 
-          hover:bg-blue-600 hover:text-white transition-all duration-300 font-medium"
-        >
-          Search All Courses
-        </button>
-      </div>
-      </Link>
-      
-
+export default function CourseCard({ course, catalogueSearch = "" }) {
+  const titleId = useId();
+  const [failedImage, setFailedImage] = useState(null);
+  const image = course.img || course.image;
+  const lessonCount = (course.courseContent || []).reduce((total, chapter) => total + (chapter.chapterContent?.length || 0), 0);
+  return <Link to={`/course-page/${course.id}`} state={{ catalogueSearch }} aria-labelledby={titleId} className="group block h-full min-w-0 overflow-hidden rounded-panel border border-slate-600 bg-surface shadow-md transition hover:border-blue-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-blue-300">
+    {image && failedImage !== image
+      ? <img src={image} alt={`${course.courseTitle} course`} loading="lazy" onError={() => setFailedImage(image)} className="h-44 w-full object-cover" />
+      : <div role="img" aria-label={`${course.courseTitle} image unavailable`} className="flex h-44 items-center justify-center bg-slate-800"><BookOpen size={40} aria-hidden="true" /></div>}
+    <div className="space-y-3 p-page">
+      <h3 id={titleId} className="text-xl font-semibold text-white group-hover:underline">{course.courseTitle}</h3>
+      <Badge icon={GraduationCap}>{course.level}</Badge>
+      <p className="text-sm text-muted">{lessonCount} {lessonCount === 1 ? "lesson" : "lessons"} · Free</p>
+      <p className="text-sm leading-relaxed text-muted">{course.shortDescription}</p>
     </div>
-  );
+  </Link>;
 }
-
-export default Coursecard;
