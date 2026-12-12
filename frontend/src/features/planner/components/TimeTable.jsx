@@ -1,4 +1,6 @@
 import Button from "../../../components/ui/Button.jsx";
+import { useMemo } from "react";
+import { sortStudySlots } from "../lib/studySlots.js";
 import Card from "../../../components/ui/Card.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { formatTime12h } from "../lib/display.js";
@@ -9,6 +11,7 @@ import {
 } from "@tanstack/react-table";
 
 const TimeTable = ({ data, onDelete, onEdit }) => {
+  const sorted = useMemo(() => sortStudySlots(data), [data]);
 
   const columns = [
     { accessorKey: "subject", header: "Subject" },
@@ -35,7 +38,7 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
   ];
 
   const table = useReactTable({
-    data,
+    data: sorted,
     columns,
     getRowId: (row) => row._id,
     getCoreRowModel: getCoreRowModel(),
