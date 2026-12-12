@@ -1,109 +1,35 @@
-import PageHeader from "../../../components/ui/PageHeader.jsx";
-import { getTimetable, updateTimetableEntry, addTimetableEntry, deleteTimetableEntry } from "../../../services/timetable.service.js";
-import { useState, useEffect } from "react";
-import SubjectForm from "../components/SubjectForm.jsx";
-import TimeTable from "../components/TimeTable.jsx";
+import { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { toast } from "react-toastify";
-
-
-const TimeTablePage = () => {
-  const { user } = useUser();
-  const [subjects, setSubjects] = useState([]);
+import { getTimetable, updateTimetableEntry, addTimetableEntry, deleteTimetableEntry } from "../../../services/timetable.service.js";
+import { readRecord, requestError } from "../../../lib/api.js";
+import useRemoteList from "../../../hooks/useRemoteList.js";
+import PageHeader from "../../../components/ui/PageHeader.jsx";
+import ListFeedback from "../../../components/ui/ListFeedback.jsx";
+import SubjectForm from "../components/SubjectForm.jsx";
+import TimeTable from "../components/TimeTable.jsx";
+const FIELDS = ["_id", "subject", "day", "time"];
+function TimetableContent({ user }) {
+  const list = useRemoteList(getTimetable, user?.id, FIELDS);
   const [editId, setEditId] = useState(null);
-
-
-  //  Load only logged-in user's data
-  useEffect(() => {
-    if (!user) return;
-
-    getTimetable(user.id)
-      .then(res => res.json())
-      .then(data => setSubjects(data))
-      .catch(err => console.log(err));
-  }, [user]);
-
-
-  //  Add or Update
-  const addSubject = async (entry) => {
+  const save = async (values) => {
     try {
-    if (editId !== null) {
-      // UPDATE
-      const id = editId;
-
-      const res = await updateTimetableEntry(id, {
-          subject: entry.subject,
-          day: entry.day,
-          time: entry.time,
-          userId: user.id,
-        });
-
-      if (!res.ok) throw new Error("Save failed");
-      const updatedRecord = await res.json();
-
-      setSubjects((previous) => previous.map((item) => item._id === id ? updatedRecord : item));
-
+      const response = editId ? await updateTimetableEntry(editId, { ...values, userId: user.id }) : await addTimetableEntry({ ...values, userId: user.id });
+      const record = await readRecord(response, FIELDS);
+      list.setData((previous) => editId ? previous.map((item) => item._id === editId ? record : item) : [...previous, record]);
       setEditId(null);
-    } else {
-      // ADD NEW
-      const res = await addTimetableEntry({
-          subject: entry.subject,
-          day: entry.day,
-          time: entry.time,
-          userId: user.id,
-        });
-
-      if (!res.ok) throw new Error("Save failed");
-      const newRecord = await res.json();
-      setSubjects(prev => [...prev, newRecord]);
-    }
-    toast.success(editId !== null ? "Study slot updated." : "Study slot added.");
-    return true;
-    } catch {
-      toast.error("Study slot could not be saved. Try again.");
-      return false;
-    }
-  };
-
-
-  //  Delete
-  const handleDelete = async (id) => {
-
-    try {
-      const res = await deleteTimetableEntry(id);
-      if (!res.ok) throw new Error("Delete failed");
-      setSubjects(prev => prev.filter((item) => item._id !== id));
-      if (editId === id) setEditId(null);
-      toast.success("Study slot deleted.");
+      toast.success(editId ? "Study slot updated." : "Study slot added.");
       return true;
-    } catch {
-      toast.error("Study slot could not be deleted. Try again.");
-      return false;
-    }
+    } catch (error) { toast.error(requestError(error, "Study slot could not be saved. Try again.")); return false; }
   };
-
-
-  const handleEdit = (id) => setEditId(id);
-
-
-  return (
-    <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
-      <PageHeader title="Your Timetable" />
-
-      <SubjectForm
-        key={`${user?.id}:${editId || "new"}`}
-        onAdd={addSubject}
-        onCancel={() => setEditId(null)}
-        editData={subjects.find((item) => item._id === editId) || null}
-      />
-
-      <TimeTable
-        data={subjects}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
-    </div>
-  );
-};
-
-export default TimeTablePage;
+  const remove = async (id) => {
+    try { await deleteTimetableEntry(id); list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); toast.success("Study slot deleted."); return true; }
+    catch (error) { toast.error(requestError(error, "Study slot could not be deleted. Try again.")); return false; }
+  };
+  return <main className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
+    <PageHeader title="Your Timetable" />
+    <SubjectForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
+    <ListFeedback {...list} empty={!list.data.length} title="No study slots yet" description="Add a subject, weekday and time to plan your week.">{list.data.length > 0 && <TimeTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>
+  </main>;
+}
+export default function TimeTablePage() { const { user } = useUser(); return <TimetableContent key={user?.id} user={user} />; }

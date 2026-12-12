@@ -9,14 +9,9 @@ import useRecentCourse from "../../../hooks/useRecentCourse.js";
 import { getTimetable } from "../../../services/timetable.service.js";
 import { getAssignments } from "../../../services/assignment.service.js";
 import { nextDeadline, nextStudySlot } from "../lib/upcoming.js";
+import { readList } from "../../../lib/api.js";
 
 const formatDate = (date) => date.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-async function readList(response) {
-  if (!response.ok) throw new Error("Request failed");
-  const data = await response.json();
-  if (!Array.isArray(data)) throw new Error("Invalid response");
-  return data;
-}
 
 export default function UpcomingCard() {
   const { user } = useUser();
@@ -29,8 +24,9 @@ export default function UpcomingCard() {
   useEffect(() => {
     if (!userId) return;
     let active = true;
+    const controller = new AbortController();
     setPlanner((previous) => ({ ...previous, loading: true }));
-    Promise.allSettled([getAssignments(userId).then(readList), getTimetable(userId).then(readList)])
+    Promise.allSettled([getAssignments(userId, { signal: controller.signal }).then((response) => readList(response, ["_id", "assignmentName", "deadlineDate", "deadlineTime"])), getTimetable(userId, { signal: controller.signal }).then((response) => readList(response, ["_id", "subject", "day", "time"]))])
       .then(([assignments, timetable]) => {
         if (!active) return;
         setPlanner({
@@ -40,7 +36,7 @@ export default function UpcomingCard() {
           deadlineError: assignments.status === "rejected", slotError: timetable.status === "rejected",
         });
       });
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [userId, attempt]);
   return <div className="mx-auto max-w-7xl px-4 sm:px-6"><Card aria-labelledby="upcoming-title">
     <h2 id="upcoming-title" className="mb-4 text-2xl font-bold">Your next steps</h2>

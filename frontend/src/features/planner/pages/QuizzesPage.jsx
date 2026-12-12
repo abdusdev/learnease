@@ -1,69 +1,21 @@
-import PageHeader from "../../../components/ui/PageHeader.jsx";
-import { getQuizReminders } from "../../../services/quiz.service.js";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
+import { getQuizReminders } from "../../../services/quiz.service.js";
+import useRemoteList from "../../../hooks/useRemoteList.js";
+import PageHeader from "../../../components/ui/PageHeader.jsx";
+import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import QuizForm from "../components/QuizForm.jsx";
-import QuizzesTable from "../components/QuizTable.jsx";
-
-
-const QuizzesPage = () => {
-  const { user } = useUser();
-  const [quizzes, setQuizzes] = useState([]);
-  const [editData, setEditData] = useState(null);
-
-
-  // --- Step 2: Load all quizzes ---
-  useEffect(() => {
-    if (!user) return;
-    getQuizReminders(user.id)
-      .then((res) => res.json())
-      .then((data) => {
-        // Initialize "notified" flag for each quiz
-        const withNotified = data.map((q) => ({ ...q, notified: false }));
-        setQuizzes(withNotified);
-      })
-      .catch((err) => console.log(err));
-  }, [user]);
-
-  // --- Step 4: Add or Update Quiz ---
-  const handleAddOrUpdate = (quiz) => {
-    const index = quizzes.findIndex((q) => q._id === quiz._id);
-    if (index !== -1) {
-      const updatedList = [...quizzes];
-      updatedList[index] = { ...quiz, notified: false }; // reset notified if updated
-      setQuizzes(updatedList);
-    } else {
-      setQuizzes((prev) => [...prev, { ...quiz, notified: false }]);
-    }
-    setEditData(null);
-  };
-
-  const handleEdit = (quiz) => setEditData(quiz);
-
-  const handleDeleteSuccess = (id) => {
-    setQuizzes((prev) => prev.filter((q) => q._id !== id));
-    if (editData?._id === id) setEditData(null);
-  };
-
-  return (
-    <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
-      <PageHeader title="Your Reminders" />
-
-      <QuizForm
-        key={`${user?.id}:${editData?._id || "new"}`}
-        userId={user?.id}
-        onCancel={() => setEditData(null)}
-        editData={editData}
-        onSuccess={handleAddOrUpdate}
-      />
-
-      <QuizzesTable
-        data={quizzes}
-        onEdit={handleEdit}
-        onDeleteSuccess={handleDeleteSuccess}
-      />
-    </div>
-  );
-};
-
-export default QuizzesPage;
+import QuizTable from "../components/QuizTable.jsx";
+const FIELDS = ["_id", "quizName", "quizDate", "quizTime"];
+function ReminderContent({ user }) {
+  const list = useRemoteList(getQuizReminders, user?.id, FIELDS);
+  const [editId, setEditId] = useState(null);
+  const saved = (record) => { list.setData((previous) => previous.some((item) => item._id === record._id) ? previous.map((item) => item._id === record._id ? record : item) : [...previous, record]); setEditId(null); };
+  const removed = (id) => { list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); };
+  return <main className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
+    <PageHeader title="Your Reminders" />
+    <QuizForm key={editId || "new"} userId={user?.id} editData={list.data.find((item) => item._id === editId) || null} onSuccess={saved} onCancel={() => setEditId(null)} />
+    <ListFeedback {...list} empty={!list.data.length} title="No quiz reminders yet" description="Add a future quiz date and time to keep it here.">{list.data.length > 0 && <QuizTable data={list.data} onEdit={(record) => setEditId(record._id)} onDeleteSuccess={removed} />}</ListFeedback>
+  </main>;
+}
+export default function QuizzesPage() { const { user } = useUser(); return <ReminderContent key={user?.id} user={user} />; }

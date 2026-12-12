@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { validateSubject, validateAssignment, validateQuizReminder, validateRecommendation } from "./validation.js";
 import { validateFile, MAX_FILE_BYTES } from "../../uploads/lib/fileValidation.js";
+import { formatDateReadable, formatTime12h } from "./display.js";
 
 test("planner validation rejects whitespace, invalid weekdays/times and impossible or past local deadlines", () => {
   assert.ok(validateSubject({ subject: "   ", day: "Unknown", time: "25:00" }).subject);
@@ -14,6 +15,15 @@ test("planner validation rejects whitespace, invalid weekdays/times and impossib
   assert.ok(validateQuizReminder({ quizName: "Quiz", quizDate: "2026-12-11", quizTime: "12:00" }, now).quizTime);
   assert.ok(validateRecommendation({ subject: "   ", comment: " " }).comment);
   assert.deepEqual(validateRecommendation({ subject: "Loops", comment: "Trace each iteration." }), {});
+});
+
+test("planner display tolerates damaged date/time fields and retains stored calendar days", () => {
+  assert.equal(formatTime12h(undefined), "Time unavailable");
+  assert.equal(formatTime12h("broken"), "Time unavailable");
+  assert.equal(formatTime12h("13:05"), "1:05 PM");
+  assert.equal(formatDateReadable("2026-02-30"), "Date unavailable");
+  assert.equal(formatDateReadable(null), "Date unavailable");
+  assert.equal(formatDateReadable("2026-12-20T00:00:00Z"), "Dec 20, 2026");
 });
 
 test("file validation accepts supported nonempty study files and rejects type/size failures", () => {
