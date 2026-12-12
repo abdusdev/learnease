@@ -116,3 +116,5 @@ Reminders (#47): Dialogue initiative and customizability use explicit Turn on/of
 Guide/help (#52): Learnability and intuitiveness use three short steps, labelled Back/Next/Skip controls, account-menu reopening and concrete field hints; About describes the working flow.
 
 Leave course (#22): Recoverability and dialogue initiative use a named card disclosure, explicit confirmation and the same five-second Undo toast. Progress remains saved until expiry; storage failure retains it.
+
+Player shortcuts (#27): Efficiency and customizability use N/P/C accelerators, a visible Shortcuts explanation and a saved off switch; typing, controls, dialogs and video keyboard use are preserved.

@@ -31,6 +31,6 @@ export default function ConfirmDialog({ open, title, description, onConfirm, onC
     {children}
     {error && <p role="alert" className="mb-4 text-red-200">{error}</p>}
     {busy && <p role="status" className="mb-4 text-muted">{busyLabel}</p>}
-    <div className="flex flex-wrap gap-3"><Button autoFocus={!children} disabled={busy} onClick={onCancel}>{cancelLabel}</Button><Button variant={confirmVariant} disabled={busy} type={confirmForm ? "submit" : "button"} form={confirmForm} onClick={confirmForm ? undefined : onConfirm}>{confirmLabel}</Button></div>
+    <div className="flex flex-wrap gap-3">{cancelLabel !== null && <Button autoFocus={!children} disabled={busy} onClick={onCancel}>{cancelLabel}</Button>}<Button variant={confirmVariant} disabled={busy} type={confirmForm ? "submit" : "button"} form={confirmForm} onClick={confirmForm ? undefined : onConfirm}>{confirmLabel}</Button></div>
   </dialog>;
 }
