@@ -46,7 +46,7 @@ export default function SideCard({ data }) {
       {(learning.error || saveError) && <ErrorState message={learning.error || saveError} onRetry={() => { setSaveError(""); learning.retry(); }} retryLabel="Check browser storage again" />}
       <h2 className="text-lg font-semibold">Included in this course</h2>
       <ul className="list-inside list-disc space-y-2 text-sm text-muted"><li>{videoCount ? `${videoCount} YouTube lessons` : "Course outline"}</li><li>Topics grouped into chapters</li><li>Study at your own pace</li></ul>
-      <p className="text-sm text-muted">Videos open on YouTube in a new tab.</p>
+      <p className="text-sm text-muted">Enrolled students watch lessons here in LearnEase.</p>
     </div>
   </Card>;
 }
