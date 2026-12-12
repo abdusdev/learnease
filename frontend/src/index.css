@@ -15,7 +15,12 @@
 }
 
 body { margin: 0; background: var(--color-canvas); color: #f8fafc; }
-:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+/* Two contrasting bands stay visible on the white navigation and dark content. */
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+:where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin-block: 6rem; }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; box-shadow: none; }
+}
 .form-control { width: 100%; min-height: 44px; border: 1px solid var(--color-outline); border-radius: var(--radius-control); background: var(--color-field); color: #f8fafc; padding: .625rem .75rem; }
 .form-control::placeholder { color: var(--color-muted); }
 

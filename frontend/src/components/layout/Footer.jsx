@@ -48,7 +48,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Text */}
-      <div className="mt-6 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs">
+      <div className="mt-6 border-t border-gray-700 pt-4 text-center text-muted text-xs">
         &copy; {new Date().getFullYear()} LearnEase. All rights reserved.
       </div>
     </footer>
