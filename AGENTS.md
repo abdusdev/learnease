@@ -37,3 +37,8 @@ Teachers publish coding courses (lessons are YouTube links). Students enrol, wat
 
 ## Definition of done
 Acceptance criteria met, lint and build pass, works at 360px and 1280px widths, keyboard usable, states covered, and a short note added for the report if a new HCI principle was applied (also add it to `docs/hci-principles-map.md`).
+
+## Working with the existing code
+- Read docs/module-map.md before starting an issue. Extend existing modules; do not rewrite them unless the issue says so.
+- Closely related issues may share one branch and pull request, listing Closes #n for each.
+- Commit with the repository owner's git identity only. No co-author or tool attribution lines.
