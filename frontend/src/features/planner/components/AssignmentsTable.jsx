@@ -3,10 +3,31 @@ import Card from "../../../components/ui/Card.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { formatDateReadable, formatTime12h } from "../lib/display.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { useMemo } from "react";
+import { AlertTriangle, CalendarClock, Clock3, CircleHelp } from "lucide-react";
+import { assignmentStatus, sortAssignments } from "../lib/assignments.js";
+import usePlannerClock from "../hooks/usePlannerClock.js";
+
+const statuses = {
+  overdue: { icon: AlertTriangle, label: "Overdue", style: "text-red-200" },
+  today: { icon: Clock3, label: "Due today", style: "text-amber-200" },
+  upcoming: { icon: CalendarClock, label: "Upcoming", style: "text-muted" },
+  unavailable: { icon: CircleHelp, label: "Deadline unavailable", style: "text-muted" },
+};
 
 const AssignmentsTable = ({ data, onEdit, onDelete }) => {
-  const columns = [
+  const sorted = useMemo(() => sortAssignments(data), [data]);
+  const now = usePlannerClock();
+  const columns = useMemo(() => [
     { accessorKey: "assignmentName", header: "Assignment" },
+    {
+      id: "status", header: "Status",
+      cell: ({ row, table }) => {
+        const status = statuses[assignmentStatus(row.original, table.options.meta.now)];
+        const Icon = status.icon;
+        return <span className={`inline-flex items-center gap-2 font-semibold ${status.style}`}><Icon size={20} className="shrink-0" aria-hidden="true" />{status.label}</span>;
+      },
+    },
     { 
       accessorKey: "deadlineDate", 
       header: "Deadline Date",
@@ -26,13 +47,13 @@ const AssignmentsTable = ({ data, onEdit, onDelete }) => {
         </div>
       ),
     },
-  ];
+  ], [onEdit, onDelete]);
 
-  const table = useReactTable({ data, columns, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
+  const table = useReactTable({ data: sorted, columns, meta: { now }, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
 
   return (
     <Card as="div" className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[500px] border-collapse">
+      <table className="w-full min-w-[650px] border-collapse">
         <thead className="bg-gray-800 text-gray-400 text-sm uppercase tracking-wider">
           {table.getHeaderGroups().map(hg => (
             <tr key={hg.id}>

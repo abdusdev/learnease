@@ -78,3 +78,7 @@ Memorability and multi-threading: `frontend/src/features/planner/pages/PlannerPa
 ## Course-aware study slots (#44)
 
 Substitutivity and task migratability: Timetable now shows enrolled-course choices as well as an explicit Other/custom-subject path, through `frontend/src/features/planner/components/SubjectForm.jsx` and `EnrolledCourseField.jsx`. `lib/studySlots.js` within that feature calculates the Monday–Sunday/time order, so the learner does not sort rows manually. Existing custom subjects remain editable, Saturday/Sunday are supported, and Cancel restores the saved record. Empty, loading, storage/course-error and unavailable-course feedback support recovery; the existing backend subject field stores the title.
+
+## Assignment deadline evidence (#45)
+
+Observability and task conformance: `frontend/src/features/planner/components/AssignmentForm.jsx` offers an optional enrolled course while retaining the existing backend field via a visible `Course: Assignment` prefix. `AssignmentsTable.jsx` and `lib/assignments.js` sort saved deadlines and pair distinct icons with Overdue, Due today, Upcoming and Deadline unavailable text. Minute/focus updates keep the state current without a reload, and editing/cancelling preserves saved data. Existing custom names remain intact; validation prevents a course prefix from making an empty assignment valid. See [the current Planner evidence](planner-course-links.md) for screenshots, choices and exact checks.

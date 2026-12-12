@@ -19,3 +19,5 @@ All service requests use `lib/api.js`, built on `config.js`. `apiFetch` checks H
 Run `npm run lint`, `npm run build` and `node --test` in `frontend/`. Backend regression contracts remain `node --test tests/api-contract.test.js` in `backend/`.
 
 Since #44, Timetable offers enrolled course titles plus Other/custom subject, accepts all seven days and orders saved slots Monday–Sunday then time. This extends the original recurring-slot choice without changing its payload or adding course ids to the backend.
+
+Since #45, assignments optionally prefix the selected enrolled course as `Course: Assignment`, within the existing 160-character name limit. Repeated edits decode/re-encode one recognized prefix, and unmatched legacy text is retained. The table sorts actual local deadlines chronologically, shows icon/text due states and refreshes those states at minute/focus boundaries. Editing an overdue assignment still requires a valid future deadline, following the existing form validation policy.
