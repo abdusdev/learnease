@@ -1,4 +1,5 @@
-import { StrictMode } from 'react'
+import { MantineProvider } from '@mantine/core';
+import { theme, cssVariablesResolver } from './app/theme.js';
 import { createRoot } from 'react-dom/client'
 import './index.css';
 import App from './app/App.jsx';
@@ -10,8 +11,8 @@ try { applyTextSize(readTextSize(window.localStorage), document.documentElement)
 
 createRoot(document.getElementById('root')).render(
 
-    <ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY} appearance={clerkAppearance}>
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} forceColorScheme="light"><ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY} appearance={clerkAppearance}>
         <App />
-    </ClerkProvider>
+    </ClerkProvider></MantineProvider>
   
 )

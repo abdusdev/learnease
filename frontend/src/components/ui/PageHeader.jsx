@@ -1,4 +1,4 @@
+import { Group, Stack, Text, Title } from '@mantine/core';
 export default function PageHeader({ title, description, action, level = 1 }) {
-  const Heading = level === 2 ? "h2" : "h1";
-  return <header className="mb-8 flex flex-wrap items-start justify-between gap-4"><div><Heading className={`${level === 2 ? "text-2xl" : "text-page-title"} font-bold text-white`}>{title}</Heading>{description && <p className="mt-2 max-w-2xl text-muted">{description}</p>}</div>{action}</header>;
+  return <Group justify="space-between" align="flex-start" wrap="wrap" gap="md" mb="xl"><Stack gap={6} style={{ minWidth: 0 }}><Title order={level}>{title}</Title>{description && <Text c="dimmed" maw={680}>{description}</Text>}</Stack>{action}</Group>;
 }

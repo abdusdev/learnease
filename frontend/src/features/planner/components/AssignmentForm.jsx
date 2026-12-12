@@ -16,7 +16,7 @@ export default function AssignmentForm({ onAdd, editData, onCancel }) {
     <FormField label="Assignment name" name="assignmentName" value={form.values.assignmentName} error={form.errors.assignmentName} onChange={(event) => form.change("assignmentName", event.target.value)} maxLength={assignmentNameLimit(form.values.courseId, learning.enrolled)} required disabled={form.busy} />
     <FormField label="Deadline date" name="deadlineDate" type="date" min={localDateValue()} value={form.values.deadlineDate} error={form.errors.deadlineDate} onChange={(event) => form.change("deadlineDate", event.target.value)} required disabled={form.busy} />
     <FormField label="Deadline time" name="deadlineTime" type="time" value={form.values.deadlineTime} error={form.errors.deadlineTime} onChange={(event) => form.change("deadlineTime", event.target.value)} hint="Choose a future date and time." required disabled={form.busy} />
-    {form.saveError && <p role="alert" className="text-red-200">{form.saveError}</p>}
+    {form.saveError && <p role="alert" className="text-danger">{form.saveError}</p>}
     <SubmitButton busy={form.busy} busyLabel="Saving assignment…">{editData ? "Update assignment" : "Add assignment"}</SubmitButton>
     {editData && <Button variant="secondary" disabled={form.busy} onClick={onCancel}>Cancel edit</Button>}
   </Card>;

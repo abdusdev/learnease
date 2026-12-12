@@ -1,0 +1,4 @@
+import { Table } from '@mantine/core';
+export default function DataTable({ columns, rows, rowKey = row => row._id, label, minWidth = 620 }) {
+  return <Table.ScrollContainer minWidth={minWidth} type="native"><Table captionSide="top" highlightOnHover><Table.Caption className="sr-only">{label}</Table.Caption><Table.Thead><Table.Tr>{columns.map(column => <Table.Th key={column.key} scope="col">{column.label}</Table.Th>)}</Table.Tr></Table.Thead><Table.Tbody>{rows.map(row => <Table.Tr key={rowKey(row)}>{columns.map(column => <Table.Td key={column.key}>{column.render ? column.render(row) : row[column.key]}</Table.Td>)}</Table.Tr>)}</Table.Tbody></Table></Table.ScrollContainer>;
+}

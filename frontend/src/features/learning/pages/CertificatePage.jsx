@@ -24,7 +24,7 @@ export default function CertificatePage() {
   return <main id="main-content" tabIndex={-1} className={layout}>
     <div className="certificate-screen-only"><Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: "Certificate" }]} />
     <PageHeader title={`${course.courseTitle} certificate`} description={status.eligible ? "You have completed the course. View and print your certificate below." : "Complete every lesson and pass the course quiz to unlock your certificate."} />
-    {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}</div>
+    {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-warning">{learning.warning}</p>}</div>
     {status.eligible ? <CertificateReady key={`${learning.userId}:${courseId}`} course={course} userId={learning.userId} issueCertificate={learning.issueCertificate} /> : <LockedCertificate course={course} record={record} />}
   </main>;
 }

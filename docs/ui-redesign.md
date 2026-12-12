@@ -1,0 +1,25 @@
+# LearnEase UI redesign (#72)
+
+Base: `d708026` from latest main, including the reminder refresh and pending Leave/reenrol fixes. The pushed `pre-redesign` tag preserves that state. No backend changes. Existing routes, payloads and browser keys remain the source of behavior.
+
+## Delivery
+
+1. Theme, shell and dashboards — implemented. Mantine core/hooks **9.9.1**, pinned to the latest verified React 19.2-compatible registry release. CSS order is Tailwind theme/base → Mantine layer → app components → utilities. One theme owns palette/type/spacing/radius and supplies CSS variables/Clerk appearance. AppShell supplies the desktop sidebar, a focus-trapped mobile drawer and a slim title bar. Public visitors retain a simple header/landing. The student dashboard derives resume/progress, deadlines, today's slots and streak; the teacher dashboard lists only their real published records and can switch to the student view. No invented enrolment numbers/statistics.
+2. Courses and learning — pending.
+3. Planner — pending.
+4. Teach, auth, help and remaining pages — pending.
+5. Remove unused UI/styles and final review — pending.
+
+The foundation also moves shared fields/buttons/dialog/feedback primitives to Mantine and applies semantic light colors to the remaining screens so intermediate commits remain usable. Each subsequent step rebuilds the actual page hierarchy, lists and actions; this is not the completed redesign yet.
+
+## Checks so far
+
+Step 1: frontend lint/build passed; 67 frontend tests and 10 backend tests passed. Isolated Edge checks at 360px/1280px passed for the dashboard, mobile drawer/Escape, runtime errors and document overflow. Backend/cloud/authenticated Clerk are fixtures in these browser checks. Final per-page captures and exact test steps will be added as screens are rebuilt.
+
+## Decisions
+
+- Teacher role remains a user-changeable interface preference, preserving the prototype's existing auth boundary.
+- A teacher's Student view uses `/?view=student`; it does not alter their saved role or learning.
+- The existing Planner URLs/query tabs remain canonical so deep links and preserved drafts keep working.
+- React Toastify remains the single toast system; Mantine supplies controls/dialogs, not a second notification system.
+- Mantine style-layer reference: https://mantine.dev/styles/mantine-styles/ . AppShell reference: https://mantine.dev/core/app-shell/ .

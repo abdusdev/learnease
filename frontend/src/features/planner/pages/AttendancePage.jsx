@@ -31,10 +31,10 @@ export default function AttendancePage({ embedded = false }) {
     <PageHeader level={embedded ? 2 : 1} title="Your Activity" description="Days you opened or completed a lesson, saved in this browser." />
     {!learning.isLoaded ? <><p role="status">Loading your study activity…</p><Skeleton className="mt-4 h-40 w-full" /></>
       : learning.error ? <ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Retry learning data" /> : <>
-        {learning.warning && <p role="status" className="mb-4 text-amber-200">{learning.warning}</p>}
+        {learning.warning && <p role="status" className="mb-4 text-warning">{learning.warning}</p>}
         <Card className="space-y-4">
           <Heading className="text-xl font-bold">Last seven days</Heading>
-          <ul className="grid grid-cols-7 gap-1 sm:gap-3">{activity.days.map((day) => { const Icon = day.active ? CheckCircle2 : MinusCircle; return <li key={day.key} aria-label={`${day.date.toLocaleDateString(undefined, { dateStyle: "full" })}: ${day.active ? "Studied" : "No activity"}`} className={`flex min-w-0 flex-col items-center gap-2 rounded-control border px-1 py-3 ${day.active ? "border-blue-200 bg-blue-950" : "border-slate-600 bg-field"}`}><span className="text-xs sm:text-sm">{day.date.toLocaleDateString(undefined, { weekday: "short" })}</span><span className="font-semibold">{day.date.getDate()}</span><Icon size={20} aria-hidden="true" /></li>; })}</ul>
+          <ul className="grid grid-cols-7 gap-1 sm:gap-3">{activity.days.map((day) => { const Icon = day.active ? CheckCircle2 : MinusCircle; return <li key={day.key} aria-label={`${day.date.toLocaleDateString(undefined, { dateStyle: "full" })}: ${day.active ? "Studied" : "No activity"}`} className={`flex min-w-0 flex-col items-center gap-2 rounded-control border px-1 py-3 ${day.active ? "border-outline bg-accent-soft" : "border-outline bg-field"}`}><span className="text-xs sm:text-sm">{day.date.toLocaleDateString(undefined, { weekday: "short" })}</span><span className="font-semibold">{day.date.getDate()}</span><Icon size={20} aria-hidden="true" /></li>; })}</ul>
           <p className="text-sm text-muted">A tick means you studied that day. You studied {activity.activeDays} of the last 7 days.</p>
           <p className="flex items-center gap-2 font-semibold"><Flame aria-hidden="true" size={22} />Current streak: {activity.streak} {activity.streak === 1 ? "day" : "days"}</p>
           <p className="text-sm text-muted">Days in a row you have studied. It resets after a missed day.</p>

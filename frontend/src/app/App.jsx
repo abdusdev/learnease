@@ -17,9 +17,8 @@ const PlannerPage = lazy(() => import('../features/planner/pages/PlannerPage.jsx
 import PlannerRedirect from '../features/planner/components/PlannerRedirect.jsx';
 
 // Components
-import Navbar from '../components/layout/Navbar.jsx';
+import ApplicationShell from '../components/layout/ApplicationShell.jsx';
 import ProtectedRoute from '../components/layout/ProtectedRoute.jsx';
-import Footer from '../components/layout/Footer.jsx';
 import UndoDeleteProvider from '../components/ui/UndoDeleteProvider.jsx';
 import ClassNotification from '../features/planner/components/Notification.jsx';
 import FirstTimeGuide from '../features/help/components/FirstTimeGuide.jsx';
@@ -38,11 +37,11 @@ function AppLayout() {
       <ClassNotification>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <RouteEffects />
-      <Navbar />
+      <ApplicationShell>
       <FirstTimeGuide />
    
       <Outlet />
-      <Footer />
+      </ApplicationShell>
 
       <ToastContainer
         position="top-center"

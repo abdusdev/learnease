@@ -113,22 +113,22 @@ const NextClassReminder = () => {
   if (upcoming.length === 0) return null;
 
   return (
-    <div className="mt-20 mx-5 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl">
+    <div className="mt-20 mx-5 p-6 bg-surface border border-outline rounded-2xl shadow-xl">
       <h2 className="text-3xl font-bold text-blue-400 mb-6 text-center">Your Next Classes</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
         {upcoming.map(cls => (
           <div
             key={cls._id}
-            className="p-5 bg-gray-800 rounded-xl border border-gray-700 shadow-lg hover:shadow-blue-500/20 transition"
+            className="p-5 bg-surface rounded-xl border border-outline shadow-lg hover:shadow-blue-500/20 transition"
           >
             <h3 className="text-xl font-bold text-yellow-400">{cls.subject}</h3>
 
-            <p className="text-gray-300 mt-2">
+            <p className="text-muted mt-2">
                {cls.day}
             </p>
 
-            <p className="text-gray-300">
+            <p className="text-muted">
                {format12Hour(cls.time)}
             </p>
 

@@ -30,7 +30,7 @@ function AssignmentContent({ user, embedded }) {
     if (staged && editId === id) setEditId(null);
     return staged;
   };
-  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6"}>
+  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-canvas px-4 pb-10 pt-28 text-ink sm:px-6"}>
     <PageHeader level={embedded ? 2 : 1} title="Your Assignments" />
     <AssignmentForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
     <ListFeedback {...list} empty={!list.data.length} title="No assignments yet" description="Add an assignment with a future deadline.">{list.data.length > 0 && <AssignmentsTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>

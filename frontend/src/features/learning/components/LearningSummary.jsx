@@ -11,6 +11,6 @@ export default function LearningSummary({ summary, loading }) {
     <h2 id="learning-summary" className="sr-only">Learning summary</h2>
     <dl className="grid gap-4 sm:grid-cols-3">{metrics.map((metric) => { const Icon = metric.icon; return <Card as="div" key={metric.label} className="space-y-3"><dt className="flex items-center gap-2 text-muted"><Icon size={20} aria-hidden="true" />{metric.label}</dt><dd className="text-3xl font-bold">{metric.value}</dd></Card>; })}</dl>
     <p className="text-sm text-muted">A course stays in progress until you finish its lessons and pass its quiz. Certificates you have earned stay counted.</p>
-    {summary.unavailable > 0 && <p role="status" className="text-sm text-amber-200">{summary.unavailable} saved {summary.unavailable === 1 ? "course" : "courses"} {loading ? "still loading" : "could not be loaded"}, so the first two totals may be low for now.</p>}
+    {summary.unavailable > 0 && <p role="status" className="text-sm text-warning">{summary.unavailable} saved {summary.unavailable === 1 ? "course" : "courses"} {loading ? "still loading" : "could not be loaded"}, so the first two totals may be low for now.</p>}
   </section>;
 }

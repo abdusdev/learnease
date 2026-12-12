@@ -40,12 +40,12 @@ export default function CourseForm({ user, onPublish }) {
   const field = (name, label, props = {}) => <FormField label={label} value={draft[name]} onChange={event => change(name, event.target.value)} error={errors[name]} disabled={busy} {...props} />;
   return <section aria-labelledby="course-form-title" className="mt-8">
     <h2 id="course-form-title" className="mb-4 text-2xl font-bold">Create a course</h2>
-    {preview ? <section ref={previewRef} tabIndex={-1} aria-label="Course preview" className="space-y-4 rounded-panel border border-slate-600 p-page">
+    {preview ? <section ref={previewRef} tabIndex={-1} aria-label="Course preview" className="space-y-4 rounded-panel border border-outline p-page">
       <h3 className="text-xl font-bold">Preview: {preview.courseTitle}</h3>
       {imageFailed ? <p role="status" className="text-muted">The image could not be loaded. Go back to editing to check its link.</p> : <img src={preview.img} alt={`${preview.courseTitle} course`} className="h-44 w-full rounded object-cover" onError={() => setImageFailed(true)} />}
       <p className="text-muted">{preview.category} · {preview.level} · {preview.instructor}</p><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{preview.courseDescription}</p>
       <SyllabusList course={preview} />
-      {error && <p role="alert" className="text-red-200">{error}</p>}
+      {error && <p role="alert" className="text-danger">{error}</p>}
       <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={busy} onClick={() => { setPreview(null); requestAnimationFrame(() => formRef.current?.querySelector('input')?.focus()); }}>Back to editing</Button>{onPublish && <Button disabled={busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish course'}</Button>}</div>
       {!onPublish && <p className="text-muted">This is a preview. Your course has not been published.</p>}
     </section> : <form ref={formRef} onSubmit={showPreview} noValidate className="max-w-3xl space-y-5" aria-busy={busy}>
@@ -56,7 +56,7 @@ export default function CourseForm({ user, onPublish }) {
       {field('image', 'Image link', { type: 'url', hint: 'Use a full https link to an image you have permission to use.', required: true })}
       <h3 className="text-xl font-semibold">Lessons</h3><p className="text-muted">Lessons play in this order. Consecutive lessons with the same chapter name appear together.</p>
       {errors.lessons && <p role="alert">{errors.lessons}</p>}
-      {draft.lessons.map((lesson, index) => <fieldset key={lesson.id} className="space-y-4 rounded-panel border border-slate-600 p-4"><legend className="px-2 font-bold">Lesson {index + 1}</legend>
+      {draft.lessons.map((lesson, index) => <fieldset key={lesson.id} className="space-y-4 rounded-panel border border-outline p-4"><legend className="px-2 font-bold">Lesson {index + 1}</legend>
         {[[ 'chapter', 'Chapter name', { hint: 'Use the same name for lessons that belong together.' } ], ['title', 'Lesson title', {}], ['url', 'YouTube link', { type: 'url', hint: 'Copy the video link from YouTube. Use a watch or youtu.be link.' }], ['minutes', 'Duration in minutes', { type: 'number', min: 0.01, max: 1440, step: 'any', hint: 'For 1 minute 30 seconds, enter 1.5.' }]].map(([name, label, props]) => <FormField key={name} label={label} value={lesson[name]} onChange={event => changeLesson(index, name, event.target.value)} error={errors[`${index}.${name}`]} required {...props} />)}
         <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={index === 0} onClick={() => change('lessons', moveLesson(draft.lessons, index, -1))} aria-label={`Move lesson ${index + 1} up`}>Move up</Button><Button variant="secondary" disabled={index === draft.lessons.length - 1} onClick={() => change('lessons', moveLesson(draft.lessons, index, 1))} aria-label={`Move lesson ${index + 1} down`}>Move down</Button><Button variant="danger" onClick={() => setRemoveIndex(index)} aria-label={`Remove lesson ${index + 1}`}>Remove</Button></div>
       </fieldset>)}

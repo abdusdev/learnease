@@ -37,7 +37,7 @@ export default function LessonPlayerPage() {
   return <main id="main-content" tabIndex={-1} className={layout}>
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: lesson.lectureTitle }]} />
     <PageHeader title={lesson.lectureTitle} description={`${course.courseTitle} · Lesson ${index + 1} of ${lessons.length} · ${formatDuration(lessonSeconds(lesson))}`} />
-    {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
+    {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-warning">{learning.warning}</p>}
     <LessonResume key={`${learning.userId}:${courseId}:${lectureId}`} courseId={courseId} lectureId={lectureId} setLast={learning.setLast} />
     <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">

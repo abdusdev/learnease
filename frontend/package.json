@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.54.0",
+    "@mantine/core": "9.9.1",
+    "@mantine/hooks": "9.9.1",
     "@tailwindcss/vite": "^4.1.17",
     "@tanstack/react-table": "^8.21.3",
     "dompurify": "^3.5.1",
