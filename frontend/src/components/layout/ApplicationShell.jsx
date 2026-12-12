@@ -15,7 +15,7 @@ function Sidebar({ close }) {
   const { user } = useUser(); const location = useLocation(); const activeTab = new URLSearchParams(location.search).get('tab') || 'timetable';
   function item(label, path, Icon, active) { return <NavLink key={path} component={Link} to={path} label={label} leftSection={<Icon size={18} aria-hidden="true" />} active={active} aria-current={active ? 'page' : undefined} onClick={close} />; }
   return <Stack h="100%" gap={0}><Box px="lg" py="sm"><Brand /></Box><Divider /><ScrollArea flex={1} offsetScrollbars><Stack component="nav" aria-label="Sidebar" gap="lg" p="sm">
-    <Box><Text size="xs" fw={650} c="dimmed" px="sm" mb={4}>LEARN</Text>{learn.map(([label, path, Icon]) => item(label, path, Icon, location.pathname === path))}</Box>
+    <Box><Text size="xs" fw={650} c="dimmed" px="sm" mb={4}>LEARN</Text>{learn.map(([label, path, Icon]) => item(label, path, Icon, (location.pathname === path || (path === '/courselist' && location.pathname.startsWith('/course-page/')) || (path === '/my-learning' && /^\/(learn|quiz|certificate)\//.test(location.pathname)))))}</Box>
     <Box><Text size="xs" fw={650} c="dimmed" px="sm" mb={4}>PLANNER</Text>{planner.map(([label, tab, Icon]) => item(label, `/planner?tab=${tab}`, Icon, location.pathname === '/planner' && activeTab === tab))}</Box>
     {userRole(user) === 'teacher' && <Box><Text size="xs" fw={650} c="dimmed" px="sm" mb={4}>TEACH</Text>{item('Your courses', '/teacher', Presentation, location.pathname === '/teacher')}</Box>}
     {item('About', '/about', Info, location.pathname === '/about')}
@@ -37,7 +37,8 @@ function SignedInShell({ children }) {
   </AppShell>;
 }
 function PublicShell({ children }) {
-  return <><Box component="header" bg="white" style={{ borderBottom: '1px solid var(--le-border)' }}><Group maw={1200} mx="auto" px="md" py="sm" justify="space-between" gap="sm"><Brand /><Group gap="xs"><Button to="/courselist" variant="subtle">Courses</Button><Button to="/about" variant="subtle">About</Button><Button to="/signin">Sign in</Button></Group></Group></Box>{children}<Box component="footer" maw={1200} mx="auto" p="xl" style={{ borderTop: '1px solid var(--le-border)' }}><Group justify="space-between"><Text size="sm" c="dimmed">LearnEase · Learn at your pace.</Text><TextSizeControl /></Group></Box></>;
+  const { pathname } = useLocation(); const authPage = pathname.startsWith('/signin') || pathname.startsWith('/signup');
+  return <><Box component="header" bg="white" style={{ borderBottom: '1px solid var(--le-border)' }}><Group maw={1200} mx="auto" px="md" py="sm" justify="space-between" gap="sm"><Brand /><Group gap="xs"><Button to="/courselist" variant="subtle">Courses</Button><Button to="/about" variant="subtle">About</Button>{!authPage && <Button to="/signin">Sign in</Button>}</Group></Group></Box>{children}<Box component="footer" maw={1200} mx="auto" p="xl" style={{ borderTop: '1px solid var(--le-border)' }}><Group justify="space-between"><Text size="sm" c="dimmed">LearnEase · Learn at your pace.</Text><TextSizeControl /></Group></Box></>;
 }
 export default function ApplicationShell({ children }) {
   const { isSignedIn } = useUser();

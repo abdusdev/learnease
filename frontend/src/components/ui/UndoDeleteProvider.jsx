@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Stack, Text } from "@mantine/core";
 import { useUser } from "@clerk/clerk-react";
 import { toast } from "react-toastify";
 import Button from "./Button.jsx";
@@ -31,7 +32,7 @@ function UndoNotice({ entry, queue }) {
     });
   };
   if (!active) return null;
-  return <div className="min-w-0 space-y-2 text-slate-900"><p className="[overflow-wrap:anywhere]">{entry.resource === 'learning' ? `You left ${entry.label}. Undo within five seconds to keep your progress.` : `${entry.label} removed. Undo within five seconds.`}</p><Button ref={button} aria-label={entry.resource === 'learning' ? `Undo leaving ${entry.label}` : `Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></div>;
+  return <Stack gap="sm" style={{ minWidth: 0 }}><Text size="sm" style={{ overflowWrap: "anywhere" }}>{entry.resource === 'learning' ? `You left ${entry.label}. Undo within five seconds to keep your progress.` : `${entry.label} removed. Undo within five seconds.`}</Text><Button ref={button} aria-label={entry.resource === 'learning' ? `Undo leaving ${entry.label}` : `Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></Stack>;
 }
 
 export default function UndoDeleteProvider({ children }) {
