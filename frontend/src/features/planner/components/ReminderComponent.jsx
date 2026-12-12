@@ -33,7 +33,7 @@ const UpcomingAlerts = () => {
         const diff = (t - now) / 60000;
         if (diff > 0 && diff <= 30 && !shownIds.current.has(q._id)) {
           shownIds.current.add(q._id);
-          newAlerts.push({ id: q._id, text: ` "${q.quizName}" Quiz in ${Math.ceil(diff)} min` });
+          newAlerts.push({ id: q._id, text: `"${q.quizName}" Quiz in ${Math.ceil(diff)} min` });
         }
       });
 
@@ -42,7 +42,7 @@ const UpcomingAlerts = () => {
         const diff = (t - now) / 60000;
         if (diff > 0 && diff <= 30 && !shownIds.current.has(a._id)) {
           shownIds.current.add(a._id);
-          newAlerts.push({ id: a._id, text: ` "${a.assignmentName}" Assignment due in ${Math.ceil(diff)} min` });
+          newAlerts.push({ id: a._id, text: `"${a.assignmentName}" Assignment due in ${Math.ceil(diff)} min` });
         }
       });
 

@@ -21,9 +21,7 @@ const AttendanceSummary = () => {
 
   return (
     <div className="mt-16 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl mx-5">
-      <h2 className="text-3xl font-bold text-purple-400 mb-6 text-center">
-         Attendance Summary (Course-wise)
-      </h2>
+      <h2 className="text-3xl font-bold text-purple-400 mb-6 text-center">Attendance Summary (Course-wise)</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
         {summary.map((course, i) => (

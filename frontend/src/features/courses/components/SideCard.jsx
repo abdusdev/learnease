@@ -5,13 +5,14 @@ import Badge from "../../../components/ui/Badge.jsx";
 import { BookOpen } from "lucide-react";
 
 function Sidecard({ data }) {
+  const thumbnail = data.courseThumbnail || data.img;
   return (
     <Card className="overflow-hidden text-white">
       {/* Course Thumbnail */}
       <div className="w-full h-52">
-        {data.courseThumbnail ? (
+        {thumbnail ? (
           <img
-            src={data.courseThumbnail}
+            src={thumbnail}
             alt={data.courseTitle}
             className="w-full h-full object-cover"
           />
@@ -23,7 +24,7 @@ function Sidecard({ data }) {
       </div>
 
       {/* Content */}
-      <div className="p-6 space-y-4">
+      <div className="mt-6 space-y-4">
         {/* All LearnEase courses are free. */}
         <div className="flex items-baseline gap-2">
           <Badge icon={BookOpen}>Free course</Badge>
@@ -32,7 +33,7 @@ function Sidecard({ data }) {
         {/* Enroll Button */}
         <Button
          disabled title="Enrolment is coming in a later update."
-         className="w-full bg-blue-600 hover:bg-black  text-white py-3 rounded-xl font-semibold transition-all active:scale-95 duration-200 ease-in">
+         className="w-full">
           Enrolment coming soon
         </Button>
 
