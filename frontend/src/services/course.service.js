@@ -1,6 +1,7 @@
 import { API_URL } from "../config.js";
 import { courses as localCourses } from "../data/courses.js";
 import { sanitizeDescription } from "../lib/courseDescription.js";
+import { isTeacherCourse, mergeTeacherCourses } from "../lib/courseCatalog.js";
 
 let state = { courses: localCourses, loading: false, error: "", courseErrors: {} };
 const listeners = new Set();
@@ -53,12 +54,9 @@ async function request(path) {
 }
 
 function mergeCourses(incoming) {
-  // Built-in paths remain available even when the backend is empty or offline.
-  const merged = new Map(state.courses.map((course) => [course.id, course]));
-  incoming.map(normalizeCourse).filter(Boolean).forEach((course) => {
-    if (!localCourses.some((local) => local.id === course.id)) merged.set(course.id, course);
-  });
-  return [...merged.values()];
+  // Legacy seed records have no creator; only teacher-published courses extend the catalogue.
+  const teacherCourses = incoming.filter(isTeacherCourse).map(normalizeCourse).filter(Boolean);
+  return mergeTeacherCourses(localCourses, state.courses, teacherCourses);
 }
 
 export function refreshCourses(force = false) {
@@ -83,6 +81,7 @@ export function loadCourse(id, force = false) {
   publish({ courseErrors: { ...state.courseErrors, [id]: "" } });
   const task = request(`/courses/${encodeURIComponent(id)}`)
     .then((raw) => {
+      if (!isTeacherCourse(raw)) throw new Error("Course not found.");
       const course = normalizeCourse(raw);
       if (!course) throw new Error("Invalid course response");
       publish({ courses: mergeCourses([course]) });
