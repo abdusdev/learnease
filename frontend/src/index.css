@@ -15,6 +15,12 @@
 }
 
 body { margin: 0; background: var(--color-canvas); color: #f8fafc; }
+/* Targets stay usable even at the smaller reading size. */
+:where(button, input, select, textarea, summary, a) { min-height: 44px; }
+button { min-width: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
 /* Two contrasting bands stay visible on the white navigation and dark content. */
 :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
 :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin-block: 6rem; }

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import TextSizeControl from '../ui/TextSizeControl.jsx';
 
 const Footer = () => {
   return (
@@ -47,6 +48,7 @@ const Footer = () => {
         </div>
       </div>
 
+      <div className="mx-auto mt-6 max-w-6xl"><TextSizeControl /></div>
       {/* Bottom Text */}
       <div className="mt-6 border-t border-gray-700 pt-4 text-center text-muted text-xs">
         &copy; {new Date().getFullYear()} LearnEase. All rights reserved.
