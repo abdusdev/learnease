@@ -3,8 +3,8 @@
 ## Data flow
 - Clerk (main.jsx) gives the user id to every module.
 - Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
-- Initial lib/learningStore.js stores per-user recent course history for #13. Enrolment, progress, quiz best, certificate date and activity dates remain planned for #18 onward.
-- Player writes progress and activity; My Learning, Certificate, Activity and Home read them.
+- lib/learningStore.js stores per-user enrolment, completed lessons, resume cursor, quiz best, certificate date and per-course activity dates at `learnease:<userId>:learning`. The #13 recent-course history remains separate. hooks/useLearning.js connects Clerk, the shared course loader and same-tab/cross-tab store updates; see docs/learning-store.md for the schema and recovery contract.
+- My Learning reads enrolment and calculates progress. Later player issues will write progress/activity; quiz, certificate and Activity screens will reuse the same records.
 - Planner (timetable, assignments, files, reminders) keeps using the existing Express routes; it reads enrolled courses from the store.
 
 ## Current structure (issue #57)
@@ -251,8 +251,13 @@ Walk the reused modules too: sign in, planner tabs, uploads, activity.
 The template dataset, testimonials, empty contact page and unused assignment/quiz banner were removed in #5. The six-course dataset is in frontend/src/data/courses.js, with creator sources in docs/course-sources.md. The shared loader is services/course.service.js; hooks/useCourses.js supplies immediate local courses and background server updates to catalogue, featured courses and details. Course descriptions use lib/courseDescription.js. Shared UI controls live in components/ui/ and theme tokens in index.css. Future screens should reuse these components.
 
 ## Navigation and Home (#9–#12)
-Shared navigation is components/layout/Navbar.jsx; it groups the five existing planner routes and withholds My Learning until implemented. components/layout/Breadcrumbs.jsx supplies deep-page navigation. app/RouteEffects.jsx owns browser titles and scroll restoration, and app/NotFoundPage.jsx handles unknown URLs. Home uses features/home/components/HeroComponent.jsx, HowItWorks.jsx and the existing featured-course section. Planner/reminder modules are retained for later issues but no longer stacked on Home.
+Shared navigation is components/layout/Navbar.jsx; it groups the five existing planner routes and now includes My Learning (#20). components/layout/Breadcrumbs.jsx supplies deep-page navigation. app/RouteEffects.jsx owns browser titles and scroll restoration, and app/NotFoundPage.jsx handles unknown URLs. Home uses features/home/components/HeroComponent.jsx, HowItWorks.jsx and the existing featured-course section. Planner/reminder modules are retained for later issues but no longer stacked on Home.
 
 ## Home and catalogue (#13–#16)
-features/home/components/UpcomingCard.jsx combines the recent course, next future deadline and next weekly study slot. features/home/lib/upcoming.js contains date selection; hooks/useRecentCourse.js and lib/learningStore.js supply only the per-user course-history cursor, ready for #18 to extend. Enrolment and progress are not implemented here.
+features/home/components/UpcomingCard.jsx combines the recent course, next future deadline and next weekly study slot. features/home/lib/upcoming.js contains date selection; hooks/useRecentCourse.js reads the per-user course-history cursor, preserved separately when #18 extended lib/learningStore.js.
 features/courses/components/CourseCard.jsx is now the single card. FeaturedCourses.jsx owns Home's featured section, while CourseList.jsx owns catalogue filters/results. features/courses/lib/filterCourses.js combines text/category/level filters. Filters live in URL parameters and are passed back through course breadcrumbs. components/ui/Skeleton.jsx, EmptyState.jsx and ErrorState.jsx supply reusable feedback. Existing requests still live only in services/.
+
+## Course details and learning (#17–#20)
+features/courses/lib/courseOverview.js supplies lesson/duration calculations and safe YouTube links for CoursePageComponent.jsx and SideCard.jsx. The sidebar enrols through hooks/useLearning.js and the existing toast system, with sign-in return and storage-error recovery.
+features/learning/pages/MyLearningPage.jsx owns protected `/my-learning`, reusing CourseCard.jsx and features/learning/components/CourseProgress.jsx. Missing teacher courses retain their saved records and offer a course-loader retry. app/RouteContent.jsx supplies loading and reload recovery for the lazy course-detail and My Learning routes.
+lib/learningNavigation.js is the shared Continue target. For this batch, Continue opens `/course-page/:id?lesson=<next-unfinished-id>#course-chapters`, expands the containing chapter and focuses/highlights that lesson. Completed courses offer Review chapters without a quiz placeholder. As agreed for #20, change the shared target to the lesson player in #23 and to the quiz in #29 when those screens are built. P1 summary/badges and unenrolment (#21–#22) are not part of this batch.

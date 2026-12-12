@@ -1,7 +1,8 @@
-import React from 'react';
+import { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import RouteEffects from './RouteEffects.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
+import RouteContent from './RouteContent.jsx';
 import { ToastContainer, Slide } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -22,7 +23,8 @@ import Navbar from '../components/layout/Navbar.jsx';
 import ProtectedRoute from '../components/layout/ProtectedRoute.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import Courselist from '../features/courses/components/CourseList.jsx';
-import CoursePage from '../features/courses/pages/CoursePage.jsx';
+const CoursePage = lazy(() => import('../features/courses/pages/CoursePage.jsx'));
+const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningPage.jsx'));
 
 function App() {
   return (
@@ -37,9 +39,10 @@ function App() {
         <Route path="/signup/*" element={<SignUpPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/courselist" element={<Courselist />} />
-        <Route path="/course-page/:id" element={<CoursePage />} />
+        <Route path="/course-page/:id" element={<RouteContent><CoursePage /></RouteContent>} />
 
         {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
+        <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
         <Route path="/timetable" element={<ProtectedRoute><TimeTablePage /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
         <Route path="/assignments" element={<ProtectedRoute><AssignmentsPage /></ProtectedRoute>} />

@@ -10,7 +10,7 @@ export default function HeroSection() {
     <div className="flex flex-wrap justify-center gap-4">
       <Button to="/courselist">Browse courses <ArrowRight size={20} aria-hidden="true" /></Button>
       <SignedOut><Button to="/signup" variant="secondary">Sign up</Button></SignedOut>
-      <SignedIn><Button to="/timetable" variant="secondary">Open My Planner</Button></SignedIn>
+      <SignedIn><Button to="/my-learning" variant="secondary">My Learning</Button></SignedIn>
     </div>
   </section>;
 }

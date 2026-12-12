@@ -4,7 +4,7 @@ import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { getSafeReturnTo } from "../../lib/authRedirect.js";
 
-const links = [{ title: "Home", path: "/" }, { title: "Courses", path: "/courselist" }];
+const links = [{ title: "Home", path: "/" }, { title: "Courses", path: "/courselist" }, { title: "My Learning", path: "/my-learning" }];
 const plannerLinks = [
   { title: "Timetable", path: "/timetable" },
   { title: "Assignments", path: "/assignments" },
@@ -47,7 +47,7 @@ export default function Navbar() {
     {links.map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
     <details className="relative">
       <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded px-3 text-slate-700 ${plannerActive ? "font-bold underline decoration-2 underline-offset-8" : ""}`}>My Planner <ChevronDown size={16} aria-hidden="true" /></summary>
-      <div className="z-30 flex min-w-48 flex-col rounded-control border border-slate-200 bg-white p-2 shadow-lg md:absolute md:left-0 md:top-full">
+      <div className="z-30 flex min-w-48 flex-col rounded-control border border-slate-200 bg-white p-2 shadow-lg lg:absolute lg:left-0 lg:top-full">
         {plannerLinks.map((link) => <NavLink key={link.path} to={link.path} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
       </div>
     </details>
@@ -71,9 +71,9 @@ export default function Navbar() {
   return <nav ref={navRef} aria-label="Main navigation" onKeyDown={handleEscape} className="fixed left-0 top-0 z-20 w-full bg-white shadow-md">
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <Link to="/" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-xl font-semibold text-slate-800"><img src="/design-education-learning-svgrepo-com.svg" alt="" className="h-7 w-9" />LearnEase</Link>
-      <div className="hidden items-center gap-2 md:flex">{navigationLinks()}{authControls()}</div>
-      <button ref={menuButton} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(!isOpen)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-slate-800 md:hidden">{isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+      <div className="hidden items-center gap-2 lg:flex">{navigationLinks()}{authControls()}</div>
+      <button ref={menuButton} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(!isOpen)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-slate-800 lg:hidden">{isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     </div>
-    {isOpen && <div id="mobile-navigation" className="max-h-[calc(100dvh-68px)] overflow-y-auto flex flex-col gap-2 border-t border-slate-200 bg-white p-4 md:hidden">{navigationLinks()}{authControls()}</div>}
+    {isOpen && <div id="mobile-navigation" className="max-h-[calc(100dvh-68px)] overflow-y-auto flex flex-col gap-2 border-t border-slate-200 bg-white p-4 lg:hidden">{navigationLinks()}{authControls()}</div>}
   </nav>;
 }

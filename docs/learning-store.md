@@ -13,3 +13,5 @@ Use `hooks/useLearning.js` in React screens. It obtains the Clerk user id and co
 Same-tab saves notify mounted readers immediately. Other tabs refresh through `storage` events, including site-data clearing. User keys isolate records. Malformed JSON or entries recover to valid/default values with a warning; reads never overwrite the source. Before a subsequent save repairs damaged data, the original string is preserved at `learnease:<userId>:learning:recovery`. If storage or backup/save fails, the mutation reports failure and leaves the previous learning value intact.
 
 The store provides the state needed by later player, quiz and certificate issues; it does not implement those screens or issue certificates itself.
+
+`lib/learningNavigation.js` centralizes Continue links for the course sidebar and My Learning. Until #23, they open the existing course chapter list and focus/highlight the first unfinished lesson. A fully completed course links to Review chapters; there are no placeholder quiz buttons. Wire this helper to the lesson player in #23 and the quiz in #29, as agreed for #20.

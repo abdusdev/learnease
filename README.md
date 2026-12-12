@@ -1,6 +1,6 @@
 # LearnEase
 
-LearnEase is a coding-course and study-planning web app for the CS372 Human Computer Interaction semester project. The current prototype provides a course catalogue, course details, Clerk authentication, and tools for timetables, assignments, quiz reminders, attendance, shared recommendations, and uploaded study files.
+LearnEase is a coding-course and study-planning web app for the CS372 Human Computer Interaction semester project. The current prototype provides a course catalogue, course details, per-account browser enrolment and My Learning, Clerk authentication, and tools for timetables, assignments, quiz reminders, attendance, shared recommendations, and uploaded study files.
 
 ## Requirements
 
@@ -59,6 +59,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/signin`, `/signup` | Clerk sign-in, sign-up, and verification steps |
 | `/courselist` | Course catalogue |
 | `/course-page/:id` | Course details |
+| `/my-learning` | Enrolled courses and saved lesson progress (sign-in required) |
 | `/timetable` | Weekly timetable |
 | `/assignments` | Assignment deadlines |
 | `/quizzes` | Quiz reminders |
@@ -67,7 +68,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/recommendations` | Shared study recommendations |
 | `/about` | About LearnEase |
 
-See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment, lesson progress, course quizzes, and certificates are planned work, rather than completed screens.
+See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment is saved per account in this browser; My Learning displays progress from the [learning store](docs/learning-store.md). Continue currently opens the course chapter list and highlights the next unfinished lesson. The lesson player/completion controls, course quizzes, and certificates are planned work.
 
 ## Check and build
 
