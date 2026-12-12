@@ -1,5 +1,8 @@
 import CourseModel from "../models/course.model.js";
 import { HttpError } from "../utils/httpError.js";
+import { courseInput } from '../utils/courseInput.js';
+
+export const create = (body) => CourseModel.create(courseInput(body));
 
 export const getAll = () => CourseModel.find();
 

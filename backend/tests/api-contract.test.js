@@ -71,6 +71,24 @@ test("courses and recommendations retain their list/detail responses", async (t)
   assert.deepEqual(await request("/recommendations/getData"), { status: 200, body: [recommendation] });
 });
 
+test('course publishing validates, whitelists and returns the saved catalogue record', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const body = { courseTitle: 'New course', courseDescription: 'Learn coding.', category: 'Coding', level: 'Beginner', img: 'https://example.com/image.jpg', instructor: 'Teacher', createdBy: 'teacher-1', courseContent: [{ chapterId: 'chapter-1', chapterTitle: 'Start', chapterContent: [{ lectureId: 'lesson-1', lectureTitle: 'Intro', lectureUrl: 'https://youtu.be/PkZNo7MFNFg', lectureDuration: 5 }] }] };
+  let saved;
+  const create = t.mock.method(Course, 'create', value => { saved = { _id: 'published', ...value }; return saved; });
+  const result = await request('/courses', 'POST', { ...body, _id: 'injected', ignored: true });
+  assert.equal(result.status, 201); assert.equal(result.body._id, 'published');
+  assert.equal(result.body.createdBy, 'teacher-1'); assert.equal(result.body.ignored, undefined);
+  assert.equal(result.body.courseContent[0].chapterContent[0].durationSeconds, 300);
+  t.mock.method(Course, 'find', () => [saved]);
+  assert.deepEqual((await request('/courses')).body, [saved]);
+  for (const bad of [{}, { ...body, createdBy: '' }, { ...body, img: 'javascript:alert(1)' }, { ...body, courseContent: [] }, { ...body, courseContent: [{ ...body.courseContent[0], chapterContent: [{ ...body.courseContent[0].chapterContent[0], lectureUrl: 'bad' }] }] }]) assert.equal((await request('/courses', 'POST', bad)).status, 400);
+  assert.equal(create.mock.callCount(), 1);
+  create.mock.mockImplementation(() => { throw new Error('private database details'); });
+  const failure = await request('/courses', 'POST', body);
+  assert.equal(failure.status, 500); assert.deepEqual(failure.body, { message: 'Your course could not be published. Please try again.' });
+});
+
 test("attendance retains day/date selection, summary rounding, and upsert behaviour", async (t) => {
   const entry = { _id: "class", subject: "Practice" };
   const records = ["present", "present", "absent"].map((status) => ({ classId: "class", status }));
