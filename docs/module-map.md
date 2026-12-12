@@ -325,3 +325,5 @@ Planner labels/headings now read Notes and files and Quiz reminders while all ro
 Teacher form (#50): features/teaching/components/CourseForm.jsx uses FormField, ConfirmDialog, useUnsavedChanges and SyllabusList; lib/courseDraft.js owns validation, ordering and conversion. TeachPage lists own loader records. /teacher is canonical; /teach redirects.
 
 Publishing (#51): course.routes/controller/service add POST /courses; utils/courseInput.js whitelists and validates without altering legacy GET contracts. Frontend publishCourse in the existing course service updates its shared catalogue immediately; CourseForm retains failed entries. Render/backend and frontend redeploy required; role metadata is not secure authorization.
+
+Text preferences (#41): lib/textSize.js reads/applies bounded relative sizes, initialized in main.jsx. Footer TextSizeControl saves and syncs the setting; index.css respects system reduced motion and keeps 44px control targets.

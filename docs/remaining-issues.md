@@ -25,3 +25,11 @@ POST /courses validates/whitelists authored fields and 1–50 valid lessons, sto
 How to test: set Teacher; fill and preview a valid course; Publish once. Check it appears in Your courses and Courses, refresh and open its detail/player. Switch to a student and enrol in it. Stop/fail the API during Publish; verify the preview is retained and no success is shown. POST malformed fields/invalid lessons and check 400 {message}; simulate database failure and check safe 500 {message}, with the original logged only on the server. Existing GET /courses and /courses/:id must continue working. Closes #51.
 
 #51 validation: frontend lint/build passed, 60 frontend tests and 10 backend tests passed (isolated storage, real Express routes; no production writes).
+
+## #41 — Text size and reduced motion
+
+The footer has one three-choice text-size group (A−/A/A+), saved per browser and synchronized across tabs. Relative root sizes respect the browser's base size; controls keep 44px targets even at the smaller setting. Blocked storage still changes this visit and explains that it cannot save. System reduced-motion suppresses transitions/animation while allowing animation-end-driven toast cleanup. Decorative spinning is removed; loading feedback stays labelled.
+
+How to test: use each footer choice by keyboard, refresh, open another tab and check the size persists/syncs. Block localStorage writes and check the visit-only message. At 360px and 1280px choose A+ and inspect navigation, forms and cards. Enable the system reduced-motion preference and check skeletons, buttons and toast transitions do not animate. Closes #41.
+
+#41 validation: frontend lint/build and 61 frontend tests passed. Backend unchanged since the passing #51 suite.

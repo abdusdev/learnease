@@ -6,7 +6,7 @@ const PreFooter = () => {
   return (
     <section className=" text-amber-50 py-16 px-6 relative">
       <div className="max-w-4xl mx-auto text-center">
-        <Sparkles className="w-10 h-10 mx-auto mb-4 text-indigo-300 animate-spin-slow" />
+        <Sparkles className="w-10 h-10 mx-auto mb-4 text-indigo-300" />
         <h2 className="text-3xl sm:text-4xl font-bold mb-4">
           Take Your Learning to the Next Level
         </h2>
