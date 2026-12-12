@@ -1,146 +1,80 @@
-import { getUploads, uploadFile, deleteUpload } from "../../../services/upload.service.js";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { CloudUpload as FiUploadCloud, FileText as FiFileText, File as FiFile } from "lucide-react";
+import { File, FileText } from "lucide-react";
 import { toast } from "react-toastify";
+import { getUploads, uploadFile, deleteUpload } from "../../../services/upload.service.js";
+import Card from "../../../components/ui/Card.jsx";
+import FormField from "../../../components/ui/FormField.jsx";
+import SubmitButton from "../../../components/ui/SubmitButton.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
+import { FILE_ACCEPT, FILE_HINT, validateFile } from "../lib/fileValidation.js";
 
-const UploadComponent = () => {
-  const { user } = useUser();
+function UploadContent({ user }) {
   const [files, setFiles] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [error, setError] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  // Load files for logged-in user
+  const pending = useRef(false);
+  const fileInput = useRef(null);
   useEffect(() => {
     if (!user) return;
-
-    getUploads(user.id)
-      .then((res) => res.json())
-      .then((data) => setFiles(data))
-      .catch((err) => console.log(err));
+    let active = true;
+    getUploads(user.id).then((response) => response.json()).then((data) => { if (active) setFiles(data); }).catch(() => {});
+    return () => { active = false; };
   }, [user]);
-
-  const handleUpload = async (e) => {
-    e.preventDefault();
-    if (!selectedFile || !user) return;
-
+  const handleUpload = async (event) => {
+    event.preventDefault();
+    if (pending.current || !user) return;
+    const message = validateFile(selectedFile);
+    setError(message);
+    if (message) { fileInput.current?.focus(); return; }
+    pending.current = true;
     setLoading(true);
-    const formData = new FormData();
-    formData.append("file", selectedFile);
-    formData.append("userId", user.id); // associate file with user
-
+    setSaveError("");
+    const body = new FormData();
+    body.append("file", selectedFile);
+    body.append("userId", user.id);
     try {
-      const res = await uploadFile(formData);
-      if (!res.ok) throw new Error("Upload failed");
-      const newFile = await res.json();
-      setFiles((prev) => [newFile, ...prev]);
+      const response = await uploadFile(body);
+      if (!response.ok) throw new Error("Upload failed");
+      const newFile = await response.json();
+      setFiles((previous) => [newFile, ...previous]);
       setSelectedFile(null);
+      fileInput.current.value = "";
       toast.success("File uploaded.");
-    } catch (err) {
-      console.log(err);
-      toast.error("File could not be uploaded. Check your connection and try again.");
-    } finally {
-      setLoading(false);
-    }
+    } catch {
+      const message = "File could not be uploaded. Check your connection and try again; your file is still selected.";
+      setSaveError(message);
+      toast.error(message);
+    } finally { pending.current = false; setLoading(false); }
   };
-
   const handleDelete = async (id) => {
     try {
-      const res = await deleteUpload(id);
-      if (!res.ok) throw new Error("Delete failed");
-      setFiles((prev) => prev.filter((f) => f._id !== id));
+      const response = await deleteUpload(id);
+      if (!response.ok) throw new Error("Delete failed");
+      setFiles((previous) => previous.filter((file) => file._id !== id));
       toast.success("File deleted.");
       return true;
-    } catch (err) {
-      console.log(err);
+    } catch {
       toast.error("File could not be deleted. Try again.");
       return false;
     }
   };
-
-  const getFileIcon = (url) => {
-    if (url.match(/\.(pdf)$/i))
-      return <FiFileText className="text-5xl text-red-500 mb-2" />;
-    return <FiFile className="text-5xl text-gray-400 mb-2" />;
-  };
-
-  return (
-    <div className="space-y-8">
-      <form onSubmit={handleUpload} className="flex flex-col items-center">
-        <input
-          type="file"
-          id="fileInput"
-          onChange={(e) => setSelectedFile(e.target.files[0])}
-          className="hidden"
-        />
-        <div
-          onClick={() => document.getElementById("fileInput").click()}
-          className="w-full max-w-md h-36 bg-white rounded-3xl flex flex-col items-center justify-center border-2 border-dashed border-gray-300 cursor-pointer hover:border-indigo-500 transition relative shadow-sm"
-        >
-          <FiUploadCloud className="text-6xl text-indigo-500 mb-3" />
-          <p className="text-gray-700 font-medium text-center">
-            {selectedFile
-              ? selectedFile.name
-              : "Click here or drag file to upload"}
-          </p>
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading || !selectedFile}
-          className="mt-4 px-8 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition"
-        >
-          {loading ? "Uploading..." : "Upload"}
-        </button>
-      </form>
-
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {files.map((file) => (
-          <div
-            key={file._id}
-            className="bg-gray-900 p-4 rounded-xl shadow-lg flex flex-col items-center transition hover:scale-105"
-          >
-            <div className="w-full h-32 flex items-center justify-center mb-3">
-              {file.url.match(/\.(jpg|jpeg|png|gif|webp)$/i) ? (
-                <img
-                  src={file.url}
-                  alt={file.name}
-                  className="w-full h-full object-contain rounded-lg"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center text-center">
-                  {getFileIcon(file.url)}
-                  <span className="text-gray-300 text-sm wrap-break-word">
-                    {file.name}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <div className="flex gap-2">
-              <a
-                href={
-                  file.url.match(/\.pdf$/i)
-                    ? file.url
-                    : `https://docs.google.com/viewer?url=${encodeURIComponent(
-                        file.url
-                      )}&embedded=true`
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-1 bg-blue-600 hover:bg-blue-700 rounded text-white text-sm font-medium transition"
-              >
-                Preview
-              </a>
-
-              <DeleteAction name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default UploadComponent;
+  return <div className="space-y-8">
+    <Card as="form" noValidate onSubmit={handleUpload} className="mx-auto flex max-w-md flex-col gap-4">
+      <FormField label="Study file" name="file" type="file" inputRef={fileInput} accept={FILE_ACCEPT} hint={FILE_HINT} error={error} disabled={loading} onChange={(event) => { const file = event.target.files?.[0] || null; setSelectedFile(file); setError(file ? validateFile(file) : ""); }} required />
+      {saveError && <p role="alert" className="text-red-200">{saveError}</p>}
+      <SubmitButton busy={loading} busyLabel="Uploading file…">Upload file</SubmitButton>
+    </Card>
+    <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">{files.map((file) => <Card key={file._id} className="flex min-w-0 flex-col items-center gap-4">
+      <div className="flex h-32 w-full items-center justify-center">{/\.(jpg|jpeg|png|gif|webp)$/i.test(file.url) ? <img src={file.url} alt={file.name} className="h-full w-full rounded-control object-contain" /> : /\.pdf$/i.test(file.url) ? <FileText size={48} aria-hidden="true" /> : <File size={48} aria-hidden="true" />}</div>
+      <p className="w-full text-center text-sm text-muted [overflow-wrap:anywhere]">{file.name}</p>
+      <div className="flex flex-wrap gap-2"><a href={/\.pdf$/i.test(file.url) ? file.url : `https://docs.google.com/viewer?url=${encodeURIComponent(file.url)}&embedded=true`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white">Preview</a><DeleteAction name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} /></div>
+    </Card>)}</div>
+  </div>;
+}
+export default function UploadComponent() {
+  const { user } = useUser();
+  return <UploadContent key={user?.id} user={user} />;
+}

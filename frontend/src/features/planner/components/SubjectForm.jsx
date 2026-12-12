@@ -1,65 +1,18 @@
-import { useEffect, useState } from "react";
+import Button from "../../../components/ui/Button.jsx";
+import Card from "../../../components/ui/Card.jsx";
+import FormField from "../../../components/ui/FormField.jsx";
+import SubmitButton from "../../../components/ui/SubmitButton.jsx";
+import useValidatedForm from "../../../hooks/useValidatedForm.js";
+import { validateSubject, WEEKDAYS } from "../lib/validation.js";
 
-const SubjectForm = ({ onAdd, editData }) => {
-  const [subject, setSubject] = useState("");
-  const [day, setDay] = useState("");
-  const [time, setTime] = useState("");
-
-  // Load existing data during edit
-  useEffect(() => {
-    if (editData) {
-      setSubject(editData.subject);
-      setDay(editData.day);
-      setTime(editData.time);
-    }
-  }, [editData]);
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (!subject || !day || !time) return;
-
-    onAdd({ subject, day, time });
-
-    setSubject("");
-    setDay("");
-    setTime("");
-  };
-
-  return (
-    <form
-      onSubmit={submit}
-      className="p-4 bg-gray-800 rounded-xl flex gap-4 flex-wrap"
-    >
-      <input
-        placeholder="Subject"
-        className="px-3 py-2 rounded bg-gray-700 text-white"
-        value={subject}
-        onChange={(e) => setSubject(e.target.value)}
-      />
-
-      <select
-        className="px-3 py-2 rounded bg-gray-700 text-white"
-        value={day}
-        onChange={(e) => setDay(e.target.value)}
-      >
-        <option value="">Day</option>
-        {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((d) => (
-          <option key={d}>{d}</option>
-        ))}
-      </select>
-
-      <input
-        type="time"
-        className="px-3 py-2 rounded bg-gray-700 text-white"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-      />
-
-      <button className="px-4 py-2 bg-indigo-600 rounded text-white">
-        {editData ? "Update" : "Add"}
-      </button>
-    </form>
-  );
-};
-
-export default SubjectForm;
+export default function SubjectForm({ onAdd, editData, onCancel }) {
+  const form = useValidatedForm({ subject: editData?.subject || "", day: editData?.day || "", time: editData?.time || "" }, validateSubject, onAdd);
+  return <Card as="form" noValidate onSubmit={form.submit} className="mx-auto flex max-w-md flex-col gap-4">
+    <FormField label="Subject" name="subject" value={form.values.subject} error={form.errors.subject} onChange={(event) => form.change("subject", event.target.value)} maxLength={160} required disabled={form.busy} />
+    <FormField as="select" label="Weekday" name="day" value={form.values.day} error={form.errors.day} onChange={(event) => form.change("day", event.target.value)} required disabled={form.busy}><option value="">Choose a weekday</option>{WEEKDAYS.map((day) => <option key={day}>{day}</option>)}</FormField>
+    <FormField label="Class time" name="time" type="time" value={form.values.time} error={form.errors.time} onChange={(event) => form.change("time", event.target.value)} hint="This study slot repeats weekly." required disabled={form.busy} />
+    {form.saveError && <p role="alert" className="text-red-200">{form.saveError}</p>}
+    <SubmitButton busy={form.busy} busyLabel="Saving study slot…">{editData ? "Update study slot" : "Add study slot"}</SubmitButton>
+    {editData && <Button variant="secondary" disabled={form.busy} onClick={onCancel}>Cancel edit</Button>}
+  </Card>;
+}

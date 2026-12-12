@@ -77,7 +77,9 @@ const AssignmentsPage = () => {
     <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
       <PageHeader title="Your Assignments" />
       <AssignmentForm
+        key={`${user?.id}:${editId || "new"}`}
         onAdd={addAssignment}
+        onCancel={() => setEditId(null)}
         editData={assignments.find((item) => item._id === editId) || null}
       />
       <AssignmentsTable

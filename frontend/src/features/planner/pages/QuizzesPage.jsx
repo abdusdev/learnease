@@ -50,7 +50,9 @@ const QuizzesPage = () => {
       <PageHeader title="Your Reminders" />
 
       <QuizForm
+        key={`${user?.id}:${editData?._id || "new"}`}
         userId={user?.id}
+        onCancel={() => setEditData(null)}
         editData={editData}
         onSuccess={handleAddOrUpdate}
       />

@@ -91,7 +91,9 @@ const TimeTablePage = () => {
       <PageHeader title="Your Timetable" />
 
       <SubjectForm
+        key={`${user?.id}:${editId || "new"}`}
         onAdd={addSubject}
+        onCancel={() => setEditId(null)}
         editData={subjects.find((item) => item._id === editId) || null}
       />
 

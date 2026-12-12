@@ -22,5 +22,5 @@ export default function DeleteAction({ name, actionLabel, onDelete }) {
       setBusy(false);
     }
   };
-  return <><Button variant="danger" aria-label={`${actionLabel}: ${name}`} onClick={() => { setError(""); setOpen(true); }}>Delete</Button><ConfirmDialog open={open} title={`${actionLabel}?`} description={`Delete “${name}”? This cannot be undone.`} confirmLabel={actionLabel} cancelLabel="Cancel" confirmVariant="danger" busy={busy} error={error} onCancel={() => setOpen(false)} onConfirm={confirm} /></>;
+  return <><Button variant="danger" aria-label={`${actionLabel}: ${name}`} onClick={() => { setError(""); setOpen(true); }}>Delete</Button><ConfirmDialog open={open} title={`${actionLabel}?`} description={`Delete “${name}”? This cannot be undone.`} confirmLabel={actionLabel} cancelLabel="Cancel" confirmVariant="danger" busy={busy} busyLabel="Deleting… Please wait." error={error} onCancel={() => setOpen(false)} onConfirm={confirm} /></>;
 }

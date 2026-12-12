@@ -1,75 +1,32 @@
 import { updateQuizReminder, addQuizReminder } from "../../../services/quiz.service.js";
-import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
+import Button from "../../../components/ui/Button.jsx";
+import Card from "../../../components/ui/Card.jsx";
+import FormField from "../../../components/ui/FormField.jsx";
+import SubmitButton from "../../../components/ui/SubmitButton.jsx";
+import useValidatedForm from "../../../hooks/useValidatedForm.js";
+import { localDateValue, validateQuizReminder } from "../lib/validation.js";
 
-const QuizForm = ({ userId, editData, onSuccess }) => {
-  const [quizName, setQuizName] = useState("");
-  const [quizDate, setQuizDate] = useState("");
-  const [quizTime, setQuizTime] = useState("");
-
-  useEffect(() => {
-    if (editData) {
-      setQuizName(editData.quizName);
-      setQuizDate(editData.quizDate);
-      setQuizTime(editData.quizTime);
-    }
-  }, [editData]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
+export default function QuizForm({ userId, editData, onSuccess, onCancel }) {
+  const save = async (values) => {
     try {
-      let res;
-      if (editData) {
-        // Update
-        res = await updateQuizReminder(editData._id, { quizName, quizDate, quizTime, userId });
-      } else {
-        // Add new
-        res = await addQuizReminder({ quizName, quizDate, quizTime, userId });
-      }
-
-      if (!res.ok) throw new Error("Save failed");
-      const data = await res.json();
-      onSuccess(data);
-      setQuizName("");
-      setQuizDate("");
-      setQuizTime("");
+      const response = editData ? await updateQuizReminder(editData._id, { ...values, userId }) : await addQuizReminder({ ...values, userId });
+      if (!response.ok) throw new Error("Save failed");
+      onSuccess(await response.json());
       toast.success(editData ? "Quiz reminder updated." : "Quiz reminder added.");
-    } catch (err) {
-      console.error("Error submitting quiz:", err);
+      return true;
+    } catch {
       toast.error("Quiz reminder could not be saved. Try again.");
+      return false;
     }
   };
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md mx-auto bg-gray-900 p-6 rounded-xl shadow-xl">
-      <input
-        type="text"
-        placeholder="Quiz Name"
-        value={quizName}
-        onChange={(e) => setQuizName(e.target.value)}
-        required
-        className="p-2 rounded bg-gray-800 text-white"
-      />
-      <input
-        type="date"
-        value={quizDate}
-        onChange={(e) => setQuizDate(e.target.value)}
-        required
-        className="p-2 rounded bg-gray-800 text-white"
-      />
-      <input
-        type="time"
-        value={quizTime}
-        onChange={(e) => setQuizTime(e.target.value)}
-        required
-        className="p-2 rounded bg-gray-800 text-white"
-      />
-      <button type="submit" className="bg-green-600 hover:bg-green-700 text-white py-2 rounded">
-        {editData ? "Update" : "Add"} Quiz
-      </button>
-    </form>
-  );
-};
-
-export default QuizForm;
+  const form = useValidatedForm({ quizName: editData?.quizName || "", quizDate: editData?.quizDate?.slice(0, 10) || "", quizTime: editData?.quizTime || "" }, validateQuizReminder, save);
+  return <Card as="form" noValidate onSubmit={form.submit} className="mx-auto flex max-w-md flex-col gap-4">
+    <FormField label="Quiz reminder name" name="quizName" value={form.values.quizName} error={form.errors.quizName} onChange={(event) => form.change("quizName", event.target.value)} maxLength={160} required disabled={form.busy} />
+    <FormField label="Quiz date" name="quizDate" type="date" min={localDateValue()} value={form.values.quizDate} error={form.errors.quizDate} onChange={(event) => form.change("quizDate", event.target.value)} required disabled={form.busy} />
+    <FormField label="Quiz time" name="quizTime" type="time" value={form.values.quizTime} error={form.errors.quizTime} onChange={(event) => form.change("quizTime", event.target.value)} hint="Choose a future date and time." required disabled={form.busy} />
+    {form.saveError && <p role="alert" className="text-red-200">{form.saveError}</p>}
+    <SubmitButton busy={form.busy} busyLabel="Saving quiz reminder…">{editData ? "Update quiz reminder" : "Add quiz reminder"}</SubmitButton>
+    {editData && <Button variant="secondary" disabled={form.busy} onClick={onCancel}>Cancel edit</Button>}
+  </Card>;
+}
