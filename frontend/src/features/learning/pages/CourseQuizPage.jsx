@@ -27,7 +27,7 @@ export default function CourseQuizPage() {
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: "Course quiz" }]} />
     <PageHeader title={`${course.courseTitle} quiz`} description={`${questions.length} questions. Choose one answer for each. You can take the quiz any time after enrolling.`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
-    <QuizAttempt key={`${learning.userId}:${courseId}`} questions={questions} />
+    <QuizAttempt key={`${learning.userId}:${courseId}`} questions={questions} userId={learning.userId} courseId={courseId} />
     <div className="mt-6"><Button to={coursePath} variant="secondary">Back to course</Button></div>
   </main>;
 }

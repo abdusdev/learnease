@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { createBrowserRouter, createRoutesFromElements, Outlet, Route, RouterProvider } from 'react-router-dom';
 import RouteEffects from './RouteEffects.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import RouteContent from './RouteContent.jsx';
@@ -28,13 +28,37 @@ const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningP
 const LessonPlayerPage = lazy(() => import('../features/learning/pages/LessonPlayerPage.jsx'));
 const CourseQuizPage = lazy(() => import('../features/learning/pages/CourseQuizPage.jsx'));
 
-function App() {
+function AppLayout() {
   return (
-    <BrowserRouter>
+    <>
       <RouteEffects />
       <Navbar />
    
-      <Routes>
+      <Outlet />
+      <Footer />
+
+      <ToastContainer
+        position="top-center"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        toastStyle={{ marginTop: '65px' }}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Slide}
+      />
+    </>
+  );
+}
+
+// A data router enables useBlocker for quiz leave confirmation, including Back/Forward.
+// The existing paths, route guards and shared layout are preserved.
+const router = createBrowserRouter(createRoutesFromElements(
+  <Route element={<AppLayout />}>
         {/* Public routes */}
         <Route path="/" element={<HomePage />} />
         <Route path="/signin/*" element={<SignInPage />} />
@@ -63,27 +87,9 @@ function App() {
 
         {/* Catch-all redirect */}
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+  </Route>
+));
 
-         <Footer/>
-
-      {/* ToastContainer */}
-      <ToastContainer
-        position="top-center"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        toastStyle={{ marginTop: '65px' }}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-        transition={Slide}
-      />
-    </BrowserRouter>
-  );
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App;
