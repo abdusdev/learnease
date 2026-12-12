@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -18,6 +18,24 @@ export default function Navbar() {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef(null);
+  const navRef = useRef(null);
+
+  // Menus close after any navigation, including the logo and the browser's Back button.
+  useEffect(() => {
+    setIsOpen(false);
+    navRef.current?.querySelectorAll("details[open]").forEach((details) => details.removeAttribute("open"));
+  }, [location.key]);
+
+  // The planner list also closes when the user clicks or taps outside it.
+  useEffect(() => {
+    const closeOutside = (event) => {
+      navRef.current?.querySelectorAll("details[open]").forEach((details) => {
+        if (!details.contains(event.target)) details.removeAttribute("open");
+      });
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
   const returnTo = getSafeReturnTo(`${location.pathname}${location.search}${location.hash}`);
   const signInUrl = `/signin?redirect_url=${encodeURIComponent(returnTo)}`;
   const plannerActive = plannerLinks.some((link) => location.pathname === link.path);
@@ -50,7 +68,7 @@ export default function Navbar() {
       openDetails[0]?.querySelector("summary")?.focus();
     }
   };
-  return <nav aria-label="Main navigation" onKeyDown={handleEscape} className="fixed left-0 top-0 z-20 w-full bg-white shadow-md">
+  return <nav ref={navRef} aria-label="Main navigation" onKeyDown={handleEscape} className="fixed left-0 top-0 z-20 w-full bg-white shadow-md">
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <Link to="/" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-xl font-semibold text-slate-800"><img src="/design-education-learning-svgrepo-com.svg" alt="" className="h-7 w-9" />LearnEase</Link>
       <div className="hidden items-center gap-2 md:flex">{navigationLinks()}{authControls()}</div>
