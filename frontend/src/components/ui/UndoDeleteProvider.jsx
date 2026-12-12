@@ -31,7 +31,7 @@ function UndoNotice({ entry, queue }) {
     });
   };
   if (!active) return null;
-  return <div className="min-w-0 space-y-2 text-slate-900"><p className="[overflow-wrap:anywhere]">{entry.resource === 'learning' ? `You left ${entry.label}. Undo within five seconds to keep your progress.` : `${entry.label} removed. Undo within five seconds.`}</p><Button ref={button} aria-label={`Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></div>;
+  return <div className="min-w-0 space-y-2 text-slate-900"><p className="[overflow-wrap:anywhere]">{entry.resource === 'learning' ? `You left ${entry.label}. Undo within five seconds to keep your progress.` : `${entry.label} removed. Undo within five seconds.`}</p><Button ref={button} aria-label={entry.resource === 'learning' ? `Undo leaving ${entry.label}` : `Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></div>;
 }
 
 export default function UndoDeleteProvider({ children }) {

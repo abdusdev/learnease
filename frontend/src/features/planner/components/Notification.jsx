@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useUser } from '@clerk/clerk-react';
 import { toast } from 'react-toastify';
 import { getTimetable } from '../../../services/timetable.service.js';
@@ -7,20 +7,28 @@ import { claimReminder, readReminderSetting, reminderKey, reminderSlots } from '
 import { ReminderContext } from '../lib/reminderContext.js';
 
 const FIELDS = ['_id', 'subject', 'day', 'time'];
+const readSetting = userId => ({ userId, enabled: Boolean(userId) && readReminderSetting(userId), message: '' });
+
 function ReminderSession({ userId, children }) {
-  const [enabled, setEnabled] = useState(() => readReminderSetting(userId));
+  const [setting, setSetting] = useState(() => readSetting(userId));
+  // Reset for a new account without remounting the pages inside this provider.
+  if (setting.userId !== userId) setSetting(readSetting(userId));
+  const { enabled, message } = setting;
+  const update = useCallback(change => setSetting(previous => previous.userId === userId ? { ...previous, ...change } : previous), [userId]);
+  const setEnabled = useCallback(value => update({ enabled: value }), [update]);
+  const setMessage = useCallback(value => update({ message: value }), [update]);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
   const pending = useRef(false);
   const sent = useRef(new Set());
   const supported = 'Notification' in window && window.isSecureContext;
   const list = useUndoableList(getTimetable, enabled ? userId : null, FIELDS, 'timetable');
   const { retry } = list;
   useEffect(() => {
+    if (!userId) return;
     const sync = event => { if (event.key === reminderKey(userId) || event.key === null) setEnabled(readReminderSetting(userId)); };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, [userId]);
+  }, [userId, setEnabled]);
   useEffect(() => {
     if (!enabled) return;
     const refresh = () => retry();
@@ -30,7 +38,7 @@ function ReminderSession({ userId, children }) {
     return () => { clearInterval(timer); window.removeEventListener('learnease:timetable-changed', refresh); window.removeEventListener('focus', refresh); };
   }, [enabled, retry]);
   useEffect(() => {
-    if (!enabled || list.loading || list.error) return;
+    if (!enabled || !list.data.length) return;
     let timer;
     function tick() {
       clearTimeout(timer);
@@ -51,7 +59,7 @@ function ReminderSession({ userId, children }) {
     window.addEventListener('focus', tick);
     document.addEventListener('visibilitychange', tick);
     return () => { clearTimeout(timer); window.removeEventListener('focus', tick); document.removeEventListener('visibilitychange', tick); };
-  }, [enabled, list.data, list.loading, list.error, supported, userId]);
+  }, [enabled, list.data, supported, userId, setMessage]);
   async function toggle() {
     if (pending.current) return;
     if (enabled) {
@@ -69,11 +77,12 @@ function ReminderSession({ userId, children }) {
     } catch { setMessage('Reminders could not be turned on. Check your browser settings and try again.'); }
     finally { pending.current = false; setBusy(false); }
   }
-  return <ReminderContext.Provider value={{ enabled, busy, supported, toggle, message: !supported ? 'This browser cannot show device notifications.' : message, loading: list.loading, loadError: list.error, retry }}>{children}</ReminderContext.Provider>;
+  const value = userId ? { enabled, busy, supported, toggle, message: !supported ? 'This browser cannot show device notifications.' : message, loadError: list.data.length ? '' : list.error, retry } : null;
+  return <ReminderContext.Provider value={value}>{children}</ReminderContext.Provider>;
 }
 
 // Mounted once outside route/hidden-tool boundaries; no permission request on load.
 export default function ClassNotification({ children }) {
   const { user } = useUser();
-  return user ? <ReminderSession key={user.id} userId={user.id}>{children}</ReminderSession> : children;
+  return <ReminderSession userId={user?.id ?? null}>{children}</ReminderSession>;
 }

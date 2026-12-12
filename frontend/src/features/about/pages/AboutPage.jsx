@@ -78,7 +78,7 @@ const AboutPage = () => {
       {/* Call to Action Section */}
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-amber-400">
-          Join the Learnease Create a course
+          Ready to start learning?
         </h2>
         <p className="text-amber-50/90 mb-6">
           Reopen Quick guide from your account menu. Turn on study reminders in My Planner → Timetable. They work while LearnEase is open. Use the footer to change text size.

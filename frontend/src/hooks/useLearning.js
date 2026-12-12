@@ -24,7 +24,12 @@ export default function useLearning() {
     leaveCourse: (courseId, name) => Boolean(deletion?.queue.stage({ ownerId: userId, resource: 'learning', record: { _id: courseId }, label: name, triggerLabel: `Course options: ${name}` })),
     courses: catalogue.courses, coursesLoading: catalogue.loading, coursesError: catalogue.error, retryCourses: catalogue.retry,
     retry: () => store.refreshLearning(userId),
-    enrol: (courseId) => store.enrol(userId, courseId, options(courseId)),
+    enrol: (courseId) => {
+      // Enrolling again during the undo window cancels the pending leave.
+      const leaving = deletion?.queue.getSnapshot().find(entry => entry.ownerId === userId && entry.resource === 'learning' && entry.record._id === courseId && entry.status === 'undoable');
+      if (leaving) deletion.queue.undo(leaving.key, leaving.toastId);
+      return store.enrol(userId, courseId, options(courseId));
+    },
     markComplete: (courseId, lectureId) => store.markComplete(userId, courseId, lectureId, options(courseId)),
     unmark: (courseId, lectureId) => store.unmark(userId, courseId, lectureId, options(courseId)),
     setLast,
