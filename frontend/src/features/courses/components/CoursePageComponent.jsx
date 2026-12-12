@@ -36,22 +36,6 @@ function CoursePageComponent() {
             }}
           />
 
-          {/* Ratings + Students + Educator */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2">
-              <span className="text-white text-sm">
-                ({data?.courseRatings?.length || 0} ratings) ·{" "}
-                {data?.enrolledStudents?.length || 0} students
-              </span>
-            </div>
-
-            {/* Instructor */}
-            <p className="text-white/80">
-              Course by{" "}
-              <span className="underline text-blue-400">GreatStack</span>
-            </p>
-          </div>
-
           {/* Course Structure */}
           <div>
             <h2 className="text-2xl font-semibold  mb-4">

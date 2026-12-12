@@ -1,5 +1,7 @@
 # HCI principles applied
 
+Issue #5: Familiarity and satisfaction — course cards and details show Free without invented ratings, urgency, instructor claims or testimonials. Existing course layout remains recognizable; unavailable enrolment is explained. See `features/courses/components/` and `features/home/pages/HomePage.jsx` under `frontend/src/`.
+
 | Issue | Principle | Implementation | How to observe |
 | --- | --- | --- | --- |
 | #1 | Learnability | Root `README.md`, `frontend/.env.example`, `backend/.env.example` | Follow the two-terminal setup, identify each environment variable, and use the route list to find the current screens. |
