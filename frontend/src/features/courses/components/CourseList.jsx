@@ -6,6 +6,9 @@ import { useSearchParams } from "react-router-dom";
 import FormField from "../../../components/ui/FormField.jsx";
 import Button from "../../../components/ui/Button.jsx";
 import { filterCourses } from "../lib/filterCourses.js";
+import EmptyState from "../../../components/ui/EmptyState.jsx";
+import Skeleton from "../../../components/ui/Skeleton.jsx";
+import Card from "../../../components/ui/Card.jsx";
 
 export default function CourseList() {
   const { courses, loading, error, retry } = useCourses();
@@ -36,7 +39,10 @@ export default function CourseList() {
     </div>
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><p role="status" aria-live="polite">Showing {filtered.length} of {courses.length} courses</p><Button variant="secondary" onClick={clearFilters}>Clear filters</Button></div>
     <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
-    {filtered.length === 0 && <p className="my-8 text-muted">No courses match. Change your search or clear the filters.</p>}
-    <div id="course-results" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((course) => <CourseCard key={course.id} course={course} catalogueSearch={catalogueSearch} />)}</div>
+    {filtered.length === 0 && <EmptyState title="No courses match" description="Try another subject or clear the filters to see all courses." action={<Button variant="secondary" onClick={clearFilters}>Show all courses</Button>} />}
+    <div id="course-results" aria-busy={loading} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {filtered.map((course) => <CourseCard key={course.id} course={course} catalogueSearch={catalogueSearch} />)}
+      {loading && [0, 1, 2].map((index) => <Card key={`loading-${index}`} as="div" aria-hidden="true"><Skeleton className="h-40 w-full" /><Skeleton className="mt-4 h-6 w-2/3" /><Skeleton className="mt-3 h-4 w-full" /><Skeleton className="mt-2 h-4 w-4/5" /></Card>)}
+    </div>
   </main>;
 }
