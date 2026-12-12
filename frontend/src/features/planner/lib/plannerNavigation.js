@@ -1,8 +1,8 @@
 export const PLANNER_TABS = [
   { id: "timetable", label: "Timetable", legacyPath: "/timetable" },
   { id: "assignments", label: "Assignments", legacyPath: "/assignments" },
-  { id: "files", label: "Notes and files", legacyPath: "/uploads" },
-  { id: "reminders", label: "Quiz reminders", legacyPath: "/quizzes" },
+  { id: "files", label: "Files", legacyPath: "/uploads" },
+  { id: "reminders", label: "Reminders", legacyPath: "/quizzes" },
   { id: "activity", label: "Activity", legacyPath: "/attendance" },
 ];
 

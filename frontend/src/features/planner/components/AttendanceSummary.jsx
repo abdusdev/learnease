@@ -1,20 +1,8 @@
-import Card from "../../../components/ui/Card.jsx";
-import EmptyState from "../../../components/ui/EmptyState.jsx";
-import Button from "../../../components/ui/Button.jsx";
-import { CalendarCheck } from "lucide-react";
-
-// Retain the existing card layout; totals now describe real browser learning activity.
-export default function AttendanceSummary({ summaries, embedded = false, retryCourses }) {
-  const Heading = embedded ? "h3" : "h2";
-  const SubjectHeading = embedded ? "h4" : "h3";
-  return <section className="mt-8 space-y-4">
-    <Heading className={embedded ? "text-xl font-bold" : "text-2xl font-bold"}>Study days by course</Heading>
-    <p className="text-sm text-muted">How many of the last seven days you studied each course.</p>
-    {!summaries.length ? <EmptyState title="No enrolled courses yet" description="Enrol in a course and open a lesson to start recording your study days." action={<Button to="/courselist">Browse courses</Button>} />
-      : <div className="grid gap-4 md:grid-cols-3">{summaries.map((item) => <Card key={item.courseId} className="space-y-3">
-        <SubjectHeading className={embedded ? "text-lg font-semibold" : "text-xl font-semibold"}>{item.course?.courseTitle || "Saved course unavailable"}</SubjectHeading>
-        <p className="flex items-center gap-2"><CalendarCheck size={20} aria-hidden="true" />{item.studyDays} of 7 days studied</p>
-        {item.course ? <Button to={`/course-page/${encodeURIComponent(item.courseId)}`} variant="secondary">View course</Button> : <><p className="text-sm text-muted">Your study days are safe. Retry to see the course name.</p><Button variant="secondary" onClick={retryCourses}>Retry course loading</Button></>}
-      </Card>)}</div>}
-  </section>;
+import { Anchor, Box, Text, Title } from '@mantine/core';
+import { Link } from 'react-router-dom';
+import DataTable from '../../../components/ui/DataTable.jsx';
+import EmptyState from '../../../components/ui/EmptyState.jsx';
+import Button from '../../../components/ui/Button.jsx';
+export default function AttendanceSummary({ summaries, retryCourses }) {
+  return <Box component="section"><Title order={2} mb="sm">Study days by course</Title><Text size="sm" c="dimmed" mb="md">Days you opened or completed a lesson in the last week.</Text>{!summaries.length ? <EmptyState title="No enrolled courses yet" description="Enrol and open a lesson to record your study days." action={<Button to="/courselist">Browse courses</Button>} /> : <DataTable label="Study days by course" minWidth={400} rows={summaries} rowKey={row => row.courseId} columns={[{ key: 'course', label: 'Course', render: item => item.course ? <Anchor component={Link} to={`/course-page/${encodeURIComponent(item.courseId)}`}>{item.course.courseTitle}</Anchor> : <><Text size="sm">Saved course unavailable</Text><Button variant="subtle" onClick={retryCourses}>Retry course loading</Button></> }, { key: 'studyDays', label: 'Days studied', render: item => `${item.studyDays} of 7 days` }]} />}</Box>;
 }

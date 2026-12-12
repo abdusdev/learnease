@@ -1,82 +1,13 @@
-import Button from "../../../components/ui/Button.jsx";
-import Card from "../../../components/ui/Card.jsx";
-import DeleteAction from "../../../components/ui/DeleteAction.jsx";
-import { formatDateReadable, formatTime12h } from "../lib/display.js";
-import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { useMemo } from "react";
-import { AlertTriangle, CalendarClock, Clock3, CircleHelp } from "lucide-react";
-import { assignmentStatus, sortAssignments } from "../lib/assignments.js";
-import usePlannerClock from "../hooks/usePlannerClock.js";
-
-const statuses = {
-  overdue: { icon: AlertTriangle, label: "Overdue", style: "text-danger" },
-  today: { icon: Clock3, label: "Due today", style: "text-warning" },
-  upcoming: { icon: CalendarClock, label: "Upcoming", style: "text-muted" },
-  unavailable: { icon: CircleHelp, label: "Deadline unavailable", style: "text-muted" },
-};
-
-const columns = [
-    { accessorKey: "assignmentName", header: "Assignment" },
-    {
-      id: "status", header: "Status",
-      cell: ({ row, table }) => {
-        const status = statuses[assignmentStatus(row.original, table.options.meta.now)];
-        const Icon = status.icon;
-        return <span className={`inline-flex items-center gap-2 font-semibold ${status.style}`}><Icon size={20} className="shrink-0" aria-hidden="true" />{status.label}</span>;
-      },
-    },
-    { 
-      accessorKey: "deadlineDate", 
-      header: "Deadline Date",
-      cell: ({ getValue }) => formatDateReadable(getValue())
-    },
-    { 
-      accessorKey: "deadlineTime", 
-      header: "Deadline Time",
-      cell: ({ getValue }) => formatTime12h(getValue())
-    },
-    {
-      header: "Actions",
-      cell: ({ row, table }) => (
-        <div className="flex gap-2 justify-center">
-          <Button variant="secondary" onClick={() => table.options.meta.onEdit(row.original._id)}>Edit</Button>
-          <DeleteAction undoable name={row.original.assignmentName} actionLabel="Delete assignment" onDelete={() => table.options.meta.onDelete(row.original._id)} />
-        </div>
-      ),
-    },
-];
-
-const AssignmentsTable = ({ data, onEdit, onDelete }) => {
-  const sorted = useMemo(() => sortAssignments(data), [data]);
-  const now = usePlannerClock();
-
-
-  const table = useReactTable({ data: sorted, columns, meta: { now, onEdit, onDelete }, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
-
-  return (
-    <Card as="div" className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[650px] border-collapse">
-        <thead className="bg-surface text-muted text-sm uppercase tracking-wider">
-          {table.getHeaderGroups().map(hg => (
-            <tr key={hg.id}>
-              {hg.headers.map(header => (
-                <th key={header.id} className="py-4 px-4 border-b border-outline">{flexRender(header.column.columnDef.header)}</th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows.map((row, i) => (
-            <tr key={row.id} className={i % 2 === 0 ? "bg-surface" : "bg-surface hover:bg-gray-700"}>
-              {row.getVisibleCells().map(cell => (
-                <td key={cell.id} className="py-4 px-4 border-b border-outline text-ink">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Card>
-  );
-};
-
-export default AssignmentsTable;
+import { useMemo } from 'react';
+import { Group, Text } from '@mantine/core';
+import { AlertTriangle, CalendarClock, Clock3, CircleHelp } from 'lucide-react';
+import DataTable from '../../../components/ui/DataTable.jsx';
+import RowActions from '../../../components/ui/RowActions.jsx';
+import { formatDateReadable, formatTime12h } from '../lib/display.js';
+import { assignmentStatus, sortAssignments } from '../lib/assignments.js';
+import usePlannerClock from '../hooks/usePlannerClock.js';
+const statuses = { overdue: { icon: AlertTriangle, label: 'Overdue' }, today: { icon: Clock3, label: 'Due today' }, upcoming: { icon: CalendarClock, label: 'Upcoming' }, unavailable: { icon: CircleHelp, label: 'Deadline unavailable' } };
+export default function AssignmentsTable({ data, onEdit, onDelete }) {
+  const rows = useMemo(() => sortAssignments(data), [data]), now = usePlannerClock();
+  return <DataTable label="Assignments and deadlines" minWidth={720} rows={rows} columns={[{ key: 'assignmentName', label: 'Assignment' }, { key: 'deadline', label: 'Deadline', render: row => <><Text size="sm">{formatDateReadable(row.deadlineDate)}</Text><Text size="sm" c="dimmed">{formatTime12h(row.deadlineTime)}</Text></> }, { key: 'status', label: 'Status', render: row => { const status = statuses[assignmentStatus(row, now)], Icon = status.icon; return <Group gap={6} wrap="nowrap"><Icon size={17} aria-hidden="true" /><Text size="sm">{status.label}</Text></Group>; } }, { key: 'actions', label: 'Actions', render: row => <RowActions name={row.assignmentName} actionLabel="Delete assignment" onEdit={() => onEdit(row._id)} onDelete={() => onDelete(row._id)} /> }]} />;
+}

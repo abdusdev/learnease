@@ -24,7 +24,7 @@ export const theme = createTheme({
     Textarea: Textarea.extend({ defaultProps: { size: 'md' }, styles: { label: { marginBottom: 6, fontWeight: 550 } } }),
     NativeSelect: NativeSelect.extend({ defaultProps: { size: 'md' }, styles: { input: { minHeight: 44 }, label: { marginBottom: 6, fontWeight: 550 } } }),
     Modal: Modal.extend({ defaultProps: { centered: true, padding: 'lg', radius: 'md' }, styles: { title: { fontWeight: 650, fontSize: '1.125rem' }, close: { width: 44, height: 44 }, content: { border: `1px solid ${tokens.border}` } } }),
-    Drawer: Drawer.extend({ styles: { close: { width: 44, height: 44 }, body: { padding: 0 }, content: { background: tokens.surface } } }),
+    Drawer: Drawer.extend({ defaultProps: { closeButtonProps: { 'aria-label': 'Close' } }, styles: { close: { width: 44, height: 44 }, body: { padding: 0 }, content: { background: tokens.surface } } }),
     Table: Table.extend({ defaultProps: { verticalSpacing: 'md', horizontalSpacing: 'md' }, styles: { th: { color: tokens.muted, fontSize: '0.875rem', fontWeight: 550, background: tokens.canvas }, td: { verticalAlign: 'top' } } }),
     NavLink: NavLink.extend({ styles: { root: { minHeight: 44, borderRadius: tokens.radius.sm }, label: { fontWeight: 500 }, section: { color: 'inherit' } } }),
   },

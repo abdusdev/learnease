@@ -1,55 +1,21 @@
-import useLearning from "../../../hooks/useLearning.js";
-import useUndoableList from "../../../hooks/useUndoableList.js";
-import usePlannerClock from "../hooks/usePlannerClock.js";
-import { getTimetable } from "../../../services/timetable.service.js";
-import { studyActivity } from "../lib/studyActivity.js";
-import { sortStudySlots } from "../lib/studySlots.js";
-import { formatTime12h } from "../lib/display.js";
-import { lessonPlayerPath } from "../../../lib/learningNavigation.js";
-import PageHeader from "../../../components/ui/PageHeader.jsx";
-import Card from "../../../components/ui/Card.jsx";
-import Button from "../../../components/ui/Button.jsx";
-import ErrorState from "../../../components/ui/ErrorState.jsx";
-import Skeleton from "../../../components/ui/Skeleton.jsx";
-import ListFeedback from "../../../components/ui/ListFeedback.jsx";
-import AttendanceSummary from "../components/AttendanceSummary.jsx";
-import { CheckCircle2, MinusCircle, Flame, BookOpen } from "lucide-react";
-
-const FIELDS = ["_id", "subject", "day", "time"];
-export default function AttendancePage({ embedded = false }) {
-  const learning = useLearning();
-  const now = usePlannerClock();
-  const timetable = useUndoableList(getTimetable, learning.userId, FIELDS, "timetable");
-  const activity = studyActivity(learning.state, learning.courses, now);
-  const weekday = now.toLocaleDateString("en-US", { weekday: "long" });
-  const planned = sortStudySlots(timetable.data.filter((item) => item.day === weekday));
-  const Container = embedded ? "section" : "main";
-  const Heading = embedded ? "h3" : "h2";
-  const SlotHeading = embedded ? "h4" : "h3";
-  const last = activity.lastLesson;
-  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6"}>
-    <PageHeader level={embedded ? 2 : 1} title="Your Activity" description="Days you opened or completed a lesson, saved in this browser." />
-    {!learning.isLoaded ? <><p role="status">Loading your study activity…</p><Skeleton className="mt-4 h-40 w-full" /></>
-      : learning.error ? <ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Retry learning data" /> : <>
-        {learning.warning && <p role="status" className="mb-4 text-warning">{learning.warning}</p>}
-        <Card className="space-y-4">
-          <Heading className="text-xl font-bold">Last seven days</Heading>
-          <ul className="grid grid-cols-7 gap-1 sm:gap-3">{activity.days.map((day) => { const Icon = day.active ? CheckCircle2 : MinusCircle; return <li key={day.key} aria-label={`${day.date.toLocaleDateString(undefined, { dateStyle: "full" })}: ${day.active ? "Studied" : "No activity"}`} className={`flex min-w-0 flex-col items-center gap-2 rounded-control border px-1 py-3 ${day.active ? "border-outline bg-accent-soft" : "border-outline bg-field"}`}><span className="text-xs sm:text-sm">{day.date.toLocaleDateString(undefined, { weekday: "short" })}</span><span className="font-semibold">{day.date.getDate()}</span><Icon size={20} aria-hidden="true" /></li>; })}</ul>
-          <p className="text-sm text-muted">A tick means you studied that day. You studied {activity.activeDays} of the last 7 days.</p>
-          <p className="flex items-center gap-2 font-semibold"><Flame aria-hidden="true" size={22} />Current streak: {activity.streak} {activity.streak === 1 ? "day" : "days"}</p>
-          <p className="text-sm text-muted">Days in a row you have studied. It resets after a missed day.</p>
-        </Card>
-        <Card className="mt-6 space-y-3">
-          <Heading className="flex items-center gap-2 text-xl font-bold"><BookOpen size={22} aria-hidden="true" />Last lesson</Heading>
-          {last ? <><p className="font-semibold">{last.lesson?.lectureTitle || "Saved lesson unavailable"}</p><p className="text-muted">{last.course?.courseTitle || "Saved course unavailable"}</p><p className="text-sm text-muted">Last activity: {new Date(last.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</p><Button to={last.course && last.lesson ? lessonPlayerPath(last.courseId, last.lesson.lectureId) : "/my-learning"}>{last.lesson ? "Open last lesson" : "Open My Learning"}</Button></> : <><p className="text-muted">Open a lesson and it will appear here.</p><Button to="/my-learning">Open My Learning</Button></>}
-        </Card>
-        {learning.coursesError && <ErrorState message={learning.coursesError} onRetry={learning.retryCourses} retryLabel="Retry course loading" />}
-        <AttendanceSummary summaries={activity.summaries} embedded={embedded} retryCourses={learning.retryCourses} />
-      </>}
-    <section className="mt-8"><Heading className="text-xl font-bold">Planned today</Heading><p className="mt-2 text-sm text-muted">Your timetable for {weekday}.</p>
-      <ListFeedback {...timetable} empty={!planned.length} title="No study slots planned today" description="Add a weekly slot to plan your next study session." action={<Button to="/planner?tab=timetable">Open timetable</Button>}>
-        <div className="grid gap-4 md:grid-cols-3">{planned.map((item) => <Card key={item._id} className="space-y-3"><SlotHeading className="text-lg font-semibold">{item.subject}</SlotHeading><p className="text-muted">{formatTime12h(item.time)}</p><Button to="/planner?tab=timetable" variant="secondary">Open timetable</Button></Card>)}</div>
-      </ListFeedback>
-    </section>
-  </Container>;
+import { Box, Divider, Grid, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { CheckCircle2, MinusCircle, Flame } from 'lucide-react';
+import useLearning from '../../../hooks/useLearning.js';
+import useUndoableList from '../../../hooks/useUndoableList.js';
+import usePlannerClock from '../hooks/usePlannerClock.js';
+import { getTimetable } from '../../../services/timetable.service.js';
+import { studyActivity } from '../lib/studyActivity.js';
+import { sortStudySlots } from '../lib/studySlots.js';
+import { formatTime12h } from '../lib/display.js';
+import { lessonPlayerPath } from '../../../lib/learningNavigation.js';
+import PageHeader from '../../../components/ui/PageHeader.jsx';
+import Button from '../../../components/ui/Button.jsx';
+import ErrorState from '../../../components/ui/ErrorState.jsx';
+import Skeleton from '../../../components/ui/Skeleton.jsx';
+import ListFeedback from '../../../components/ui/ListFeedback.jsx';
+import AttendanceSummary from '../components/AttendanceSummary.jsx';
+const FIELDS = ['_id', 'subject', 'day', 'time'];
+export default function AttendancePage() {
+  const learning = useLearning(), now = usePlannerClock(), timetable = useUndoableList(getTimetable, learning.userId, FIELDS, 'timetable'), activity = studyActivity(learning.state, learning.courses, now), weekday = now.toLocaleDateString('en-US', { weekday: 'long' }), planned = sortStudySlots(timetable.data.filter(item => item.day === weekday)), last = activity.lastLesson;
+  return <Stack gap="xl"><PageHeader title="Activity" description="Your study days and recent lessons, saved in this browser." />{!learning.isLoaded ? <Skeleton h={120} /> : learning.error ? <ErrorState message={learning.error} onRetry={learning.retry} /> : <>{learning.warning && <Text role="status">{learning.warning}</Text>}<Paper><Group justify="space-between" mb="lg"><Title order={2}>Last seven days</Title><Group gap={6}><Flame size={18} aria-hidden="true" /><Text size="sm" fw={600}>{activity.streak} {activity.streak === 1 ? 'day' : 'days'} in a row</Text></Group></Group><SimpleGrid component="ul" cols={7} spacing={4} style={{ listStyle: 'none', margin: 0, padding: 0 }}>{activity.days.map(day => { const Icon = day.active ? CheckCircle2 : MinusCircle; return <Stack component="li" key={day.key} aria-label={`${day.date.toLocaleDateString(undefined, { dateStyle: 'full' })}: ${day.active ? 'Studied' : 'No activity'}`} align="center" gap={6} py="sm" style={{ borderBottom: `3px solid ${day.active ? 'var(--le-accent)' : 'var(--le-border)'}` }}><Text size="xs" c="dimmed">{day.date.toLocaleDateString(undefined, { weekday: 'short' })}</Text><Text fw={550}>{day.date.getDate()}</Text><Icon size={18} aria-hidden="true" /></Stack>; })}</SimpleGrid><Text size="sm" c="dimmed" mt="md">A tick means you studied that day. {activity.activeDays} of the last 7 days recorded. A missed day resets your streak.</Text></Paper><Grid gutter="xl"><Grid.Col span={{ base: 12, md: 7 }}><Title order={2} mb="md">Last lesson</Title>{last ? <Stack gap="sm"><Text fw={550}>{last.lesson?.lectureTitle || 'Saved lesson unavailable'}</Text><Text size="sm" c="dimmed">{last.course?.courseTitle || 'Saved course unavailable'}</Text><Text size="sm" c="dimmed">{new Date(last.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</Text><div><Button to={last.course && last.lesson ? lessonPlayerPath(last.courseId, last.lesson.lectureId) : '/my-learning'}>{last.lesson ? 'Open last lesson' : 'Open My Learning'}</Button></div></Stack> : <Text c="dimmed">Open a lesson to start your study history.</Text>}</Grid.Col><Grid.Col span={{ base: 12, md: 5 }}><Title order={2} mb="sm">Planned today</Title><ListFeedback {...timetable} empty={!planned.length} title="No slots today" description={`No study slots are planned for ${weekday}.`}><Stack gap={0}>{planned.map(item => <Group key={item._id} justify="space-between" py="sm" style={{ borderBottom: '1px solid var(--le-border)' }}><Text size="sm">{item.subject}</Text><Text size="sm" c="dimmed">{formatTime12h(item.time)}</Text></Group>)}</Stack></ListFeedback></Grid.Col></Grid><Divider />{learning.coursesError && <ErrorState message={learning.coursesError} onRetry={learning.retryCourses} retryLabel="Retry course loading" />}<AttendanceSummary summaries={activity.summaries} retryCourses={learning.retryCourses} /></>}</Stack>;
 }
