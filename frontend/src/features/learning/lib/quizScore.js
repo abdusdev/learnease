@@ -1,6 +1,7 @@
 import { unansweredQuestions, validQuizAnswers } from "./quizAnswers.js";
+import { QUIZ_PASS_PERCENT } from "../../../lib/learningRules.js";
 
-export const QUIZ_PASS_PERCENT = 60;
+export { QUIZ_PASS_PERCENT };
 
 export function scoreQuiz(questions, input) {
   const answers = validQuizAnswers(questions, input);
