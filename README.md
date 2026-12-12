@@ -91,3 +91,5 @@ npm run preview
 Use the [principles map](docs/hci-principles-map.md), [accessibility evidence](docs/accessibility-review.md) and [before/after screenshot checklist](docs/screenshots-checklist.md) for the report. The [five-user usability kit](docs/usability-testing/README.md) includes tasks, observations, SUS scoring, blank severity/fix/retest results and a ready-to-print HTML/PDF packet. The human study has not been conducted; automated captures are labelled test fixtures.
 
 The Planner Activity section records a study day when an enrolled lesson is opened or completed. It shows seven-day activity, a streak, last lesson and study days per course, with planned-today timetable slots shown separately. This browser-local history does not verify how much video was watched.
+
+My Learning summarizes courses with remaining lesson/quiz requirements, valid completed lessons and saved earned certificates. Quiz passed and Certificate ready badges reflect current requirements; a saved first-issuance date remains an earned achievement if progress is later undone. Unavailable course outlines have an explicit partial-totals notice.

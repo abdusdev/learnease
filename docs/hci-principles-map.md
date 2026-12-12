@@ -90,3 +90,7 @@ Task migratability and satisfaction: the lesson player records local study days 
 ## Upload alternatives and reminder wording (#46)
 
 Intuitiveness and substitutivity: Notes and files offers a real drop target, native labelled chooser and keyboard-accessible Choose file action. Selected/saved filename/type are explicit; real byte progress is separate from server-saving feedback, and errors retain the selected file for retry. Quiz reminders is labelled separately from the course assessment without changing existing URLs. See [files at 360px](screenshots/learning-planner/files-360.png) and [1280px](screenshots/learning-planner/files-1280.png). Captures use isolated fixture data, not participant observations.
+
+## My Learning summary (#21)
+
+Observability and satisfaction: the three summary cards derive courses with unmet requirements, completed valid lessons and saved earned certificates from the same records rendered below. Quiz passed and Certificate ready use icon/text badges; earned dates remain visible if current requirements change. Missing course outlines have an explicit partial-totals note and recovery, rather than invented zero progress. See [My Learning 360px](screenshots/learning-planner/my-learning-360.png) and [1280px](screenshots/learning-planner/my-learning-1280.png), captured with isolated test records.
