@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <title>Java programming</title>
+  <rect width="640" height="360" fill="#111827"/>
+  <rect x="40" y="40" width="560" height="280" rx="24" fill="#1e293b" stroke="#64748b"/>
+  <text x="80" y="145" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="62" font-weight="700">Java</text>
+  <text x="80" y="215" fill="#f8fafc" font-family="monospace" font-size="30">class Hello { }</text>
+  <text x="80" y="275" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="22">Variables · Input · Methods</text>
+</svg>
