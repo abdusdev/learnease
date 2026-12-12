@@ -40,7 +40,7 @@ const Footer = () => {
             </li>
             <li>
               <Link to="/planner?tab=files" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
-                Files
+                Notes and files
               </Link>
             </li>
           </ul>

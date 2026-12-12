@@ -21,7 +21,7 @@ const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
   };
 
   const columns = [
-    { accessorKey: "quizName", header: "Quiz" },
+    { accessorKey: "quizName", header: "Quiz reminder" },
     {
       accessorKey: "quizDate",
       header: "Date",
