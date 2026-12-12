@@ -45,3 +45,7 @@ These features have no genuine equivalent in baseline-v0; **do not label another
 ## Planner update (#43–#45)
 
 The original paired captures above retain their recorded implementation commit. New [Planner course-link evidence](planner-course-links.md) shows the merged-shell evolution, seven-day/course subject choices and optional-course/deadline states at 360px and 1280px. Its separate capture manifest identifies isolated data and clock settings.
+
+## Learning and recovery update (#48, #46, #21, #36)
+
+[Current Activity, Notes/files, My Learning and Undo evidence](learning-planner-recovery.md) records the new automatic activity and recovery behavior at 360px and 1280px. Older manual-attendance and immediate-delete images above remain historical captures tied to their recorded source commits. These new images are fixture checks, not participant observations.

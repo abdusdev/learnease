@@ -94,3 +94,9 @@ Intuitiveness and substitutivity: Notes and files offers a real drop target, nat
 ## My Learning summary (#21)
 
 Observability and satisfaction: the three summary cards derive courses with unmet requirements, completed valid lessons and saved earned certificates from the same records rendered below. Quiz passed and Certificate ready use icon/text badges; earned dates remain visible if current requirements change. Missing course outlines have an explicit partial-totals note and recovery, rather than invented zero progress. See [My Learning 360px](screenshots/learning-planner/my-learning-360.png) and [1280px](screenshots/learning-planner/my-learning-1280.png), captured with isolated test records.
+
+## Delayed delete recovery (#36)
+
+Recoverability and generalizability: the same confirmed deletion/Undo pattern applies to timetable slots, assignments, quiz reminders and files. The item disappears immediately, one named toast offers five seconds to Undo, and only expiry sends DELETE. Failed requests restore the record. A shared app-level queue survives tool/route navigation, filters stale list responses and cancels unsent work on account change; keyboard Undo restores focus to the row when visible or the main region otherwise. Recommendations retain the original immediate confirmation pattern. See [Undo at 360px](screenshots/learning-planner/undo-360.png) and [1280px](screenshots/learning-planner/undo-1280.png), captured with isolated records.
+
+The combined scope, explicit counting/Undo choices and exact review steps for these four issues are in [learning-planner-recovery.md](learning-planner-recovery.md). Earlier screenshots/notes retain their historical meaning; the new captures supersede manual attendance and immediate deletion for the four Planner lists.

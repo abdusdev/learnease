@@ -1,26 +1,10 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
-import { deleteQuizReminder } from "../../../services/quiz.service.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { toast } from "react-toastify";
-import { requestError } from "../../../lib/api.js";
 import { formatDateReadable, formatTime12h } from "../lib/display.js";
 
-const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
-  const handleDelete = async (id) => {
-    try {
-      await deleteQuizReminder(id);
-      onDeleteSuccess(id);
-      toast.success("Quiz reminder deleted.");
-      return true;
-    } catch (err) {
-      toast.error(requestError(err, "Quiz reminder could not be deleted. Try again."));
-      return false;
-    }
-  };
-
-  const columns = [
+const columns = [
     { accessorKey: "quizName", header: "Quiz reminder" },
     {
       accessorKey: "quizDate",
@@ -34,23 +18,27 @@ const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
     },
     {
       header: "Actions",
-      cell: ({ row }) => (
+      cell: ({ row, table }) => (
         <div className="flex gap-2 justify-center">
           <Button variant="secondary"
-            onClick={() => onEdit(row.original)}
+            onClick={() => table.options.meta.onEdit(row.original)}
 
           >
             Edit
           </Button>
-          <DeleteAction name={row.original.quizName} actionLabel="Delete quiz reminder" onDelete={() => handleDelete(row.original._id)} />
+          <DeleteAction undoable name={row.original.quizName} actionLabel="Delete quiz reminder" onDelete={() => table.options.meta.onDelete(row.original._id)} />
         </div>
       ),
     },
-  ];
+];
+
+const QuizzesTable = ({ data, onEdit, onDelete }) => {
+
 
   const table = useReactTable({
     data: data || [], // always array
     columns,
+    meta: { onEdit, onDelete },
     getRowId: (row) => row._id,
     getCoreRowModel: getCoreRowModel(),
   });

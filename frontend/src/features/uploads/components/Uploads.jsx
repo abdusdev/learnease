@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { File, FileText, UploadCloud } from "lucide-react";
 import { toast } from "react-toastify";
-import { getUploads, uploadFile, deleteUpload } from "../../../services/upload.service.js";
+import { getUploads, uploadFile } from "../../../services/upload.service.js";
 import Card from "../../../components/ui/Card.jsx";
 import FormField from "../../../components/ui/FormField.jsx";
 import Button from "../../../components/ui/Button.jsx";
@@ -10,7 +10,7 @@ import { fileSizeLabel, fileTypeLabel } from "../lib/fileDetails.js";
 import SubmitButton from "../../../components/ui/SubmitButton.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { FILE_ACCEPT, FILE_HINT, validateFile } from "../lib/fileValidation.js";
-import useRemoteList from "../../../hooks/useRemoteList.js";
+import useUndoableList from "../../../hooks/useUndoableList.js";
 import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import { readRecord, requestError } from "../../../lib/api.js";
 
@@ -20,7 +20,7 @@ function safeFileUrl(value) {
 }
 
 function UploadContent({ user }) {
-  const list = useRemoteList(getUploads, user?.id, FIELDS);
+  const list = useUndoableList(getUploads, user?.id, FIELDS, "files");
   const files = list.data;
   const setFiles = list.setData;
   const [selectedFile, setSelectedFile] = useState(null);
@@ -69,16 +69,9 @@ function UploadContent({ user }) {
       toast.error(message);
     } finally { pending.current = false; setLoading(false); setProgress(null); }
   };
-  const handleDelete = async (id) => {
-    try {
-      await deleteUpload(id);
-      setFiles((previous) => previous.filter((file) => file._id !== id));
-      toast.success("File deleted.");
-      return true;
-    } catch (error) {
-      toast.error(requestError(error, "File could not be deleted. Try again."));
-      return false;
-    }
+  const handleDelete = (id) => {
+    const record = files.find((file) => file._id === id);
+    return record ? list.queueDelete(record, `File: ${record.name}`, `Delete file: ${record.name}`) : false;
   };
   return <div className="space-y-8">
     <Card as="form" noValidate onSubmit={handleUpload} className="mx-auto flex max-w-md flex-col gap-4">
@@ -97,7 +90,7 @@ function UploadContent({ user }) {
       <div className="flex h-32 w-full items-center justify-center">{safeFileUrl(file.url) && /\.(jpg|jpeg|png|gif|webp)$/i.test(file.url) ? <img src={safeFileUrl(file.url)} alt={file.name} className="h-full w-full rounded-control object-contain" /> : /\.pdf$/i.test(file.url) ? <FileText size={48} aria-hidden="true" /> : <File size={48} aria-hidden="true" />}</div>
       <p className="w-full text-center text-sm text-muted [overflow-wrap:anywhere]">{file.name}</p>
       <p className="w-full text-center text-sm text-muted [overflow-wrap:anywhere]">{fileTypeLabel(file)}</p>
-      <div className="flex flex-wrap gap-2">{safeFileUrl(file.url) ? <a aria-label={`Preview ${file.name} (new tab)`} href={/\.pdf$/i.test(file.url) ? safeFileUrl(file.url) : `https://docs.google.com/viewer?url=${encodeURIComponent(safeFileUrl(file.url))}&embedded=true`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white">Preview</a> : <p className="text-sm text-muted">File preview unavailable.</p>}<DeleteAction name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} /></div>
+      <div className="flex flex-wrap gap-2">{safeFileUrl(file.url) ? <a aria-label={`Preview ${file.name} (new tab)`} href={/\.pdf$/i.test(file.url) ? safeFileUrl(file.url) : `https://docs.google.com/viewer?url=${encodeURIComponent(safeFileUrl(file.url))}&embedded=true`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white">Preview</a> : <p className="text-sm text-muted">File preview unavailable.</p>}<DeleteAction undoable name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} /></div>
     </Card>)}</div></ListFeedback>
   </div>;
 }

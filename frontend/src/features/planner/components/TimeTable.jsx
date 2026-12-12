@@ -10,10 +10,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 
-const TimeTable = ({ data, onDelete, onEdit }) => {
-  const sorted = useMemo(() => sortStudySlots(data), [data]);
-
-  const columns = [
+const columns = [
     { accessorKey: "subject", header: "Subject" },
     { accessorKey: "day", header: "Day" },
     {
@@ -23,23 +20,29 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
     },
     {
       header: "Actions",
-      cell: ({ row }) => (
+      cell: ({ row, table }) => (
         <div className="flex gap-2 justify-center">
           <Button variant="secondary"
-            onClick={() => onEdit(row.original._id)}
+            onClick={() => table.options.meta.onEdit(row.original._id)}
 
           >
             Edit
           </Button>
-          <DeleteAction name={row.original.subject} actionLabel="Delete study slot" onDelete={() => onDelete(row.original._id)} />
+          <DeleteAction undoable name={row.original.subject} actionLabel="Delete study slot" onDelete={() => table.options.meta.onDelete(row.original._id)} />
         </div>
       ),
     },
-  ];
+];
+
+const TimeTable = ({ data, onDelete, onEdit }) => {
+  const sorted = useMemo(() => sortStudySlots(data), [data]);
+
+
 
   const table = useReactTable({
     data: sorted,
     columns,
+    meta: { onEdit, onDelete },
     getRowId: (row) => row._id,
     getCoreRowModel: getCoreRowModel(),
   });

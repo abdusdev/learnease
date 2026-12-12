@@ -15,10 +15,7 @@ const statuses = {
   unavailable: { icon: CircleHelp, label: "Deadline unavailable", style: "text-muted" },
 };
 
-const AssignmentsTable = ({ data, onEdit, onDelete }) => {
-  const sorted = useMemo(() => sortAssignments(data), [data]);
-  const now = usePlannerClock();
-  const columns = useMemo(() => [
+const columns = [
     { accessorKey: "assignmentName", header: "Assignment" },
     {
       id: "status", header: "Status",
@@ -40,16 +37,21 @@ const AssignmentsTable = ({ data, onEdit, onDelete }) => {
     },
     {
       header: "Actions",
-      cell: ({ row }) => (
+      cell: ({ row, table }) => (
         <div className="flex gap-2 justify-center">
-          <Button variant="secondary" onClick={() => onEdit(row.original._id)}>Edit</Button>
-          <DeleteAction name={row.original.assignmentName} actionLabel="Delete assignment" onDelete={() => onDelete(row.original._id)} />
+          <Button variant="secondary" onClick={() => table.options.meta.onEdit(row.original._id)}>Edit</Button>
+          <DeleteAction undoable name={row.original.assignmentName} actionLabel="Delete assignment" onDelete={() => table.options.meta.onDelete(row.original._id)} />
         </div>
       ),
     },
-  ], [onEdit, onDelete]);
+];
 
-  const table = useReactTable({ data: sorted, columns, meta: { now }, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
+const AssignmentsTable = ({ data, onEdit, onDelete }) => {
+  const sorted = useMemo(() => sortAssignments(data), [data]);
+  const now = usePlannerClock();
+
+
+  const table = useReactTable({ data: sorted, columns, meta: { now, onEdit, onDelete }, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
 
   return (
     <Card as="div" className="mt-6 overflow-x-auto">
