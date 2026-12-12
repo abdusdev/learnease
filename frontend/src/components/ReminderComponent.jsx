@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState, useRef } from "react";
 import { useUser } from "@clerk/clerk-react";
 
@@ -19,8 +20,8 @@ const UpcomingAlerts = () => {
 
     const fetchAll = async () => {
       const [quizzes, assignments] = await Promise.all([
-        fetch(`https://learneasebackend-79bj.onrender.com/quizzes/getall/${user.id}`).then(r => r.json()),
-        fetch(`https://learneasebackend-79bj.onrender.com/assignments/getall/${user.id}`).then(r => r.json()),
+        fetch(`${API_URL}/quizzes/getall/${user.id}`).then(r => r.json()),
+        fetch(`${API_URL}/assignments/getall/${user.id}`).then(r => r.json()),
       ]);
 
       const now = new Date();

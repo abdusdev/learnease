@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Sidecard from "./sidecard";
@@ -8,7 +9,7 @@ function CoursePageComponent() {
 
   useEffect(() => {
     async function fetchCourse() {
-      const res = await fetch(`https://learneasebackend-79bj.onrender.com/courses/${id}`);
+      const res = await fetch(`${API_URL}/courses/${id}`);
       const response = await res.json();
       setData(response);
     }

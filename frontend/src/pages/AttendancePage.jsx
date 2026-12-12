@@ -1,12 +1,14 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import AttendanceSummary from "../components/AttendanceSummary";
+
+const API = `${API_URL}/attendance`;
 
 const Attendance = () => {
   const { user } = useUser();
   const [todayClasses, setTodayClasses] = useState([]);
 
-  const API = "https://learneasebackend-79bj.onrender.com/attendance";
 
   // Fetch today's classes + attendance
   useEffect(() => {

@@ -1,11 +1,13 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/attendance`;
 
 const AttendanceSummary = () => {
   const { user } = useUser();
   const [summary, setSummary] = useState([]);
 
-  const API = "https://learneasebackend-79bj.onrender.com/attendance";
 
   useEffect(() => {
     if (!user) return;

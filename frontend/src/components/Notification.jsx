@@ -1,10 +1,12 @@
+import { API_URL } from "../config";
 import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/timetable`;
 
 const ClassNotification = () => {
   const { user } = useUser();
 
-  const API = "https://learneasebackend-79bj.onrender.com/timetable";
 
   useEffect(() => {
     if (!user) return;

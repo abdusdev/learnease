@@ -1,14 +1,16 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import AssignmentForm from "../components/AssignmentForm";
 import AssignmentsTable from "../components/AssignmentsTable";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/assignments`;
 
 const AssignmentsPage = () => {
   const { user } = useUser();
   const [assignments, setAssignments] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
 
-  const API = "https://learneasebackend-79bj.onrender.com/assignments";
 
   useEffect(() => {
     if (!user) return;

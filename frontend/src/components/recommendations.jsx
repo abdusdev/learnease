@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import React, { useEffect, useState } from "react";
 
 const Recommendations = ({ currentUserId }) => {
@@ -6,7 +7,7 @@ const Recommendations = ({ currentUserId }) => {
   const getData = async () => {
     try {
       const resDefault = await fetch(
-        "https://learneasebackend-79bj.onrender.com/recommendations/getData"
+        `${API_URL}/recommendations/getData`
       );
       const defaultData = (await resDefault.json()).map(r => ({
         ...r,
@@ -14,7 +15,7 @@ const Recommendations = ({ currentUserId }) => {
       }));
 
       const resUser = await fetch(
-        "https://learneasebackend-79bj.onrender.com/userRecommendations/getAll"
+        `${API_URL}/userRecommendations/getAll`
       );
       const userData = (await resUser.json()).map(r => ({
         ...r,
@@ -34,7 +35,7 @@ const Recommendations = ({ currentUserId }) => {
   const handleDelete = async (id) => {
     try {
       await fetch(
-        `https://learneasebackend-79bj.onrender.com/userRecommendations/delete/${id}/${currentUserId}`,
+        `${API_URL}/userRecommendations/delete/${id}/${currentUserId}`,
         { method: "DELETE" }
       );
       setData(prev => prev.filter(item => item._id !== id));
