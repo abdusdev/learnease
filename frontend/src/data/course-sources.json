@@ -1,0 +1,35 @@
+{
+  "checkedOn": "2026-12-12",
+  "playlists": [
+    {
+      "courseId": "java-basics",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PLZPZq0r_RZOOj_NOZYq_R2PECIMglLemc",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLZPZq0r_RZOOj_NOZYq_R2PECIMglLemc"
+    },
+    {
+      "courseId": "python-basics",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+    },
+    {
+      "courseId": "javascript-basics",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PLZPZq0r_RZOO1zkgO4bIdfuLpizCeHYKv",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLZPZq0r_RZOO1zkgO4bIdfuLpizCeHYKv"
+    },
+    {
+      "courseId": "cpp-basics",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PLZPZq0r_RZOMHoXIcxze_lP97j2Ase2on",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLZPZq0r_RZOMHoXIcxze_lP97j2Ase2on"
+    },
+    {
+      "courseId": "web-development",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PLZPZq0r_RZOOxqHgOzPyCzIl4AJjXbCYt",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLZPZq0r_RZOOxqHgOzPyCzIl4AJjXbCYt"
+    },
+    {
+      "courseId": "data-structures",
+      "metadataUrl": "https://playlistduration.com/api/v1/playlist/PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P"
+    }
+  ]
+}
