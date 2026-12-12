@@ -249,3 +249,6 @@ Walk the reused modules too: sign in, planner tabs, uploads, activity.
 
 ## Course foundations (#5–#8)
 The template dataset, testimonials, empty contact page and unused assignment/quiz banner were removed in #5. The six-course dataset is in frontend/src/data/courses.js, with creator sources in docs/course-sources.md. The shared loader is services/course.service.js; hooks/useCourses.js supplies immediate local courses and background server updates to catalogue, featured courses and details. Course descriptions use lib/courseDescription.js. Shared UI controls live in components/ui/ and theme tokens in index.css. Future screens should reuse these components.
+
+## Navigation and Home (#9–#12)
+Shared navigation is components/layout/Navbar.jsx; it groups the five existing planner routes and withholds My Learning until implemented. components/layout/Breadcrumbs.jsx supplies deep-page navigation. app/RouteEffects.jsx owns browser titles and scroll restoration, and app/NotFoundPage.jsx handles unknown URLs. Home uses features/home/components/HeroComponent.jsx, HowItWorks.jsx and the existing featured-course section. Planner/reminder modules are retained for later issues but no longer stacked on Home.
