@@ -114,3 +114,5 @@ Clerk/footer (#42): Consistency and memorability use the same primary/surface/fi
 Reminders (#47): Dialogue initiative and customizability use explicit Turn on/off controls, scoped saved preferences, permission recovery and visible open-app delivery limits.
 
 Guide/help (#52): Learnability and intuitiveness use three short steps, labelled Back/Next/Skip controls, account-menu reopening and concrete field hints; About describes the working flow.
+
+Leave course (#22): Recoverability and dialogue initiative use a named card disclosure, explicit confirmation and the same five-second Undo toast. Progress remains saved until expiry; storage failure retains it.

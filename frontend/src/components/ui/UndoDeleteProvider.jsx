@@ -8,6 +8,8 @@ import { deleteTimetableEntry } from "../../services/timetable.service.js";
 import { deleteAssignment } from "../../services/assignment.service.js";
 import { deleteQuizReminder } from "../../services/quiz.service.js";
 import { deleteUpload } from "../../services/upload.service.js";
+import { unenrol } from '../../lib/learningStore.js';
+import { ApiError } from '../../lib/api.js';
 
 const removers = { timetable: deleteTimetableEntry, assignments: deleteAssignment, reminders: deleteQuizReminder, files: deleteUpload };
 
@@ -29,7 +31,7 @@ function UndoNotice({ entry, queue }) {
     });
   };
   if (!active) return null;
-  return <div className="min-w-0 space-y-2 text-slate-900"><p className="[overflow-wrap:anywhere]">{entry.label} removed. Undo within five seconds.</p><Button ref={button} aria-label={`Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></div>;
+  return <div className="min-w-0 space-y-2 text-slate-900"><p className="[overflow-wrap:anywhere]">{entry.resource === 'learning' ? `You left ${entry.label}. Undo within five seconds to keep your progress.` : `${entry.label} removed. Undo within five seconds.`}</p><Button ref={button} aria-label={`Undo delete ${entry.label}`} disabled={remaining === 0} onClick={undo}>Undo ({remaining}s)</Button></div>;
 }
 
 export default function UndoDeleteProvider({ children }) {
@@ -37,7 +39,11 @@ export default function UndoDeleteProvider({ children }) {
   const ownerId = user?.id;
   const owner = useRef(ownerId); owner.current = ownerId;
   const instance = useRef(null);
-  if (!instance.current) instance.current = createDeletionQueue({ getOwner: () => owner.current, remove: (resource, id) => removers[resource](id) });
+  if (!instance.current) instance.current = createDeletionQueue({ getOwner: () => owner.current, remove: (resource, id) => {
+    if (resource !== 'learning') return removers[resource](id);
+    const result = unenrol(owner.current, id);
+    if (!result.ok) throw new ApiError(result.error);
+  } });
   const queue = instance.current;
   const entries = useSyncExternalStore(queue.subscribe, queue.getSnapshot);
   const shown = useRef(new Map());
@@ -51,7 +57,7 @@ export default function UndoDeleteProvider({ children }) {
       if (entry.status === "undoable") toast(<UndoNotice entry={entry} queue={queue} />, { ...options, role: "status", autoClose: false, closeButton: false });
       else if (shown.current.has(entry.toastId)) {
         const deleting = entry.status === "deleting";
-        const text = deleting ? `Deleting ${entry.label}…` : entry.status === "failed" ? `${entry.label} restored. ${entry.error}` : entry.status === "undone" ? `${entry.label} restored.` : `${entry.label} deleted.`;
+        const text = deleting ? `Saving changes to ${entry.label}…` : entry.status === "failed" ? `${entry.label} restored. ${entry.error}` : entry.status === "undone" ? `${entry.label} restored.` : entry.resource === 'learning' ? `You left ${entry.label}.` : `${entry.label} deleted.`;
         toast.update(entry.toastId, { ...options, render: text, type: entry.status === "failed" ? "error" : entry.status === "deleted" ? "success" : "info", autoClose: deleting ? false : entry.status === "failed" ? 8000 : 3000, closeButton: !deleting });
       }
       shown.current.set(entry.toastId, { ownerId, status: entry.status });
