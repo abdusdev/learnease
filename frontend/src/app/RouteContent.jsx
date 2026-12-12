@@ -1,5 +1,5 @@
 import { Component, Suspense } from "react";
-import { useLocation } from "react-router-dom";
+import { matchPath, useLocation } from "react-router-dom";
 import ErrorState from "../components/ui/ErrorState.jsx";
 import Button from "../components/ui/Button.jsx";
 
@@ -22,5 +22,7 @@ class PageBoundary extends Component {
 
 export default function RouteContent({ children }) {
   const { pathname } = useLocation();
-  return <PageBoundary key={pathname}>{children}</PageBoundary>;
+  const player = matchPath("/learn/:courseId/:lectureId", pathname);
+  const pageKey = player ? `/learn/${player.params.courseId}` : pathname;
+  return <PageBoundary key={pageKey}>{children}</PageBoundary>;
 }

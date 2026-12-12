@@ -9,6 +9,7 @@ import Skeleton from "../../../components/ui/Skeleton.jsx";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
 import LessonVideo from "../components/LessonVideo.jsx";
+import PlayerSyllabus from "../components/PlayerSyllabus.jsx";
 
 export default function LessonPlayerPage() {
   const { courseId, lectureId } = useParams();
@@ -31,7 +32,9 @@ export default function LessonPlayerPage() {
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: lesson.lectureTitle }]} />
     <PageHeader title={lesson.lectureTitle} description={`${course.courseTitle} · Lesson ${index + 1} of ${lessons.length} · ${formatDuration(lessonSeconds(lesson))}`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
-    <LessonVideo key={`${courseId}:${lectureId}`} lesson={lesson} courseTitle={course.courseTitle} />
-    <div className="mt-6 flex flex-wrap gap-3"><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
+    <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0"><LessonVideo key={`${courseId}:${lectureId}`} lesson={lesson} courseTitle={course.courseTitle} /><div className="mt-6 flex flex-wrap gap-3"><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div></div>
+      <PlayerSyllabus key={courseId} course={course} lectureId={lectureId} completedLectureIds={learning.state[courseId].completedLectureIds} />
+    </div>
   </main>;
 }
