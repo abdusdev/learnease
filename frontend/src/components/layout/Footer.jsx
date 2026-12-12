@@ -29,7 +29,7 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <Link to="/timetable" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
+              <Link to="/planner?tab=timetable" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Timetable
               </Link>
             </li>
@@ -39,7 +39,7 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <Link to="/uploads" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
+              <Link to="/planner?tab=files" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Files
               </Link>
             </li>
