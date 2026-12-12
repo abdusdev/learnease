@@ -1,6 +1,6 @@
 # LearnEase
 
-LearnEase is a coding-course and study-planning web app for the CS372 Human Computer Interaction semester project. The current prototype provides a course catalogue, course details, per-account browser enrolment and My Learning, Clerk authentication, and tools for timetables, assignments, quiz reminders, attendance, shared recommendations, and uploaded study files.
+LearnEase is a coding-course and study-planning web app for the CS372 Human Computer Interaction semester project. The current prototype provides a course catalogue, course details, per-account browser enrolment and My Learning, Clerk authentication, and tools for timetables, assignments, quiz reminders, automatic study activity, shared recommendations, and uploaded study files.
 
 ## Requirements
 
@@ -59,7 +59,10 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/signin`, `/signup` | Clerk sign-in, sign-up, and verification steps |
 | `/courselist` | Course catalogue |
 | `/course-page/:id` | Course details |
-| `/my-learning` | Enrolled courses and saved lesson progress (sign-in required) |
+| `/my-learning` | Enrolled courses, summary, achievements and Leave course with Undo |
+| `/role` | Optional student/teacher preference, also available from the account menu |
+| `/teacher` | Teacher course list, validated draft, preview and publish |
+| `/teach` | Redirect to `/teacher` |
 | `/learn/:courseId/:lectureId` | Lesson video, chapter list, completion/undo and Previous/Next (sign-in and enrolment required) |
 | `/quiz/:courseId` | Five-question course quiz, answer review and saved best score (sign-in and enrolment required) |
 | `/certificate/:courseId` | Certificate requirements, unlocked certificate and Print / Save as PDF (sign-in required) |
@@ -81,6 +84,7 @@ Run from `frontend/`:
 ```powershell
 npm run lint
 npm run build
+node --test
 npm run preview
 ```
 
@@ -95,3 +99,9 @@ The Planner Activity section records a study day when an enrolled lesson is open
 My Learning summarizes courses with remaining lesson/quiz requirements, valid completed lessons and saved earned certificates. Quiz passed and Certificate ready badges reflect current requirements; a saved first-issuance date remains an earned achievement if progress is later undone. Unavailable course outlines have an explicit partial-totals notice.
 
 After confirming deletion of a timetable slot, assignment, quiz reminder or file, you have five seconds to Undo before the request is sent. Navigation within the app keeps that window active; a failed deletion restores the item. Reloading/closing or changing accounts during the window cancels unsent deletion.
+
+## Remaining demo features and deployment
+
+[PR batch notes](docs/remaining-issues.md) record choices and per-issue checks; [final review](docs/final-review.md) records the complete demo script, viva questions and what remains to verify live. Role selection is a Clerk unsafeMetadata interface preference, not secure authorization. Teachers publish through POST /courses; teacher courses have no invented quiz/certificate. Footer text size, player shortcuts and opt-in open-app study reminders are saved in the browser. The account menu reopens Quick guide.
+
+Redeploy the backend on Render for POST /courses first, then rebuild/redeploy the frontend. Existing MongoDB/Cloudinary/Clerk configuration is reused; no migration or new variables/dependencies are required. Keep SPA fallback to index.html for /teacher, /role and existing routes. Nothing in this PR deploys or merges automatically. Backend checks run with `node --test` from backend/ and isolate the database/cloud services.

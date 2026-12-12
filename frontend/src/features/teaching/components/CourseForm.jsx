@@ -11,6 +11,7 @@ export default function CourseForm({ user, onPublish }) {
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
   const [preview, setPreview] = useState(null);
+  const [imageFailed, setImageFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [removeIndex, setRemoveIndex] = useState(null);
@@ -26,7 +27,7 @@ export default function CourseForm({ user, onPublish }) {
     event.preventDefault();
     const next = validateCourseDraft(draft); setErrors(next); setAttempted(true);
     if (Object.keys(next).length) { requestAnimationFrame(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus()); return; }
-    setPreview(draftToCourse(draft, user));
+    setImageFailed(false); setPreview(draftToCourse(draft, user));
     requestAnimationFrame(() => previewRef.current?.focus());
   }
   async function publish() {
@@ -41,7 +42,7 @@ export default function CourseForm({ user, onPublish }) {
     <h2 id="course-form-title" className="mb-4 text-2xl font-bold">Create a course</h2>
     {preview ? <section ref={previewRef} tabIndex={-1} aria-label="Course preview" className="space-y-4 rounded-panel border border-slate-600 p-page">
       <h3 className="text-xl font-bold">Preview: {preview.courseTitle}</h3>
-      <img src={preview.img} alt={`${preview.courseTitle} course`} className="h-44 w-full rounded object-cover" onError={event => { event.currentTarget.hidden = true; }} />
+      {imageFailed ? <p role="status" className="text-muted">The image could not be loaded. Go back to editing to check its link.</p> : <img src={preview.img} alt={`${preview.courseTitle} course`} className="h-44 w-full rounded object-cover" onError={() => setImageFailed(true)} />}
       <p className="text-muted">{preview.category} · {preview.level} · {preview.instructor}</p><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{preview.courseDescription}</p>
       <SyllabusList course={preview} />
       {error && <p role="alert" className="text-red-200">{error}</p>}

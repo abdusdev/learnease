@@ -4,7 +4,7 @@ import Card from "../../../components/ui/Card.jsx";
 const steps = [
   { title: "Choose a course", description: "Explore coding subjects and preview the topics before you start.", icon: Search },
   { title: "Learn at your pace", description: "Use the chapter plan to work through a course one topic at a time.", icon: BookOpen },
-  { title: "Get certified", description: "Certificates will become available when lesson completion and course quizzes are added.", icon: Award },
+  { title: "Get certified", description: "Complete every lesson and pass the course quiz to unlock your certificate.", icon: Award },
 ];
 
 export default function HowItWorks() {

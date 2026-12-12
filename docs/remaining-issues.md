@@ -73,3 +73,30 @@ The player alone supports N next, P previous and C mark complete. It uses existi
 How to test: enrol and open the first lesson, focus the main content outside controls. P does nothing; N opens the next lesson; P returns; C marks it complete and C again does not undo it. Check My Learning progress. Open Shortcuts, read the keys, turn them off and check no action, refresh and verify the choice. Re-enable. Verify typing in an input/content-editable area, focusing buttons, holding Ctrl/Alt/Shift, opening help/other dialogs and holding a key do not act. At the last lesson N does nothing; Take the quiz still works. Shortcuts are absent on other pages. Closes #27.
 
 #27 validation: frontend lint/build and 66 frontend tests passed. Backend unchanged.
+
+## #56 — Final review and demo check
+
+Whole-app review, discovered fixes, all 39 principle checks, an honest demo script/viva answers and exact deployment order are in [docs/final-review.md](https://github.com/abdusdev/learnease/blob/issue-49-remaining-demo-work/docs/final-review.md). Seventeen screens passed isolated axe/overflow checks at both 360px and 1280px using A+ and reduced motion. Full student/teacher/Planner flows and backend-off recovery passed with labelled fixtures. Live signed-out Clerk forms loaded without errors; authenticated Clerk, live Cloudinary/YouTube/OS notifications and a physical phone remain deployment smoke checks. No human study or SUS result is claimed.
+
+Review fixes: current Home certificate wording; explicit failed image preview; named Leave action; main-region focus fallback when a modal trigger disappeared with the mobile menu; small-size targets without stretched native radio/checkbox visuals; lazy Planner through existing route feedback; current HCI-map wording. No visual redesign.
+
+How to test: follow the eight-step demo and post-deploy smoke checklist in docs/final-review.md. Repeat role → course preview/publish → catalogue; enrol → lesson → quiz → certificate; five Planner tools and delete/Undo; guide reopen; text sizes; permission denial/on/off; keyboard shortcuts/typing; backend-off Retry/retained forms. Run npm run lint, npm run build and node --test in frontend; node --test in backend. Closes #56.
+
+## Delivery status
+
+- [x] #49 Role choice
+- [x] #50 Teacher course form and preview
+- [x] #51 Backend publish and catalogue update
+- [x] #41 Text size/reduced motion
+- [x] #42 Shared Clerk/footer theme
+- [x] #47 Opt-in running reminders
+- [x] #52 First-time guide/help
+- [x] #22 Leave course/Undo
+- [x] #27 Player shortcuts
+- [x] #56 Whole-app review, fixes and demo/viva notes
+
+No issues are omitted. Each issue has its own owner-authored commit, in the requested order. No co-author/tool attribution; no merging or deployment performed.
+
+**Deployment required: backend on Render first (POST /courses), then frontend hosting (dist).** Reuse existing environment settings and SPA fallback. No migration, new secret, dependency, Clerk dashboard setting or worker/function is required. Live service verification is explicitly pending deployment, not represented as already completed.
+
+#56 final validation: frontend lint/build and all 66 frontend tests passed; backend all 10 tests passed. Production preview: 10 routes at 360px/1280px, real signed-out Clerk, no page errors/overflow. HCI map: 39 rows and 59 local evidence links checked. Additional guide/focus, permission, shortcut, real-timer leave/failure/reload and protected-return checks passed. Deployment smoke checks remain as listed above.

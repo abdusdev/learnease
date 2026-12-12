@@ -1,0 +1,20 @@
+{
+  "scope": "Signed-out widget load only. No sign-in, sign-up, verification or authenticated account update performed.",
+  "results": [
+    {
+      "route": "/signin",
+      "clerkCard": 1,
+      "inputs": 2,
+      "overflow": false,
+      "errorCount": 0
+    },
+    {
+      "route": "/signup",
+      "clerkCard": 1,
+      "inputs": 4,
+      "overflow": false,
+      "errorCount": 0
+    }
+  ],
+  "errorCount": 0
+}

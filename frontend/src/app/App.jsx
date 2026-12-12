@@ -13,7 +13,7 @@ import RecommendationsPage  from '../features/recommendations/pages/Recommendati
 import AboutPage from '../features/about/pages/AboutPage.jsx';
 import SignUpPage from '../features/auth/pages/SignUpPage.jsx';
 
-import PlannerPage from '../features/planner/pages/PlannerPage.jsx';
+const PlannerPage = lazy(() => import('../features/planner/pages/PlannerPage.jsx'));
 import PlannerRedirect from '../features/planner/components/PlannerRedirect.jsx';
 
 // Components
@@ -89,7 +89,7 @@ const router = createBrowserRouter(createRoutesFromElements(
         <Route path="/quizzes" element={<PlannerRedirect tab="reminders" />} />
         <Route path="/attendance" element={<PlannerRedirect tab="activity" />} />
         <Route path="/uploads" element={<PlannerRedirect tab="files" />} />
-        <Route path="/planner" element={<ProtectedRoute><PlannerPage /></ProtectedRoute>} />
+        <Route path="/planner" element={<ProtectedRoute><RouteContent><PlannerPage /></RouteContent></ProtectedRoute>} />
 
         {/* Catch-all redirect */}
         <Route path="*" element={<NotFoundPage />} />

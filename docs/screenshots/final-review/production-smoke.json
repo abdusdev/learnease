@@ -1,0 +1,126 @@
+{
+  "scope": "Final built assets, public deep links and signed-out protected redirects; live signed-out Clerk, backend list fixture; no account writes",
+  "results": [
+    {
+      "route": "/",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/courselist",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/course-page/java-basics",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/about",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/signin",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/signup",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/teacher",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/role",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/planner",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/not-a-page",
+      "width": 360,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/courselist",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/course-page/java-basics",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/about",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/signin",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/signup",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    },
+    {
+      "route": "/teacher",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/role",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/planner",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": true
+    },
+    {
+      "route": "/not-a-page",
+      "width": 1280,
+      "loaded": true,
+      "protectedRedirect": false
+    }
+  ],
+  "pageErrors": 0
+}

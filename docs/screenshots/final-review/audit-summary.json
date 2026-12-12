@@ -1,0 +1,228 @@
+{
+  "source": "Working tree based on e7ef961, final #56 fixes",
+  "mode": "Local Vite, Edge headless, mocked Clerk/backend/YouTube/Notification; no live-service or participant claim",
+  "textSize": "A+ 112.5%",
+  "reducedMotion": true,
+  "tests": [
+    "Role preference save/failure/access visibility; teacher validation, reorder, remove cancellation, leave warning, preview failure, publish failure/success, catalogue/detail/enrol/player.",
+    "Student enrol -> player -> shortcuts/off preference -> full lesson completion -> quiz validation/results -> earned certificate -> course leave/cancel/Undo retains exact progress.",
+    "Reminder permission only on explicit click, one timer delivery/dedup and off; assignments/reminders create; actual XHR upload and file Undo; automatic Activity without attendance API.",
+    "Offline backend: built-in catalogue/player/quiz/certificate available; planner safe load/save failures retain entries. Auth/YouTube are separate online dependencies."
+  ],
+  "audits": [
+    {
+      "name": "home",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "home",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "courses",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "courses",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "course",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "course",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "learning",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "learning",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "lesson",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "lesson",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "quiz",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "quiz",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "certificate",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "certificate",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "timetable",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "timetable",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "assignments",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "assignments",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "reminders",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "reminders",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "files",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "files",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "activity",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "activity",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "recommendations",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "recommendations",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "role",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "role",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "teacher",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "teacher",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "about",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "about",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "not-found",
+      "width": 360,
+      "violations": 0,
+      "overflow": false
+    },
+    {
+      "name": "not-found",
+      "width": 1280,
+      "violations": 0,
+      "overflow": false
+    }
+  ],
+  "additionalChecks": [
+    "Guide complete/reopen/mobile main focus",
+    "Student navigation hides Teach",
+    "Notification denial, persisted opt-in and no page-load request",
+    "Typing/dialog shortcut guards",
+    "Real five-second unenrol expiry, reload cancellation and blocked-write restoration",
+    "Small text keeps 44px target",
+    "Signed-out return URL"
+  ],
+  "sourceNote": "Final #56 review after shared modal focus and plain validation text fixes; new captures remain isolated fixtures."
+}
