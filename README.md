@@ -1,0 +1,82 @@
+# LearnEase
+
+LearnEase is a coding-course and study-planning web app for the CS372 Human Computer Interaction semester project. The current prototype provides a course catalogue, course details, Clerk authentication, and tools for timetables, assignments, quiz reminders, attendance, shared recommendations, and uploaded study files.
+
+## Requirements
+
+- Node.js 22.12+ (Node.js 24 LTS recommended) and npm.
+- A Clerk application with email/password sign-in and sign-up enabled. Add your local frontend origin (`http://localhost:5173`) to its allowed origins if required by your Clerk configuration.
+- A running local MongoDB instance or an accessible MongoDB Atlas connection string.
+- A Cloudinary account for file uploads.
+
+## Run locally
+
+Clone this repository and open two terminals at its root. The commands below work in PowerShell.
+
+In the first terminal, configure and start the backend:
+
+```powershell
+cd backend
+npm ci
+Copy-Item .env.example .env
+# Edit .env with your MongoDB and Cloudinary values before starting.
+npm start
+```
+
+The default backend address is `http://localhost:3000`. Opening that URL should show `Server running...`; the terminal should also show `MongoDB connected`. If MongoDB cannot connect, check `MONGO_URI`, database credentials, and network access. An empty database has no courses or planner records; course records must be supplied separately. Starting the server does not seed data.
+
+In the second terminal, configure and start the frontend:
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env
+# Edit .env with your Clerk publishable key and backend origin.
+npm run dev
+```
+
+Open the local URL printed by Vite (normally `http://localhost:5173`). Use **Sign In** or the sign-up link to create an account. Clerk handles account validation and email verification. Both the frontend and backend must be running for planner and file operations. If Clerk fails to load, check the publishable key and your Clerk application's origin settings.
+
+## Environment variables
+
+| File | Variable | Purpose |
+| --- | --- | --- |
+| `backend/.env` | `MONGO_URI` | MongoDB connection string; example uses a local `learnease` database. |
+| `backend/.env` | `CLOUDINARY_NAME` | Cloudinary cloud name. |
+| `backend/.env` | `CLOUDINARY_API_KEY` | Cloudinary API key. |
+| `backend/.env` | `CLOUDINARY_API_SECRET` | Cloudinary API secret; keep private. |
+| `backend/.env` | `PORT` | Backend port; defaults to `3000`. |
+| `frontend/.env` | `VITE_CLERK_PUBLISHABLE_KEY` | Browser-safe Clerk publishable key; required. Never use a Clerk secret key here. |
+| `frontend/.env` | `VITE_API_URL` | Backend origin without a trailing slash; example uses `http://localhost:3000`. If unset, the app uses the existing Render backend. |
+
+Vite exposes `VITE_` variables to the browser. Keep private credentials in the backend only. Restart the relevant server after editing `.env`; rebuild the frontend for production configuration changes. `.env` files are ignored by Git; commit only the placeholder `.env.example` files.
+
+## Current screens
+
+| Route | Screen |
+| --- | --- |
+| `/` | Home |
+| `/signin`, `/signup` | Clerk sign-in, sign-up, and verification steps |
+| `/courselist` | Course catalogue |
+| `/course-page/:id` | Course details |
+| `/timetable` | Weekly timetable |
+| `/assignments` | Assignment deadlines |
+| `/quizzes` | Quiz reminders |
+| `/attendance` | Class attendance |
+| `/uploads` | Study files |
+| `/recommendations` | Shared study recommendations |
+| `/about` | About LearnEase |
+
+See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment, lesson progress, course quizzes, and certificates are planned work, rather than completed screens.
+
+## Check and build
+
+Run from `frontend/`:
+
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
+
+`build` writes the production frontend to `frontend/dist/`. `preview` serves that build locally. Production hosting must route frontend URLs (including nested Clerk verification URLs) back to `index.html`. The backend runs separately with `npm start` and needs its own environment variables.
