@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import Button from "../../../components/ui/Button.jsx";
+import Card from "../../../components/ui/Card.jsx";
+import FormField from "../../../components/ui/FormField.jsx";
 
 const AssignmentForm = ({ onAdd, editData }) => {
   const [assignmentName, setAssignmentName] = useState("");
@@ -22,8 +25,8 @@ const AssignmentForm = ({ onAdd, editData }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md mx-auto bg-gray-900 p-6 rounded-xl shadow-xl">
-      <input
+    <Card as="form" onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md mx-auto">
+      <FormField label="Assignment name"
         type="text"
         placeholder="Assignment Name"
         value={assignmentName}
@@ -31,24 +34,24 @@ const AssignmentForm = ({ onAdd, editData }) => {
         required
         className="p-2 rounded bg-gray-800 text-white"
       />
-      <input
+      <FormField label="Deadline date"
         type="date"
         value={deadlineDate}
         onChange={(e) => setDeadlineDate(e.target.value)}
         required
         className="p-2 rounded bg-gray-800 text-white"
       />
-      <input
+      <FormField label="Deadline time"
         type="time"
         value={deadlineTime}
         onChange={(e) => setDeadlineTime(e.target.value)}
         required
         className="p-2 rounded bg-gray-800 text-white"
       />
-      <button type="submit" className="bg-green-600 hover:bg-green-700 text-white py-2 rounded">
+      <Button type="submit">
         {editData ? "Update" : "Add"} Assignment
-      </button>
-    </form>
+      </Button>
+    </Card>
   );
 };
 

@@ -14,8 +14,8 @@ const SignUpPage = () => {
       </ClerkLoading>
       <ClerkLoaded>
       <SignUp
-        path="/signup"      // 🔹 tells Clerk this is your local route
-        routing="path"      // 🔹 ensures local React routing is used
+        path="/signup"      //  tells Clerk this is your local route
+        routing="path"      //  ensures local React routing is used
         signInUrl={`/signin?redirect_url=${encodeURIComponent(returnTo)}`}
         forceRedirectUrl={returnTo}
         signInForceRedirectUrl={returnTo}

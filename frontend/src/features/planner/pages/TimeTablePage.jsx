@@ -1,3 +1,4 @@
+import PageHeader from "../../../components/ui/PageHeader.jsx";
 import { getTimetable, updateTimetableEntry, addTimetableEntry, deleteTimetableEntry } from "../../../services/timetable.service.js";
 import { useState, useEffect } from "react";
 import SubjectForm from "../components/SubjectForm.jsx";
@@ -11,7 +12,7 @@ const TimeTablePage = () => {
   const [editIndex, setEditIndex] = useState(null);
 
 
-  // 🔹 Load only logged-in user's data
+  //  Load only logged-in user's data
   useEffect(() => {
     if (!user) return;
 
@@ -22,7 +23,7 @@ const TimeTablePage = () => {
   }, [user]);
 
 
-  // 🔹 Add or Update
+  //  Add or Update
   const addSubject = async (entry) => {
     if (editIndex !== null) {
       // UPDATE
@@ -57,7 +58,7 @@ const TimeTablePage = () => {
   };
 
 
-  // 🔹 Delete
+  //  Delete
   const handleDelete = async (index) => {
     const id = subjects[index]._id;
 
@@ -72,7 +73,7 @@ const TimeTablePage = () => {
 
   return (
     <div className="min-h-screen p-10 bg-gray-950 text-white">
-      <h1 className="text-4xl font-bold text-center mb-8 mt-10">Your Timetable</h1>
+      <PageHeader title="Your Timetable" />
 
       <SubjectForm
         onAdd={addSubject}

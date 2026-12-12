@@ -14,21 +14,21 @@ const HeroSection = () => {
         <div className="absolute top-1/2 left-1/2 w-[250px] h-[250px] bg-blue-600/10 blur-2xl rounded-full animate-bounce opacity-60 -translate-x-1/2 -translate-y-1/2"></div>
       </div>
 
-      {/* 🌟 Decorative sparkles */}
+      {/*  Decorative sparkles */}
       <Sparkles className="w-10 h-10 text-indigo-300 mb-4 animate-spin-slow" />
 
-      {/* 🌈 Main Title */}
+      {/*  Main Title */}
       <h1 className="text-5xl sm:text-7xl font-extrabold mb-6 leading-tight bg-linear-to-r from-indigo-400 via-purple-400 to-pink-400 text-transparent bg-clip-text">
         Welcome to LearnEase
       </h1>
 
-      {/* ✨ Subtitle */}
+      {/*  Subtitle */}
       <p className="max-w-2xl text-base sm:text-lg text-gray-300 mb-10 leading-relaxed">
         Organize your student life — manage timetables, upload materials, 
         and never miss an assignment again. Built for learners, by learners.
       </p>
 
-      {/* 🎯 Buttons */}
+      {/*  Buttons */}
       <div className="flex flex-col sm:flex-row gap-4">
         <button className="flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-500 transition-all shadow-md hover:shadow-lg">
           Get Started <ArrowRight className="w-5 h-5" />

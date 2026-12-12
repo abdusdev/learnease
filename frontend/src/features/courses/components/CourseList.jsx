@@ -19,7 +19,7 @@ function Courselist() {
             <Link 
               key={index} 
               to={`/course-page/${item.id}`} // yahan slug ya id use karo
-              className="border border-gray-300 rounded-xl w-[300px] shadow-md bg-white hover:shadow-lg transition-shadow duration-300"
+              className="border border-gray-300 rounded-xl w-[300px] shadow-md bg-white text-slate-900 hover:shadow-lg transition-shadow duration-300"
             >
               {/* Image Section */}
               <div>
