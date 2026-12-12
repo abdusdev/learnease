@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { getSafeReturnTo } from "../lib/authRedirect";
 import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
+  const location = useLocation();
+  const returnTo = getSafeReturnTo(`${location.pathname}${location.search}${location.hash}`);
+  const signInUrl = `/signin?redirect_url=${encodeURIComponent(returnTo)}`;
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -63,7 +67,7 @@ const Navbar = () => {
           <div className="hidden md:flex">
             <SignedOut>
               <Link
-                to="/signin"
+                to={signInUrl}
                 className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
               >
                 Sign In
@@ -101,7 +105,7 @@ const Navbar = () => {
             <div className="pt-2 border-t border-gray-200 flex items-center">
               <SignedOut>
                 <Link
-                  to="/signin"
+                  to={signInUrl}
                   onClick={() => setIsOpen(false)}
                   className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
                 >

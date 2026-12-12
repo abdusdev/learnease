@@ -1,12 +1,25 @@
 import React from 'react';
-import { SignIn } from '@clerk/clerk-react';
+import { ClerkLoaded, ClerkLoading, SignIn } from '@clerk/clerk-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { getSafeReturnTo } from '../lib/authRedirect';
 
 const SignInPage = () => {
+  const [searchParams] = useSearchParams();
+  const returnTo = getSafeReturnTo(searchParams.get('redirect_url'));
+
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#070229]">
+    <main className="flex flex-col gap-4 justify-center items-center min-h-screen bg-[#070229] px-4 pb-12 pt-24">
+      <ClerkLoading>
+        <p role="status" className="text-white">Loading sign-in…</p>
+      </ClerkLoading>
+      <ClerkLoaded>
       <SignIn
+        path="/signin"
+        routing="path"
+        signUpUrl={`/signup?redirect_url=${encodeURIComponent(returnTo)}`}
+        forceRedirectUrl={returnTo}
+        signUpForceRedirectUrl={returnTo}
         appearance={{
-          baseTheme: "dark", // dark mode
           variables: {
             colorBackground:"#f5f5f5", 
             colorText: "#000000",        // text color
@@ -14,11 +27,18 @@ const SignInPage = () => {
             colorPrimaryText: "#ffffff", // button text
           },
           elements: {
+            rootBox: "w-full max-w-sm",
+            cardBox: "w-full",
+            card: "w-full",
             formButtonPrimary: "bg-indigo-600 hover:bg-indigo-700",
           },
         }}
       />
-    </div>
+      </ClerkLoaded>
+      <Link to="/" className="inline-flex min-h-11 items-center rounded px-3 text-white underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+        Back to home
+      </Link>
+    </main>
   );
 };
 
