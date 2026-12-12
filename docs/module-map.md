@@ -1,6 +1,7 @@
 # Module map: existing code and how new modules connect
 
 ## Data flow
+Teacher role preference (#49): `lib/userRole.js` validates/saves Clerk unsafeMetadata without losing other keys. `/role` and the account-menu action own optional selection; Navbar and ProtectedRoute use the same preference for `/teach`. This is interface customization, not backend authorization. `features/teaching/` owns teacher UI.
 - Clerk (main.jsx) gives the user id to every module.
 - Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
 - lib/learningStore.js stores per-user enrolment, completed lessons, resume cursor, quiz best, certificate date and per-course activity dates at `learnease:<userId>:learning`. The #13 recent-course history remains separate. hooks/useLearning.js connects Clerk, the shared course loader and same-tab/cross-tab store updates; see docs/learning-store.md for the schema and recovery contract.

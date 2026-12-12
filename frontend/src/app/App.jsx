@@ -27,6 +27,8 @@ const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningP
 const LessonPlayerPage = lazy(() => import('../features/learning/pages/LessonPlayerPage.jsx'));
 const CourseQuizPage = lazy(() => import('../features/learning/pages/CourseQuizPage.jsx'));
 const CertificatePage = lazy(() => import('../features/learning/pages/CertificatePage.jsx'));
+const RolePage = lazy(() => import('../features/auth/pages/RolePage.jsx'));
+const TeachPage = lazy(() => import('../features/teaching/pages/TeachPage.jsx'));
 
 function AppLayout() {
   return (
@@ -70,6 +72,8 @@ const router = createBrowserRouter(createRoutesFromElements(
 
         {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
         <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/role" element={<ProtectedRoute><RouteContent><RolePage /></RouteContent></ProtectedRoute>} />
+        <Route path="/teach" element={<ProtectedRoute role="teacher"><RouteContent><TeachPage /></RouteContent></ProtectedRoute>} />
         <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
         <Route path="/quiz/:courseId" element={<ProtectedRoute><RouteContent><CourseQuizPage /></RouteContent></ProtectedRoute>} />
         <Route path="/certificate/:courseId" element={<ProtectedRoute><RouteContent><CertificatePage /></RouteContent></ProtectedRoute>} />
