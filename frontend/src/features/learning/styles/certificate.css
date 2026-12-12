@@ -1,20 +1,19 @@
-@page learnease-certificate {
-  size: A4 landscape;
-  margin: 12mm;
-}
-
+.certificate-sheet { display: flex; flex-direction: column; justify-content: space-between; min-height: 29rem; padding: var(--mantine-spacing-xl); border: 1px solid var(--le-border); border-top: 4px solid var(--le-accent); border-radius: var(--mantine-radius-md); background: var(--le-surface); text-align: center; }
+@page learnease-certificate { size: A4 landscape; margin: 12mm; }
 @media print {
-  body:has(.certificate-sheet) { margin: 0 !important; background: white !important; color: #0f172a !important; }
-  body:has(.certificate-sheet) > :not(#root),
-  body:has(.certificate-sheet) #root > :not(.certificate-page),
+  body:has(.certificate-sheet) { page: learnease-certificate; margin: 0 !important; background: var(--le-surface) !important; color: var(--le-ink) !important; }
+  html:has(.certificate-sheet), body:has(.certificate-sheet), body:has(.certificate-sheet) #root, body:has(.certificate-sheet) .mantine-AppShell-root { min-height: 0 !important; height: auto !important; }
+  body:has(.certificate-sheet) .mantine-AppShell-header,
+  body:has(.certificate-sheet) .mantine-AppShell-navbar,
+  body:has(.certificate-sheet) .mantine-Drawer-root,
+  body:has(.certificate-sheet) .Toastify,
+  body:has(.certificate-sheet) .skip-link,
   body:has(.certificate-sheet) .certificate-screen-only { display: none !important; }
-  body:has(.certificate-sheet) .certificate-page { max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
-  .certificate-sheet { page: learnease-certificate; box-sizing: border-box; min-height: 170mm; width: 100%; margin: 0; padding: 12mm; gap: 7mm; border: 1mm double #2563eb; border-radius: 0; background: white !important; color: #0f172a !important; break-inside: avoid; box-shadow: none; font-size: 12pt; }
-  .certificate-sheet .text-muted { color: #334155 !important; }
-  .certificate-brand, .certificate-student, .certificate-award { color: #1e40af !important; }
+  body:has(.certificate-sheet) .mantine-AppShell-main { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  body:has(.certificate-sheet) .certificate-page { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  .certificate-sheet { page: learnease-certificate; box-sizing: border-box; width: 100%; height: 174mm; min-height: 0; padding: 12mm; border-radius: 0; break-inside: avoid; box-shadow: none; font-size: 12pt; }
   .certificate-sheet h2 { font-size: 25pt; }
-  .certificate-student { font-size: 30pt; line-height: 1.2; }
-  .certificate-student[data-long-name] { font-size: 18pt; }
-  .certificate-course { font-size: 24pt; }
-  .certificate-sheet dl { grid-template-columns: 1fr 1fr; font-size: 10pt; padding-top: 5mm; }
+  .certificate-student { font-size: 28pt !important; }
+  .certificate-course { font-size: 22pt !important; }
+  .certificate-sheet dl { font-size: 10pt; }
 }

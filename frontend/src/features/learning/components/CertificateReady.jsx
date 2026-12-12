@@ -3,7 +3,7 @@ import { useClerk, useUser } from "@clerk/clerk-react";
 import { Printer } from "lucide-react";
 import { toast } from "react-toastify";
 import Button from "../../../components/ui/Button.jsx";
-import Card from "../../../components/ui/Card.jsx";
+import { Group, Paper, Stack, Text, Title } from "@mantine/core";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
 import Skeleton from "../../../components/ui/Skeleton.jsx";
 import { certificateId, certificateStudentName } from "../lib/certificateDetails.js";
@@ -16,7 +16,6 @@ export default function CertificateReady({ course, userId, issueCertificate }) {
   const [view, setView] = useState({ status: "loading" });
   const [actionError, setActionError] = useState("");
   const studentName = certificateStudentName(user);
-  const coursePath = `/course-page/${encodeURIComponent(course.id)}`;
   useEffect(() => {
     let active = true;
     setView({ status: "loading" });
@@ -37,11 +36,8 @@ export default function CertificateReady({ course, userId, issueCertificate }) {
     return () => { active = false; };
   }, [course.id, course.courseTitle, userId, issueCertificate, attempt]);
 
-  if (view.status === "loading") return <div><p role="status">Preparing your certificate…</p><Skeleton className="mt-4 h-64 w-full" /></div>;
-  if (view.status === "error") return <><ErrorState message={view.error} onRetry={() => setAttempt(attempt + 1)} retryLabel="Retry certificate" /><Button to={coursePath} variant="secondary">Back to course</Button></>;
-  if (!studentName) return <Card className="space-y-4"><h2 className="text-2xl font-bold">Add your name to your account</h2><p className="text-muted">Your certificate uses your account name. Add your name, then return here to print it.</p><Button onClick={() => { setActionError(""); try { openUserProfile(); } catch { setActionError("Account settings could not be opened. Try again or use the account menu."); } }}>Manage account</Button>{actionError && <p role="alert">{actionError}</p>}<div><Button to={coursePath} variant="secondary">Back to course</Button></div></Card>;
-  return <>
-    <CertificateDocument course={course} studentName={studentName} issuedAt={view.issuedAt} id={view.id} />
-    <div className="certificate-screen-only mt-6 space-y-4"><div className="flex flex-wrap gap-3"><Button onClick={() => { setActionError(""); try { window.print(); } catch { setActionError("The print dialog could not be opened. Try again or use your browser's Print command."); } }}><Printer size={20} aria-hidden="true" />Print / Save as PDF</Button><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div><p className="text-sm text-muted">Choose Print, or Save as PDF in your browser’s print dialog. The certificate prints without navigation or buttons.</p>{actionError && <p role="alert" className="text-danger">{actionError}</p>}</div>
-  </>;
+  if (view.status === 'loading') return <Stack><Text role="status">Preparing your certificate…</Text><Skeleton h={220} /></Stack>;
+  if (view.status === 'error') return <ErrorState message={view.error} onRetry={() => setAttempt(attempt + 1)} retryLabel="Retry certificate" />;
+  if (!studentName) return <Paper><Stack gap="md"><Title order={2}>Add your name to your account</Title><Text c="dimmed">Your certificate uses your account name. Add it, then return here.</Text><div><Button onClick={() => { setActionError(''); try { openUserProfile(); } catch { setActionError('Account settings could not be opened. Try the account button in the sidebar.'); } }}>Manage account</Button></div>{actionError && <Text role="alert">{actionError}</Text>}</Stack></Paper>;
+  return <><CertificateDocument course={course} studentName={studentName} issuedAt={view.issuedAt} id={view.id} /><Stack className="certificate-screen-only" gap="sm"><Group gap="sm"><Button leftSection={<Printer size={18} aria-hidden="true" />} onClick={() => { setActionError(''); try { window.print(); } catch { setActionError('The print dialog could not be opened. Try your browser’s Print command.'); } }}>Print / Save as PDF</Button><Button to="/my-learning" variant="secondary">My Learning</Button></Group><Text size="sm" c="dimmed">Choose Print or Save as PDF. Only the certificate appears in the printout.</Text>{actionError && <Text role="alert" c="red.8">{actionError}</Text>}</Stack></>;
 }

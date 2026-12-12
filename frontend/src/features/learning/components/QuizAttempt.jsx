@@ -1,46 +1,17 @@
-import { useState } from "react";
-import Button from "../../../components/ui/Button.jsx";
-import FormField from "../../../components/ui/FormField.jsx";
-import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
-import useUnsavedChanges from "../../../hooks/useUnsavedChanges.js";
-import { unansweredQuestions } from "../lib/quizAnswers.js";
-import { readQuizDraft, saveQuizDraft } from "../lib/quizDraft.js";
-
+import { useState } from 'react';
+import { Alert, Box, Group, Progress, Radio, Stack, Text } from '@mantine/core';
+import Button from '../../../components/ui/Button.jsx';
+import FormField from '../../../components/ui/FormField.jsx';
+import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx';
+import useUnsavedChanges from '../../../hooks/useUnsavedChanges.js';
+import { unansweredQuestions } from '../lib/quizAnswers.js';
+import { readQuizDraft, saveQuizDraft } from '../lib/quizDraft.js';
 export default function QuizAttempt({ questions, userId, courseId, onSubmit }) {
-  const [initial] = useState(() => readQuizDraft(userId, courseId, questions));
-  const [answers, setAnswers] = useState(initial.answers);
-  const [warning, setWarning] = useState(initial.warning);
-  const [attempted, setAttempted] = useState(false);
-  const answered = questions.filter((question) => Number.isInteger(answers[question.id])).length;
-  const missing = unansweredQuestions(questions, answers);
-  const guard = useUnsavedChanges(answered > 0);
-  const focusQuestion = (id) => {
-    const field = document.getElementById(`question-${id}`);
-    field?.scrollIntoView({ block: "start" });
-    field?.querySelector("input")?.focus({ preventScroll: true });
-  };
-  const submit = (event) => {
-    event.preventDefault();
-    setAttempted(true);
-    if (missing.length) { focusQuestion(missing[0].id); return; }
-    onSubmit?.({ ...answers });
-  };
-  const choose = (id, value) => {
-    const next = { ...answers, [id]: value };
-    setAnswers(next);
-    setWarning(saveQuizDraft(userId, courseId, next).warning);
-  };
-  return <form onSubmit={submit} noValidate className="space-y-6">
-    <p role="status" aria-live="polite" className="font-semibold">{answered} of {questions.length} answered</p>
-    {warning ? <p role="status" className="text-warning">{warning}</p> : answered > 0 && <p className="text-sm text-muted">A draft is kept in this tab until you submit. Your score is saved only after submission.</p>}
-    {attempted && missing.length > 0 && <div role="alert" className="rounded-control border border-danger p-4"><h2 className="mb-2 font-semibold">Answer {missing.length} remaining {missing.length === 1 ? "question" : "questions"} before submitting.</h2><ul className="flex flex-wrap gap-3">{missing.map((question) => <li key={question.id}><button type="button" onClick={() => focusQuestion(question.id)} className="min-h-11 rounded px-2 underline">Question {questions.indexOf(question) + 1}</button></li>)}</ul></div>}
-    {questions.map((question, index) => <FormField group key={question.id} id={`question-${question.id}`} label={`${index + 1}. ${question.question}`} error={attempted && missing.includes(question) ? "Choose one answer for this question." : ""} className="min-w-0 scroll-mt-24 rounded-panel border border-outline bg-surface p-4 sm:p-6">
-      <div className="space-y-3">{question.options.map((option, optionIndex) => <label key={optionIndex} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-outline bg-field p-3 has-[:checked]:border-outline has-[:checked]:ring-1 has-[:checked]:ring-blue-200">
-        <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => choose(question.id, optionIndex)} aria-invalid={attempted && missing.includes(question)} aria-describedby={attempted && missing.includes(question) ? `question-${question.id}-error` : undefined} className="mt-1 h-5 w-5 shrink-0 accent-blue-600" />
-        <span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{option}</span>
-      </label>)}</div>
-    </FormField>)}
-    <Button type="submit">Submit quiz</Button>
-    <ConfirmDialog open={guard.blocked} title="Leave this quiz?" description={warning ? "Your answers have not been submitted. Leaving may discard this attempt." : "Your answers have not been submitted. A draft is kept in this tab if you return."} onConfirm={guard.leave} onCancel={guard.stay} />
-  </form>;
+  const [initial] = useState(() => readQuizDraft(userId, courseId, questions)); const [answers, setAnswers] = useState(initial.answers); const [warning, setWarning] = useState(initial.warning); const [attempted, setAttempted] = useState(false);
+  const answered = questions.filter(question => Number.isInteger(answers[question.id])).length, missing = unansweredQuestions(questions, answers), guard = useUnsavedChanges(answered > 0);
+  function focusQuestion(id) { const field = document.getElementById(`question-${id}`); field?.scrollIntoView({ block: 'start' }); field?.querySelector('input')?.focus({ preventScroll: true }); }
+  function submit(event) { event.preventDefault(); setAttempted(true); if (missing.length) focusQuestion(missing[0].id); else onSubmit?.({ ...answers }); }
+  function choose(id, value) { const next = { ...answers, [id]: value }; setAnswers(next); setWarning(saveQuizDraft(userId, courseId, next).warning); }
+  return <Stack component="form" onSubmit={submit} noValidate gap="xl"><Box><Text role="status" fw={550} mb="sm">{answered} of {questions.length} answered</Text><Progress value={answered / questions.length * 100} aria-label="Quiz answers completed" />{warning ? <Text role="status" size="sm" mt="sm">{warning}</Text> : answered > 0 && <Text size="sm" c="dimmed" mt="sm">A draft stays in this tab until you submit. Your score is saved after submission.</Text>}</Box>{attempted && missing.length > 0 && <Alert color="red" role="alert" title={`Answer ${missing.length} remaining ${missing.length === 1 ? 'question' : 'questions'} before submitting.`}><Group gap="xs">{missing.map(question => <Button key={question.id} variant="subtle" onClick={() => focusQuestion(question.id)}>Question {questions.indexOf(question) + 1}</Button>)}</Group></Alert>}
+    {questions.map((question, index) => <FormField group key={question.id} id={`question-${question.id}`} label={`${index + 1}. ${question.question}`} error={attempted && missing.includes(question) ? 'Choose one answer for this question.' : ''}><Radio.Group name={question.id} value={Number.isInteger(answers[question.id]) ? String(answers[question.id]) : ''} onChange={value => choose(question.id, Number(value))}><Stack gap="sm">{question.options.map((option, i) => <Radio key={i} value={String(i)} label={option} aria-invalid={attempted && missing.includes(question)} aria-describedby={attempted && missing.includes(question) ? `question-${question.id}-error` : undefined} styles={{ root: { border: '1px solid', borderColor: answers[question.id] === i ? 'var(--le-accent)' : 'var(--le-border)', borderRadius: 'var(--mantine-radius-sm)', background: answers[question.id] === i ? 'var(--le-accentSoft)' : 'var(--le-surface)', padding: 12 }, body: { alignItems: 'center', minHeight: 44 }, labelWrapper: { width: '100%' }, label: { minHeight: 44, display: 'flex', alignItems: 'center', cursor: 'pointer', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } }} />)}</Stack></Radio.Group></FormField>)}<div><Button type="submit">Submit quiz</Button></div><ConfirmDialog open={guard.blocked} title="Leave this quiz?" description={warning ? 'Your answers have not been submitted. Leaving may discard this attempt.' : 'Your answers have not been submitted. A draft stays in this tab if you return.'} onConfirm={guard.leave} onCancel={guard.stay} /></Stack>;
 }

@@ -1,11 +1,7 @@
-import { Award } from "lucide-react";
-import { formatCertificateDate } from "../lib/certificateDetails.js";
-import "../styles/certificate.css";
-
+import { Box, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { Award } from 'lucide-react';
+import { formatCertificateDate } from '../lib/certificateDetails.js';
+import '../styles/certificate.css';
 export default function CertificateDocument({ course, studentName, issuedAt, id }) {
-  return <article className="certificate-sheet flex min-h-[28rem] flex-col justify-between gap-8 rounded-panel border-2 border-outline bg-surface p-6 text-center text-ink sm:p-10" aria-labelledby="certificate-title">
-    <header className="space-y-3"><p className="certificate-brand text-xl font-bold tracking-wider">LearnEase</p><Award aria-hidden="true" size={40} className="certificate-award mx-auto text-primary" /><h2 id="certificate-title" className="text-2xl font-bold sm:text-3xl">Certificate of completion</h2></header>
-    <div className="space-y-4"><p className="text-muted">Presented to</p><p data-long-name={studentName.length > 80 ? "true" : undefined} className="certificate-student break-words text-3xl font-bold text-primary [overflow-wrap:anywhere] sm:text-4xl">{studentName}</p><p className="text-muted">for completing all lessons and passing the course quiz in</p><p className="certificate-course break-words text-2xl font-semibold [overflow-wrap:anywhere] sm:text-3xl">{course.courseTitle}</p></div>
-    <dl className="grid gap-4 border-t border-outline pt-6 text-sm sm:grid-cols-2"><div><dt className="font-semibold">Date issued</dt><dd className="mt-1"><time dateTime={issuedAt}>{formatCertificateDate(issuedAt)}</time></dd></div><div><dt className="font-semibold">Certificate ID</dt><dd className="mt-1 break-all font-mono">{id}</dd></div></dl>
-  </article>;
+  return <Box component="article" className="certificate-sheet" aria-labelledby="certificate-title"><Stack gap="xl" align="center"><Group gap="xs"><Award size={24} color="var(--le-accent)" aria-hidden="true" /><Text fw={700} size="lg">LearnEase</Text></Group><Title order={2} id="certificate-title">Certificate of completion</Title><Divider w="100%" /><Stack gap="sm" align="center"><Text c="dimmed">Presented to</Text><Text className="certificate-student" fw={650} fz="2rem" style={{ overflowWrap: 'anywhere' }}>{studentName}</Text><Text c="dimmed">for completing every lesson and passing the course quiz in</Text><Title order={3} className="certificate-course" fz="xl" style={{ overflowWrap: 'anywhere' }}>{course.courseTitle}</Title></Stack></Stack><Group component="dl" justify="space-between" gap="md" mt="xl" pt="lg" m={0} style={{ borderTop: '1px solid var(--le-border)', textAlign: 'left' }}><div><Text component="dt" size="xs" c="dimmed">Date issued</Text><Text component="dd" m={0} size="sm"><time dateTime={issuedAt}>{formatCertificateDate(issuedAt)}</time></Text></div><div><Text component="dt" size="xs" c="dimmed">Certificate ID</Text><Text component="dd" m={0} size="sm" style={{ overflowWrap: 'anywhere' }}>{id}</Text></div></Group></Box>;
 }

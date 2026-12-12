@@ -1,16 +1,4 @@
-import Card from "../../../components/ui/Card.jsx";
-import { BookOpen, CircleCheck, Award } from "lucide-react";
-
+import { Box, Group, Text } from '@mantine/core';
 export default function LearningSummary({ summary, loading }) {
-  const metrics = [
-    { label: "Courses in progress", value: summary.inProgress, icon: BookOpen },
-    { label: "Lessons completed", value: summary.lessonsCompleted, icon: CircleCheck },
-    { label: "Certificates earned", value: summary.certificatesEarned, icon: Award },
-  ];
-  return <section aria-labelledby="learning-summary" className="mb-8 space-y-3">
-    <h2 id="learning-summary" className="sr-only">Learning summary</h2>
-    <dl className="grid gap-4 sm:grid-cols-3">{metrics.map((metric) => { const Icon = metric.icon; return <Card as="div" key={metric.label} className="space-y-3"><dt className="flex items-center gap-2 text-muted"><Icon size={20} aria-hidden="true" />{metric.label}</dt><dd className="text-3xl font-bold">{metric.value}</dd></Card>; })}</dl>
-    <p className="text-sm text-muted">A course stays in progress until you finish its lessons and pass its quiz. Certificates you have earned stay counted.</p>
-    {summary.unavailable > 0 && <p role="status" className="text-sm text-warning">{summary.unavailable} saved {summary.unavailable === 1 ? "course" : "courses"} {loading ? "still loading" : "could not be loaded"}, so the first two totals may be low for now.</p>}
-  </section>;
+  return <Box component="section" aria-label="Learning summary" mb="xl"><Group component="dl" gap="xl" m={0} py="md" style={{ borderBlock: '1px solid var(--le-border)' }}>{[['Courses in progress', summary.inProgress], ['Lessons completed', summary.lessonsCompleted], ['Certificates earned', summary.certificatesEarned]].map(([label, value]) => <Box key={label}><Text component="dt" size="sm" c="dimmed">{label}</Text><Text component="dd" m={0} fw={650} size="xl">{value}</Text></Box>)}</Group><Text size="sm" c="dimmed" mt="sm">Finish every lesson and pass the quiz to complete a course.</Text>{summary.unavailable > 0 && <Text role="status" size="sm" mt="sm">{summary.unavailable} saved {summary.unavailable === 1 ? 'course is' : 'courses are'} {loading ? 'still loading' : 'unavailable'}. Progress and lesson totals may be incomplete.</Text>}</Box>;
 }
