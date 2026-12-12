@@ -89,7 +89,7 @@ Task migratability and satisfaction: the lesson player records local study days 
 
 ## Upload alternatives and reminder wording (#46)
 
-Intuitiveness and substitutivity: Notes and files offers a real drop target, native labelled chooser and keyboard-accessible Choose file action. Selected/saved filename/type are explicit; real byte progress is separate from server-saving feedback, and errors retain the selected file for retry. Quiz reminders is labelled separately from the course assessment without changing existing URLs. See [files at 360px](screenshots/learning-planner/files-360.png) and [1280px](screenshots/learning-planner/files-1280.png). Captures use isolated fixture data, not participant observations.
+Intuitiveness and substitutivity: Notes and files offers a real drop target, a native labelled file field that works by mouse and keyboard. Selected/saved filename/type are explicit; real byte progress is separate from server-saving feedback, and errors retain the selected file for retry. Quiz reminders is labelled separately from the course assessment without changing existing URLs. See [files at 360px](screenshots/learning-planner/files-360.png) and [1280px](screenshots/learning-planner/files-1280.png). Captures use isolated fixture data, not participant observations.
 
 ## My Learning summary (#21)
 

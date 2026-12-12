@@ -5,7 +5,6 @@ import { toast } from "react-toastify";
 import { getUploads, uploadFile } from "../../../services/upload.service.js";
 import Card from "../../../components/ui/Card.jsx";
 import FormField from "../../../components/ui/FormField.jsx";
-import Button from "../../../components/ui/Button.jsx";
 import { fileSizeLabel, fileTypeLabel } from "../lib/fileDetails.js";
 import SubmitButton from "../../../components/ui/SubmitButton.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
@@ -77,12 +76,11 @@ function UploadContent({ user }) {
     <Card as="form" noValidate onSubmit={handleUpload} className="mx-auto flex max-w-md flex-col gap-4">
       <div role="group" aria-label="File upload area" aria-disabled={loading} onDragOver={(event) => { event.preventDefault(); if (!pending.current) setDragging(true); }} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }} onDrop={(event) => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files.length) chooseFile([...event.dataTransfer.files], true); else if (!pending.current) setError("Drop a supported file from your device."); }} className={`space-y-4 rounded-control border-2 border-dashed p-4 ${dragging ? "border-blue-200 bg-blue-950" : "border-slate-500 bg-field"}`}>
         <p className="flex items-center gap-2 font-semibold"><UploadCloud size={22} aria-hidden="true" />Choose or drop a file</p>
-        <p className="text-sm text-muted">Drop one study file here, or use Choose file with your mouse or keyboard.</p>
-        <Button variant="secondary" disabled={loading} onClick={() => fileInput.current?.click()}>Choose file</Button>
+        <p className="text-sm text-muted">Drag one file into this box, or select it with the file field below.</p>
         <FormField label="Study file" name="file" type="file" inputRef={fileInput} accept={FILE_ACCEPT} hint={FILE_HINT} error={error} disabled={loading} onChange={(event) => chooseFile([...event.target.files])} required />
       </div>
       {selectedFile && <p className="text-sm text-muted [overflow-wrap:anywhere]">Selected: {selectedFile.name} · {fileTypeLabel(selectedFile)} · {fileSizeLabel(selectedFile.size)}</p>}
-      {progress && <div className="space-y-2"><p role="status">{progress.phase === "processing" || progress.percent === 100 ? "File sent. Waiting for the server to finish saving…" : progress.percent === null ? "Uploading file bytes…" : `Uploading file bytes: ${progress.percent}%`}</p><progress aria-label="File bytes uploaded" max={100} value={progress.percent ?? undefined} className="h-3 w-full" /></div>}
+      {progress && <div className="space-y-2"><p role="status">{progress.phase === "processing" || progress.percent === 100 ? "Almost done. Saving your file…" : progress.percent === null ? "Uploading…" : `Uploading: ${progress.percent}%`}</p><progress aria-label="Upload progress" max={100} value={progress.percent ?? undefined} className="h-3 w-full" /></div>}
       {saveError && <p role="alert" className="text-red-200">{saveError}</p>}
       <SubmitButton busy={loading} busyLabel={progress?.phase === "processing" ? "Saving file…" : "Uploading file…"}>Upload file</SubmitButton>
     </Card>
