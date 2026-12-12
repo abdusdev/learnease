@@ -72,7 +72,7 @@ const TimeTablePage = () => {
 
 
   return (
-    <div className="min-h-screen p-10 bg-gray-950 text-white">
+    <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
       <PageHeader title="Your Timetable" />
 
       <SubjectForm
