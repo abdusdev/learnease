@@ -329,3 +329,5 @@ Publishing (#51): course.routes/controller/service add POST /courses; utils/cour
 Text preferences (#41): lib/textSize.js reads/applies bounded relative sizes, initialized in main.jsx. Footer TextSizeControl saves and syncs the setting; index.css respects system reduced motion and keeps 44px control targets.
 
 Clerk/footer theme (#42): lib/clerkAppearance.js is provided once by main.jsx; local appearance overrides are removed. Auth page wrappers retain responsive widths. Footer reuses tokens and the navbar's destinations/teacher preference.
+
+Study reminders (#47): the retained Notification.jsx now wraps AppLayout once under UndoDeleteProvider and provides ReminderContext. Timetable ReminderControl owns permission/on-off actions; reminderSchedule.js handles weekly deadlines/dedup. It reuses useUndoableList/getTimetable and service change events. No permission request occurs on mount or background service worker delivery.

@@ -110,3 +110,5 @@ Publishing (#51): Task conformance and synthesizability are visible in validated
 Text size (#41): Customizability is shown by the footer's persisted A−/A/A+ group, blocked-storage feedback and system reduced-motion support.
 
 Clerk/footer (#42): Consistency and memorability use the same primary/surface/field tokens in account UI and auth pages, with matching navbar/footer wording and destinations.
+
+Reminders (#47): Dialogue initiative and customizability use explicit Turn on/off controls, scoped saved preferences, permission recovery and visible open-app delivery limits.
