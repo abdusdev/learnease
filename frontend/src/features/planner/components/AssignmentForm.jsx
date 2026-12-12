@@ -1,55 +1,18 @@
-import { useState, useEffect } from "react";
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
 import FormField from "../../../components/ui/FormField.jsx";
+import SubmitButton from "../../../components/ui/SubmitButton.jsx";
+import useValidatedForm from "../../../hooks/useValidatedForm.js";
+import { localDateValue, validateAssignment } from "../lib/validation.js";
 
-const AssignmentForm = ({ onAdd, editData }) => {
-  const [assignmentName, setAssignmentName] = useState("");
-  const [deadlineDate, setDeadlineDate] = useState("");
-  const [deadlineTime, setDeadlineTime] = useState("");
-
-  useEffect(() => {
-    if (editData) {
-      setAssignmentName(editData.assignmentName);
-      setDeadlineDate(editData.deadlineDate);
-      setDeadlineTime(editData.deadlineTime);
-    }
-  }, [editData]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onAdd({ assignmentName, deadlineDate, deadlineTime });
-    setAssignmentName("");
-    setDeadlineDate("");
-    setDeadlineTime("");
-  };
-
-  return (
-    <Card as="form" onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-md mx-auto">
-      <FormField label="Assignment name"
-        type="text"
-        placeholder="Assignment Name"
-        value={assignmentName}
-        onChange={(e) => setAssignmentName(e.target.value)}
-        required
-      />
-      <FormField label="Deadline date"
-        type="date"
-        value={deadlineDate}
-        onChange={(e) => setDeadlineDate(e.target.value)}
-        required
-      />
-      <FormField label="Deadline time"
-        type="time"
-        value={deadlineTime}
-        onChange={(e) => setDeadlineTime(e.target.value)}
-        required
-      />
-      <Button type="submit">
-        {editData ? "Update" : "Add"} Assignment
-      </Button>
-    </Card>
-  );
-};
-
-export default AssignmentForm;
+export default function AssignmentForm({ onAdd, editData, onCancel }) {
+  const form = useValidatedForm({ assignmentName: editData?.assignmentName || "", deadlineDate: editData?.deadlineDate?.slice(0, 10) || "", deadlineTime: editData?.deadlineTime || "" }, validateAssignment, onAdd);
+  return <Card as="form" noValidate onSubmit={form.submit} className="mx-auto flex max-w-md flex-col gap-4">
+    <FormField label="Assignment name" name="assignmentName" value={form.values.assignmentName} error={form.errors.assignmentName} onChange={(event) => form.change("assignmentName", event.target.value)} maxLength={160} required disabled={form.busy} />
+    <FormField label="Deadline date" name="deadlineDate" type="date" min={localDateValue()} value={form.values.deadlineDate} error={form.errors.deadlineDate} onChange={(event) => form.change("deadlineDate", event.target.value)} required disabled={form.busy} />
+    <FormField label="Deadline time" name="deadlineTime" type="time" value={form.values.deadlineTime} error={form.errors.deadlineTime} onChange={(event) => form.change("deadlineTime", event.target.value)} hint="Choose a future date and time." required disabled={form.busy} />
+    {form.saveError && <p role="alert" className="text-red-200">{form.saveError}</p>}
+    <SubmitButton busy={form.busy} busyLabel="Saving assignment…">{editData ? "Update assignment" : "Add assignment"}</SubmitButton>
+    {editData && <Button variant="secondary" disabled={form.busy} onClick={onCancel}>Cancel edit</Button>}
+  </Card>;
+}

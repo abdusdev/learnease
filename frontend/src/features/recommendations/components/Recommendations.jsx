@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 
-const Recommendations = ({ currentUserId }) => {
+const Recommendations = ({ currentUserId, version }) => {
   const [data, setData] = useState([]);
 
   const getData = async () => {
@@ -29,7 +29,7 @@ const Recommendations = ({ currentUserId }) => {
 
   useEffect(() => {
     if (currentUserId) getData();
-  }, [currentUserId]);
+  }, [currentUserId, version]);
 
   const handleDelete = async (id) => {
     try {
