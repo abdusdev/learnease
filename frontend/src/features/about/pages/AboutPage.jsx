@@ -13,10 +13,10 @@ const AboutPage = () => {
           <Sparkles aria-hidden="true" size={30} />
         </div>
         <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-          About Learnease
+          About LearnEase
         </h1>
         <p className="text-lg md:text-xl text-amber-50/90 leading-relaxed">
-          Learnease is your personalized learning companion. Browse coding courses and organise your timetable, assignments, reminders and study files.
+          LearnEase helps you learn coding at your own pace. Browse coding courses and organise your timetable, assignments, reminders and study files.
         </p>
       </div>
 
@@ -26,7 +26,7 @@ const AboutPage = () => {
           Our Mission
         </h2>
         <p className="text-amber-50/90 text-lg md:text-lg leading-relaxed">
-          Our mission is to empower students to learn efficiently and effectively. We combine student-tested strategies, research-backed methods, and a community-driven approach to help every learner reach their full potential.
+          Choose a course and enrol. Open My Learning to watch lessons and mark them complete. Pass the course quiz and finish all lessons to unlock a certificate. Print it or save it as a PDF from your browser.
         </p>
       </div>
 
@@ -37,9 +37,9 @@ const AboutPage = () => {
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
           <Lightbulb aria-hidden="true" size={32} className="text-yellow-400" />
           <div>
-            <h3 className="text-xl font-semibold mb-2 text-amber-50">Smart Tips</h3>
+            <h3 className="text-xl font-semibold mb-2 text-amber-50">Start learning</h3>
             <p className="text-amber-50/80">
-              Get practical, easy-to-implement study tips tailored to your learning style.
+              Courses shows the available courses. My Learning keeps your place and lesson progress. Use Continue to return to your lesson or quiz.
             </p>
           </div>
         </div>
@@ -47,9 +47,9 @@ const AboutPage = () => {
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
           <BookOpen aria-hidden="true" size={32} className="text-blue-400" />
           <div>
-            <h3 className="text-xl font-semibold mb-2 text-amber-50">Curated Resources</h3>
+            <h3 className="text-xl font-semibold mb-2 text-amber-50">Plan your week</h3>
             <p className="text-amber-50/80">
-              Access a collection of helpful resources, notes, and guides for every subject.
+              My Planner keeps study slots, assignments, quiz reminders, notes and files together. Quiz reminders are your own deadlines; course quizzes are inside each course.
             </p>
           </div>
         </div>
@@ -57,9 +57,9 @@ const AboutPage = () => {
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
           <Sparkles aria-hidden="true" size={32} className="text-pink-400" />
           <div>
-            <h3 className="text-xl font-semibold mb-2 text-amber-50">Motivation</h3>
+            <h3 className="text-xl font-semibold mb-2 text-amber-50">Keep your progress</h3>
             <p className="text-amber-50/80">
-              Stay inspired with tips, progress tracking, and encouragement to keep learning.
+              Learning progress is saved in this browser for your account. It does not move between devices. Clearing browser data can remove it. Keep using the same browser for your course.
             </p>
           </div>
         </div>
@@ -67,9 +67,9 @@ const AboutPage = () => {
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
           <Users aria-hidden="true" size={32} className="text-green-400" />
           <div>
-            <h3 className="text-xl font-semibold mb-2 text-amber-50">Community</h3>
+            <h3 className="text-xl font-semibold mb-2 text-amber-50">Create a course</h3>
             <p className="text-amber-50/80">
-              Connect with fellow learners, share ideas, and discover new ways to study.
+              Open your account menu, choose Your role and select Teacher. Teach lets you create, preview and publish a course. Teacher courses may not include a quiz or certificate.
             </p>
           </div>
         </div>
@@ -78,10 +78,10 @@ const AboutPage = () => {
       {/* Call to Action Section */}
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-amber-400">
-          Join the Learnease Community
+          Join the Learnease Create a course
         </h2>
         <p className="text-amber-50/90 mb-6">
-          Start your journey today and unlock the potential of smarter, more effective learning.
+          Reopen Quick guide from your account menu. Turn on study reminders in My Planner → Timetable. They work while LearnEase is open. Use the footer to change text size.
         </p>
         <a
           href="/courselist"

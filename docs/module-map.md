@@ -331,3 +331,5 @@ Text preferences (#41): lib/textSize.js reads/applies bounded relative sizes, in
 Clerk/footer theme (#42): lib/clerkAppearance.js is provided once by main.jsx; local appearance overrides are removed. Auth page wrappers retain responsive widths. Footer reuses tokens and the navbar's destinations/teacher preference.
 
 Study reminders (#47): the retained Notification.jsx now wraps AppLayout once under UndoDeleteProvider and provides ReminderContext. Timetable ReminderControl owns permission/on-off actions; reminderSchedule.js handles weekly deadlines/dedup. It reuses useUndoableList/getTimetable and service change events. No permission request occurs on mount or background service worker delivery.
+
+Help (#52): features/help/components/FirstTimeGuide.jsx uses the shared dialog once outside route boundaries; Navbar dispatches its reopen event. Guide visibility is per account/browser; About explains implemented flows and limits. Complex teacher lesson fields reuse FormField hints.
