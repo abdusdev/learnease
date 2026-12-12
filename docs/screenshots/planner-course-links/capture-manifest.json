@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-12T14:44:18.984Z",
+  "baseCommit": "2a23cb8",
+  "scenarioClock": "2026-12-12T12:00:00+05:00",
+  "fixtures": "Local Vite/Edge headless; Clerk and backend isolated. Java/Python enrolments and named planner rows are demonstration data, not live student records or human-study results.",
+  "audits": [
+    {
+      "tool": "Timetable",
+      "width": 360,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Assignments",
+      "width": 360,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Files",
+      "width": 360,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Reminders",
+      "width": 360,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Activity",
+      "width": 360,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Timetable",
+      "width": 1280,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Assignments",
+      "width": 1280,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Files",
+      "width": 1280,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Reminders",
+      "width": 1280,
+      "violations": 0,
+      "duplicateIds": 0
+    },
+    {
+      "tool": "Activity",
+      "width": 1280,
+      "violations": 0,
+      "duplicateIds": 0
+    }
+  ],
+  "checks": [
+    "five legacy redirects and sign-in return",
+    "draft/file retention and background saving",
+    "seven-day/time order and custom-subject edit/cancel",
+    "course-prefix round trips and live deadline rollover",
+    "all five tools offline/retry",
+    "course-service and blocked-storage recovery"
+  ]
+}

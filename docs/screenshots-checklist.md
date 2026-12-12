@@ -41,3 +41,7 @@ These features have no genuine equivalent in baseline-v0; **do not label another
 3. Open the eight exact routes above; wait for requests and fonts/images to settle. Capture full-page PNGs without adding fabricated widgets or editing the UI. New routes absent from baseline are documented as new.
 4. Capture the new flow's actual states by enrolling, completing, submitting, validating, cancelling a delete and blocking/retrying a list request. Label scripted seed data as fixture data. Do not convert those interactions into invented human metrics.
 5. Update the manifests, linked filenames and HCI map together. Compare at the same width; retain separate 360px evidence for mobile. Check image legibility and page overflow before using the screenshots in the report.
+
+## Planner update (#43–#45)
+
+The original paired captures above retain their recorded implementation commit. New [Planner course-link evidence](planner-course-links.md) shows the merged-shell evolution, seven-day/course subject choices and optional-course/deadline states at 360px and 1280px. Its separate capture manifest identifies isolated data and clock settings.
