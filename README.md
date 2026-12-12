@@ -63,12 +63,12 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/learn/:courseId/:lectureId` | Lesson video, chapter list, completion/undo and Previous/Next (sign-in and enrolment required) |
 | `/quiz/:courseId` | Five-question course quiz, answer review and saved best score (sign-in and enrolment required) |
 | `/certificate/:courseId` | Certificate requirements, unlocked certificate and Print / Save as PDF (sign-in required) |
-| `/planner` | Shared Planner with Timetable, Assignments, Files, Reminders and Activity (`?tab=...`) |
+| `/planner` | Shared Planner with Timetable, Assignments, Notes and files, Quiz reminders and Activity (`?tab=...`) |
 | `/timetable` | Redirect to Planner → Timetable |
 | `/assignments` | Redirect to Planner → Assignments |
-| `/quizzes` | Redirect to Planner → Reminders |
+| `/quizzes` | Redirect to Planner → Quiz reminders |
 | `/attendance` | Redirect to Planner → automatic study Activity |
-| `/uploads` | Redirect to Planner → Files |
+| `/uploads` | Redirect to Planner → Notes and files |
 | `/recommendations` | Shared study recommendations |
 | `/about` | About LearnEase |
 

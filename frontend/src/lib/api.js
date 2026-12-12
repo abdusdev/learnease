@@ -3,7 +3,7 @@ import { API_URL } from "../config.js";
 export class ApiError extends Error {
   constructor(message, status = 0, cancelled = false) { super(message); this.name = "ApiError"; this.status = status; this.cancelled = cancelled; }
 }
-const statusMessage = (status) => status === 401 || status === 403 ? "You do not have access to this request. Sign in again and retry."
+export const statusMessage = (status) => status === 401 || status === 403 ? "You do not have access to this request. Sign in again and retry."
   : status === 404 ? "This item could not be found. Refresh and try again."
     : status === 400 || status === 422 ? "This request could not be saved. Check the form and try again."
       : "The server could not complete this request. Please try again.";

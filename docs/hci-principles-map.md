@@ -86,3 +86,7 @@ Observability and task conformance: `frontend/src/features/planner/components/As
 ## Automatic Activity (#48)
 
 Task migratability and satisfaction: the lesson player records local study days on opening/completion through `frontend/src/lib/learningStore.js`. Activity reuses the planner card layout for a seven-day strip, streak, real last lesson and per-course unique study-day totals; planned slots remain separate from actual engagement. It does not verify viewing or learning outcomes. Failed storage reads/writes and missing courses retain recovery paths. The former manual attendance screenshot is historical; current captures are [Activity 360px](screenshots/learning-planner/activity-360.png) and [Activity 1280px](screenshots/learning-planner/activity-1280.png), made with isolated test data.
+
+## Upload alternatives and reminder wording (#46)
+
+Intuitiveness and substitutivity: Notes and files offers a real drop target, native labelled chooser and keyboard-accessible Choose file action. Selected/saved filename/type are explicit; real byte progress is separate from server-saving feedback, and errors retain the selected file for retry. Quiz reminders is labelled separately from the course assessment without changing existing URLs. See [files at 360px](screenshots/learning-planner/files-360.png) and [1280px](screenshots/learning-planner/files-1280.png). Captures use isolated fixture data, not participant observations.
