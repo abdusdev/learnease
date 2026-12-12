@@ -13,7 +13,7 @@ import AboutPage from './pages/AboutPage';
 import AssignmentsPage from './pages/AssignmentsPage';
 import QuizzesPage from './pages/QuizzesPage';
 import Attendance from './pages/AttendancePage';
-import SignUpPage from './pages/SignUpPage';
+import SignUpPage from './pages/SignupPage';
 
 // Components
 import Navbar from './components/navbar';
@@ -32,16 +32,16 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/signin/*" element={<SignInPage />} />
         <Route path="/signup/*" element={<SignUpPage />} />
-        <Route path="/timetable" element={<TimeTablePage />} />
-        <Route path="/recommendations" element={<RecommendationsPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/assignments" element={<AssignmentsPage />} />
-        <Route path="/quizzes" element={<QuizzesPage />} />
-        <Route path="/attendance" element={<Attendance />} />
         <Route path="/courselist" element={<Courselist />} />
         <Route path="/course-page/:id" element={<CoursePage />} />
 
-        {/* Protected route */}
+        {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
+        <Route path="/timetable" element={<ProtectedRoute><TimeTablePage /></ProtectedRoute>} />
+        <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
+        <Route path="/assignments" element={<ProtectedRoute><AssignmentsPage /></ProtectedRoute>} />
+        <Route path="/quizzes" element={<ProtectedRoute><QuizzesPage /></ProtectedRoute>} />
+        <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
         <Route
           path="/uploads"
           element={

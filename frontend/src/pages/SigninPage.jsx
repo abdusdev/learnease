@@ -9,6 +9,11 @@ const SignInPage = () => {
 
   return (
     <main className="flex flex-col gap-4 justify-center items-center min-h-screen bg-[#070229] px-4 pb-12 pt-24">
+      {searchParams.get('reason') === 'signin-required' && (
+        <p role="status" className="max-w-sm text-center text-white">
+          Sign in to continue to your requested page. You’ll return there after signing in.
+        </p>
+      )}
       <ClerkLoading>
         <p role="status" className="text-white">Loading sign-in…</p>
       </ClerkLoading>
