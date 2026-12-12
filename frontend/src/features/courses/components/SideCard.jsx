@@ -8,7 +8,7 @@ import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 import useLearning from "../../../hooks/useLearning.js";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
-import { continueCoursePath } from "../../../lib/learningNavigation.js";
+import { continueCoursePath, courseQuizPath, hasCourseQuiz } from "../../../lib/learningNavigation.js";
 
 export default function SideCard({ data }) {
   const thumbnail = data.courseThumbnail || data.img;
@@ -17,6 +17,9 @@ export default function SideCard({ data }) {
   const location = useLocation();
   const learning = useLearning();
   const record = learning.state[data.id];
+  const quizAvailable = hasCourseQuiz(data.id);
+  const continuePath = continueCoursePath(data, record);
+  const quizIsNext = continuePath === courseQuizPath(data.id);
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
   const signInUrl = `/signin?reason=signin-required&redirect_url=${encodeURIComponent(returnTo)}`;
   const handleEnrol = () => {
@@ -35,17 +38,18 @@ export default function SideCard({ data }) {
     {thumbnail && failedImage !== thumbnail ? <img src={thumbnail} alt={`${data.courseTitle} course`} onError={() => setFailedImage(thumbnail)} className="h-44 w-full rounded-control object-cover" /> : <div role="img" aria-label="Course image unavailable" className="flex h-44 items-center justify-center rounded-control bg-slate-800"><BookOpen size={40} aria-hidden="true" /></div>}
     <div className="mt-6 space-y-4">
       {location.state?.learningNotice === "enrol-required" && !record && <p role="status" className="rounded-control border border-blue-300 p-3 text-sm text-blue-100">Enrol in this course to open its lessons.</p>}
+      {location.state?.learningNotice === "quiz-enrol-required" && !record && <p role="status" className="rounded-control border border-blue-300 p-3 text-sm text-blue-100">Enrol in this course to take its quiz.</p>}
       <Badge icon={BookOpen}>Free course</Badge>
       {!learning.isLoaded ? <Button disabled className="w-full">Checking enrolment…</Button>
         : !lessons.length ? <Button disabled className="w-full">No lessons available</Button>
           : !learning.userId ? <Button to={signInUrl} className="w-full">Sign in to enrol</Button>
-          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p><Button to={continueCoursePath(data, record)} state={location.state} className="w-full">Continue learning</Button></>
+          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p><Button to={continuePath} state={location.state} className="w-full">{quizIsNext ? "Take the quiz" : "Continue learning"}</Button>{quizAvailable && !quizIsNext && <Button to={courseQuizPath(data.id)} variant="secondary" className="w-full">Take the quiz</Button>}</>
             : <Button onClick={handleEnrol} className="w-full" disabled={Boolean(learning.error)}>Enrol in course</Button>}
       {!lessons.length && <p className="text-sm text-muted">Enrolment opens when this course has lessons.</p>}
       {learning.warning && <p role="status" className="text-sm text-amber-200">{learning.warning}</p>}
       {(learning.error || saveError) && <ErrorState message={learning.error || saveError} onRetry={() => { setSaveError(""); learning.retry(); }} retryLabel="Check browser storage again" />}
       <h2 className="text-lg font-semibold">Included in this course</h2>
-      <ul className="list-inside list-disc space-y-2 text-sm text-muted"><li>{videoCount ? `${videoCount} YouTube lessons` : "Course outline"}</li><li>Topics grouped into chapters</li><li>Study at your own pace</li></ul>
+      <ul className="list-inside list-disc space-y-2 text-sm text-muted"><li>{videoCount ? `${videoCount} YouTube lessons` : "Course outline"}</li>{quizAvailable && <li>5-question practice quiz</li>}<li>Topics grouped into chapters</li><li>Study at your own pace</li></ul>
       <p className="text-sm text-muted">Enrolled students watch lessons here in LearnEase.</p>
     </div>
   </Card>;
