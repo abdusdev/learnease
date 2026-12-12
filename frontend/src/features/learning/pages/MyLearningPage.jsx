@@ -9,6 +9,9 @@ import EmptyState from "../../../components/ui/EmptyState.jsx";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
 import CourseCard from "../../courses/components/CourseCard.jsx";
 import CourseProgress from "../components/CourseProgress.jsx";
+import LearningSummary from "../components/LearningSummary.jsx";
+import CourseAchievements from "../components/CourseAchievements.jsx";
+import { learningSummary } from "../lib/learningSummary.js";
 
 export default function MyLearningPage() {
   const learning = useLearning();
@@ -19,14 +22,15 @@ export default function MyLearningPage() {
       : learning.error ? <><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to="/courselist" variant="secondary">Browse courses</Button></>
         : <>
           {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
+          <LearningSummary summary={learningSummary(learning.state, learning.courses)} loading={learning.coursesLoading} />
           {enrolments.length === 0 ? <EmptyState title="No enrolled courses yet" description="Choose a course and select Enrol in course to keep it here." action={<Button to="/courselist">Browse courses</Button>} />
             : <section aria-labelledby="enrolled-courses"><h2 id="enrolled-courses" className="sr-only">Enrolled courses</h2><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{enrolments.map(([courseId, record]) => {
               const course = learning.courses.find((item) => item.id === courseId);
-              if (!course) return <Card key={courseId}>{learning.coursesLoading ? <><p role="status">Loading enrolled course…</p><Skeleton className="mt-4 h-40 w-full" /></> : <><h3 className="mb-3 text-xl font-semibold">Saved course unavailable</h3><p className="text-muted">Your progress is still saved. Reconnect to load this course, or browse another course.</p><Button variant="secondary" className="mt-4" onClick={learning.retryCourses}>Retry course loading</Button><div className="mt-3"><Button to="/courselist" variant="secondary">Browse courses</Button></div></>}</Card>;
+              if (!course) return <Card key={courseId}>{learning.coursesLoading ? <><p role="status">Loading enrolled course…</p><Skeleton className="mt-4 h-40 w-full" /></> : <><h3 className="mb-3 text-xl font-semibold">Saved course unavailable</h3><p className="text-muted">Your progress is still saved. Reconnect to load this course, or browse another course.</p><CourseAchievements record={record} /><Button variant="secondary" className="mt-4" onClick={learning.retryCourses}>Retry course loading</Button><div className="mt-3"><Button to="/courselist" variant="secondary">Browse courses</Button></div></>}</Card>;
               const next = nextLecture(course, record);
               const { eligible } = certificateStatus(course, record);
               const actionLabel = eligible ? "View certificate" : next ? "Continue learning" : hasCourseQuiz(courseId) ? "Take the quiz" : "Review lessons";
-              return <CourseCard key={courseId} course={course} to={eligible ? certificatePath(courseId) : continueCoursePath(course, record)} actionLabel={actionLabel}><CourseProgress course={course} record={record} /></CourseCard>;
+              return <CourseCard key={courseId} course={course} to={eligible ? certificatePath(courseId) : continueCoursePath(course, record)} actionLabel={actionLabel}><CourseProgress course={course} record={record} /><CourseAchievements course={course} record={record} /></CourseCard>;
             })}</div></section>}
         </>}
   </main>;
