@@ -1,3 +1,5 @@
+import Button from "../../../components/ui/Button.jsx";
+import Card from "../../../components/ui/Card.jsx";
 import {
   flexRender,
   getCoreRowModel,
@@ -6,7 +8,7 @@ import {
 
 const TimeTable = ({ data, onDelete, onEdit }) => {
 
-  // 🔹 Helper function to convert 24h -> 12h
+  //  Helper function to convert 24h -> 12h
   const formatTime12h = (time24) => {
     const [hour, min] = time24.split(":").map(Number);
     const ampm = hour >= 12 ? "PM" : "AM";
@@ -17,27 +19,27 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
   const columns = [
     { accessorKey: "subject", header: "Subject" },
     { accessorKey: "day", header: "Day" },
-    { 
-      accessorKey: "time", 
+    {
+      accessorKey: "time",
       header: "Time",
-      cell: ({ getValue }) => formatTime12h(getValue()) // 🔹 12h format
+      cell: ({ getValue }) => formatTime12h(getValue()) //  12h format
     },
     {
       header: "Actions",
       cell: ({ row }) => (
         <div className="flex gap-2 justify-center">
-          <button
+          <Button variant="secondary"
             onClick={() => onEdit(row.index)}
-            className="px-3 py-1 text-sm bg-green-600 hover:bg-gray-600 rounded transition duration-200"
+
           >
             Edit
-          </button>
-          <button
+          </Button>
+          <Button variant="danger"
             onClick={() => onDelete(row.index)}
-            className="px-3 py-1 text-sm bg-red-500 hover:bg-gray-600 rounded transition duration-200"
+
           >
             Delete
-          </button>
+          </Button>
         </div>
       ),
     },
@@ -50,7 +52,7 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
   });
 
   return (
-    <div className="mt-6 p-6 bg-gray-900 rounded-2xl shadow-xl overflow-x-auto">
+    <Card as="div" className="mt-6 overflow-x-auto">
       <table className="w-full min-w-[500px] border-collapse">
         <thead className="bg-gray-800 text-gray-400 text-sm uppercase tracking-wider">
           {table.getHeaderGroups().map((hg) => (
@@ -85,7 +87,7 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
           ))}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 };
 

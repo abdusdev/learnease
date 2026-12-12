@@ -4,6 +4,7 @@ Issue #5: Familiarity and satisfaction — course cards and details show Free wi
 
 | Issue | Principle | Implementation | How to observe |
 | --- | --- | --- | --- |
+| #8 | Consistency; generalizability | `frontend/src/index.css`, `frontend/src/components/ui/` | Shared theme tokens, Button variants, Card, PageHeader, labelled FormField and icon/text Badge establish reusable patterns. Assignment forms, planner tables and the course sidebar use these patterns; controls have visible focus and 44px targets. |
 | #7 | Responsiveness; recoverability | `services/course.service.js`, `hooks/useCourses.js`, `lib/courseDescription.js` (under `frontend/src/`) | Built-in courses appear immediately, even offline. Server courses merge in the background; a failed connection preserves the courses and offers Retry. Unknown course pages show an explanation and Back to courses. HTML is sanitized before rendering. |
 | #6 | Task conformance; familiarity | `frontend/src/data/courses.js` | Six coding subjects each have two named chapters with three distinct YouTube lessons, durations and outcomes. LearnEase Team curates the paths; each video credits its creator. Links were checked against YouTube oEmbed on 12 December 2026. |
 | #1 | Learnability | Root `README.md`, `frontend/.env.example`, `backend/.env.example` | Follow the two-terminal setup, identify each environment variable, and use the route list to find the current screens. |

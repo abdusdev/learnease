@@ -1,7 +1,7 @@
 import { getUploads, uploadFile, deleteUpload } from "../../../services/upload.service.js";
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { FiUploadCloud, FiFileText, FiFile } from "react-icons/fi";
+import { CloudUpload as FiUploadCloud, FileText as FiFileText, File as FiFile } from "lucide-react";
 
 const UploadComponent = () => {
   const { user } = useUser();

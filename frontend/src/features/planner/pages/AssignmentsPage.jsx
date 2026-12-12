@@ -1,3 +1,4 @@
+import PageHeader from "../../../components/ui/PageHeader.jsx";
 import { getAssignments, updateAssignment, addAssignment as createAssignment, deleteAssignment } from "../../../services/assignment.service.js";
 import { useState, useEffect } from "react";
 import AssignmentForm from "../components/AssignmentForm.jsx";
@@ -58,7 +59,7 @@ const AssignmentsPage = () => {
 
   return (
     <div className="min-h-screen p-10 bg-gray-950 text-white">
-      <h1 className="text-4xl font-bold text-center mb-8 mt-10">Your Assignments</h1>
+      <PageHeader title="Your Assignments" />
       <AssignmentForm
         onAdd={addAssignment}
         editData={editIndex !== null ? assignments[editIndex] : null}

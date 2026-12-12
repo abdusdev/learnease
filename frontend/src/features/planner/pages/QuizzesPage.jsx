@@ -1,3 +1,4 @@
+import PageHeader from "../../../components/ui/PageHeader.jsx";
 import { getQuizReminders } from "../../../services/quiz.service.js";
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
@@ -45,7 +46,7 @@ const QuizzesPage = () => {
 
   return (
     <div className="min-h-screen p-10 bg-gray-950 text-white">
-      <h1 className="text-4xl font-bold text-center mb-8 mt-10">Your Quizzes</h1>
+      <PageHeader title="Your Quizzes" />
 
       <QuizForm
         userId={user?.id}

@@ -2,7 +2,7 @@
 
 ## Data flow
 - Clerk (main.jsx) gives the user id to every module.
-- Planned course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
+- Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
 - Planned lib/learningStore.js (browser): enrolment, progress, quiz best, certificate date, activity dates.
 - Player writes progress and activity; My Learning, Certificate, Activity and Home read them.
 - Planner (timetable, assignments, files, reminders) keeps using the existing Express routes; it reads enrolled courses from the store.
@@ -13,7 +13,7 @@ Use the locations below when an older GitHub issue mentions an original path. Ro
 
 - Backend: `server.js` starts the server; `app.js` configures middleware and mounts existing URLs. `config/` owns environment loading, MongoDB and Cloudinary setup. Each module has a `routes/<name>.routes.js`, `controllers/<name>.controller.js`, `services/<name>.service.js` and `models/<name>.model.js`. The modules are `course`, `timetable`, `assignment`, `quiz` (reminders), `attendance`, `upload`, `recommendation` and `userRecommendation`. The unused attendance summary model is retained too.
 - Backend middleware: `middleware/upload.js` owns multipart storage, `middleware/validate.js` contains the existing required-field/file checks, and `middleware/errorHandler.js` formats failures. `utils/httpError.js` supplies safe errors and controller error forwarding. No request or response objects belong in services.
-- Frontend: `main.jsx` mounts Clerk and `app/App.jsx` owns the same route definitions. Shared navigation, footer and guard live in `components/layout/`. Feature pages and components live under `features/<name>/pages/` and `features/<name>/components/`. API calls live only in `services/<module>.service.js` and return the original Response objects so consumers keep their existing parsing/error behaviour. `config.js` still owns the API origin; `lib/` holds small helpers; `data/legacyData.js` is the unchanged existing dataset.
+- Frontend: `main.jsx` mounts Clerk and `app/App.jsx` owns the same route definitions. Shared navigation, footer and guard live in `components/layout/`. Feature pages and components live under `features/<name>/pages/` and `features/<name>/components/`. API calls live only in `services/<module>.service.js` and return the original Response objects so consumers keep their existing parsing/error behaviour. `config.js` still owns the API origin; `lib/` holds small helpers; `data/courses.js` holds six curated coding paths.
 - Future files: create shared controls/dialogs in `components/ui/`, reusable hooks in `hooks/`, learning pages/components in `features/learning/`, the store in `lib/learningStore.js`, and course/quiz datasets in `data/courses.js` and `data/quizzes.js`. These folders/files are created only when implemented; this issue adds no future features.
 
 ### Original paths → current paths
@@ -246,3 +246,6 @@ Use tag baseline-v0 for the "before" screenshots.
 
 ### #56 Final review and demo check
 Walk the reused modules too: sign in, planner tabs, uploads, activity.
+
+## Course foundations (#5–#8)
+The template dataset, testimonials, empty contact page and unused assignment/quiz banner were removed in #5. The six-course dataset is in frontend/src/data/courses.js, with creator sources in docs/course-sources.md. The shared loader is services/course.service.js; hooks/useCourses.js supplies immediate local courses and background server updates to catalogue, featured courses and details. Course descriptions use lib/courseDescription.js. Shared UI controls live in components/ui/ and theme tokens in index.css. Future screens should reuse these components.
