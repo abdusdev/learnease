@@ -2,68 +2,139 @@
 
 ## Data flow
 - Clerk (main.jsx) gives the user id to every module.
-- Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
-- lib/learningStore.js (browser): enrolment, progress, quiz best, certificate date, activity dates.
+- Planned course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
+- Planned lib/learningStore.js (browser): enrolment, progress, quiz best, certificate date, activity dates.
 - Player writes progress and activity; My Learning, Certificate, Activity and Home read them.
 - Planner (timetable, assignments, files, reminders) keeps using the existing Express routes; it reads enrolled courses from the store.
 
+## Current structure (issue #57)
+
+Use the locations below when an older GitHub issue mentions an original path. Routes, rendered markup, models and successful API payloads are unchanged. Failure responses now use a safe `{ "message": "..." }` body, preserve HTTP status codes, and log internal details on the server.
+
+- Backend: `server.js` starts the server; `app.js` configures middleware and mounts existing URLs. `config/` owns environment loading, MongoDB and Cloudinary setup. Each module has a `routes/<name>.routes.js`, `controllers/<name>.controller.js`, `services/<name>.service.js` and `models/<name>.model.js`. The modules are `course`, `timetable`, `assignment`, `quiz` (reminders), `attendance`, `upload`, `recommendation` and `userRecommendation`. The unused attendance summary model is retained too.
+- Backend middleware: `middleware/upload.js` owns multipart storage, `middleware/validate.js` contains the existing required-field/file checks, and `middleware/errorHandler.js` formats failures. `utils/httpError.js` supplies safe errors and controller error forwarding. No request or response objects belong in services.
+- Frontend: `main.jsx` mounts Clerk and `app/App.jsx` owns the same route definitions. Shared navigation, footer and guard live in `components/layout/`. Feature pages and components live under `features/<name>/pages/` and `features/<name>/components/`. API calls live only in `services/<module>.service.js` and return the original Response objects so consumers keep their existing parsing/error behaviour. `config.js` still owns the API origin; `lib/` holds small helpers; `data/legacyData.js` is the unchanged existing dataset.
+- Future files: create shared controls/dialogs in `components/ui/`, reusable hooks in `hooks/`, learning pages/components in `features/learning/`, the store in `lib/learningStore.js`, and course/quiz datasets in `data/courses.js` and `data/quizzes.js`. These folders/files are created only when implemented; this issue adds no future features.
+
+### Original paths → current paths
+
+| Original path | Current path |
+| --- | --- |
+| `frontend/src/App.jsx` | `frontend/src/app/App.jsx` |
+| `frontend/src/pages/SigninPage.jsx` | `frontend/src/features/auth/pages/SignInPage.jsx` |
+| `frontend/src/pages/SignupPage.jsx` | `frontend/src/features/auth/pages/SignUpPage.jsx` |
+| `frontend/src/pages/HomePage.jsx` | `frontend/src/features/home/pages/HomePage.jsx` |
+| `frontend/src/pages/AboutPage.jsx` | `frontend/src/features/about/pages/AboutPage.jsx` |
+| `frontend/src/pages/ContactPage.jsx` | `frontend/src/features/contact/pages/ContactPage.jsx` |
+| `frontend/src/pages/CoursePage.jsx` | `frontend/src/features/courses/pages/CoursePage.jsx` |
+| `frontend/src/pages/RecommendationsPage.jsx` | `frontend/src/features/recommendations/pages/RecommendationsPage.jsx` |
+| `frontend/src/pages/UploadsPage.jsx` | `frontend/src/features/uploads/pages/UploadsPage.jsx` |
+| `frontend/src/assets/data.js` | `frontend/src/data/legacyData.js` |
+| `frontend/src/components/navbar.jsx` | `frontend/src/components/layout/Navbar.jsx` |
+| `frontend/src/components/footer.jsx` | `frontend/src/components/layout/Footer.jsx` |
+| `frontend/src/components/ProtectedRouteComp.jsx` | `frontend/src/components/layout/ProtectedRoute.jsx` |
+| `frontend/src/components/courselist.jsx` | `frontend/src/features/courses/components/CourseList.jsx` |
+| `frontend/src/components/coursecard.jsx` | `frontend/src/features/courses/components/CourseCard.jsx` |
+| `frontend/src/components/sidecard.jsx` | `frontend/src/features/courses/components/SideCard.jsx` |
+| `frontend/src/components/CoursePageComponent.jsx` | `frontend/src/features/courses/components/CoursePageComponent.jsx` |
+| `frontend/src/components/HeroComponent.jsx` | `frontend/src/features/home/components/HeroComponent.jsx` |
+| `frontend/src/components/HomeDashboard.jsx` | `frontend/src/features/home/components/HomeDashboard.jsx` |
+| `frontend/src/components/Homeprefoot.jsx` | `frontend/src/features/home/components/HomePrefooter.jsx` |
+| `frontend/src/components/testinomials.jsx` | `frontend/src/features/home/components/Testimonials.jsx` |
+| `frontend/src/components/recommendations.jsx` | `frontend/src/features/recommendations/components/Recommendations.jsx` |
+| `frontend/src/components/Uploads.jsx` | `frontend/src/features/uploads/components/Uploads.jsx` |
+| `frontend/src/pages/TimeTablePage.jsx` | `frontend/src/features/planner/pages/TimeTablePage.jsx` |
+| `frontend/src/pages/AssignmentsPage.jsx` | `frontend/src/features/planner/pages/AssignmentsPage.jsx` |
+| `frontend/src/pages/QuizzesPage.jsx` | `frontend/src/features/planner/pages/QuizzesPage.jsx` |
+| `frontend/src/pages/AttendancePage.jsx` | `frontend/src/features/planner/pages/AttendancePage.jsx` |
+| `frontend/src/components/AttendanceSummary.jsx` | `frontend/src/features/planner/components/AttendanceSummary.jsx` |
+| `frontend/src/components/AssignmentForm.jsx` | `frontend/src/features/planner/components/AssignmentForm.jsx` |
+| `frontend/src/components/AssignmentsTable.jsx` | `frontend/src/features/planner/components/AssignmentsTable.jsx` |
+| `frontend/src/components/NextAssignmentReminder.jsx` | `frontend/src/features/planner/components/NextAssignmentReminder.jsx` |
+| `frontend/src/components/NextQuizReminder.jsx` | `frontend/src/features/planner/components/NextQuizReminder.jsx` |
+| `frontend/src/components/Notification.jsx` | `frontend/src/features/planner/components/Notification.jsx` |
+| `frontend/src/components/QuizForm.jsx` | `frontend/src/features/planner/components/QuizForm.jsx` |
+| `frontend/src/components/QuizTable.jsx` | `frontend/src/features/planner/components/QuizTable.jsx` |
+| `frontend/src/components/Reminder.jsx` | `frontend/src/features/planner/components/Reminder.jsx` |
+| `frontend/src/components/ReminderComponent.jsx` | `frontend/src/features/planner/components/ReminderComponent.jsx` |
+| `frontend/src/components/SubjectForm.jsx` | `frontend/src/features/planner/components/SubjectForm.jsx` |
+| `frontend/src/components/TimeTable.jsx` | `frontend/src/features/planner/components/TimeTable.jsx` |
+| `frontend/src/components/Assignments_Quiezes.jsx` | `frontend/src/features/planner/components/AssignmentsQuizzes.jsx` |
+| `backend/Models/AssignmentsModel.js` | `backend/models/assignment.model.js` |
+| `backend/Models/AttendanceModel.js` | `backend/models/attendance.model.js` |
+| `backend/Models/AttendanceSummaryModel.js` | `backend/models/attendanceSummary.model.js` |
+| `backend/Models/coursemodel.js` | `backend/models/course.model.js` |
+| `backend/Models/QuizzesModel.js` | `backend/models/quiz.model.js` |
+| `backend/Models/RecommendationsModel.js` | `backend/models/recommendation.model.js` |
+| `backend/Models/TimeTableModel.js` | `backend/models/timetable.model.js` |
+| `backend/Models/UploadModel.js` | `backend/models/upload.model.js` |
+| `backend/Models/UserRecommendationsModel.js` | `backend/models/userRecommendation.model.js` |
+| `backend/Routes/AssignmentsRoutes.js` | `backend/routes/assignment.routes.js` |
+| `backend/Routes/attendanceRoutes.js` | `backend/routes/attendance.routes.js` |
+| `backend/Routes/CourseRoutes.js` | `backend/routes/course.routes.js` |
+| `backend/Routes/QuizzesRoutes.js` | `backend/routes/quiz.routes.js` |
+| `backend/Routes/recommendationsRoutes.js` | `backend/routes/recommendation.routes.js` |
+| `backend/Routes/timetableRoutes.js` | `backend/routes/timetable.routes.js` |
+| `backend/Routes/uploadRoutes.js` | `backend/routes/upload.routes.js` |
+| `backend/Routes/userRecommendationsRoutes.js` | `backend/routes/userRecommendation.routes.js` |
+
 ## Per issue
 ### #1 Repo basics: env examples and README
-Keep frontend/.gitignore and both package.json scripts. Env names are the ones backend/server.js, Routes/uploadRoutes.js and frontend/src/main.jsx already read.
+Keep frontend/.gitignore and both package.json scripts. Env names are loaded by backend/config/env.js and frontend/src/main.jsx.
 
 ### #2 Use one API URL from config
 Edit the fetch calls in courselist, coursecard, CoursePageComponent, recommendations, Reminder, ReminderComponent, NextAssignmentReminder, NextQuizReminder, Notification and the Timetable, Assignments, Quizzes, Attendance, Uploads and Recommendations pages. Change only the base address; paths and request bodies stay.
 
 ### #3 Fix sign-in and sign-up pages
-Keep Clerk and ClerkProvider in main.jsx. Edit pages/SigninPage.jsx, pages/SignupPage.jsx and the two routes in App.jsx.
+Keep Clerk and ClerkProvider in main.jsx. Edit features/auth/pages/SignInPage.jsx, features/auth/pages/SignUpPage.jsx and the two routes in app/App.jsx.
 
 ### #4 Fix protected routes, signed-out crash and file-name case
-Keep components/ProtectedRouteComp.jsx and wrap more routes in App.jsx with it. This one wrapper serves every signed-in page.
+Keep components/layout/ProtectedRoute.jsx and wrap more routes in app/App.jsx with it. This one wrapper serves every signed-in page.
 
 ### #5 Remove fake template content
-Edit courselist, coursecard, sidecard, CoursePageComponent, testinomials, HomePage and assets/data.js. Keep the card and page structure; only remove the invented content.
+Edit courselist, coursecard, sidecard, CoursePageComponent, testinomials, HomePage and data/legacyData.js. Keep the card and page structure; only remove the invented content.
 
 ### #6 Course dataset: six real coding courses
-Start from the course shape in assets/data.js (courseTitle, courseDescription, img, courseContent[].chapterContent[] with lectureId, lectureTitle, lectureDuration, lectureUrl) so server and local courses look alike. Reuse the images in frontend/public.
+Start from the course shape in data/legacyData.js (courseTitle, courseDescription, img, courseContent[].chapterContent[] with lectureId, lectureTitle, lectureDuration, lectureUrl) so server and local courses look alike. Reuse the images in frontend/public.
 
 ### #7 Course data loader with offline fallback
-Replaces the separate fetches in courselist.jsx, coursecard.jsx and CoursePageComponent.jsx. Backend Routes/CourseRoutes.js GET / and GET /:id stay unchanged; server courses use _id, so map it to id.
+Replaces the separate fetches in features/courses/components/CourseList.jsx, features/courses/components/CourseCard.jsx and features/courses/components/CoursePageComponent.jsx. Backend backend/routes/course.routes.js GET / and GET /:id stay unchanged; server courses use _id, so map it to id.
 
 ### #8 Design tokens and shared UI components
 Build shared components from the styles already used in AssignmentForm, the two tables and sidecard, then use them in those files.
 
 ### #9 Navbar with six items
-Edit components/navbar.jsx: keep its NavLink, SignedIn, SignedOut and UserButton logic and change the link list. Existing routes in App.jsx stay.
+Edit components/layout/Navbar.jsx: keep its NavLink, SignedIn, SignedOut and UserButton logic and change the link list. Existing routes in app/App.jsx stay.
 
 ### #10 Mobile menu and responsive layout
-Edit the mobile menu already in navbar.jsx. Fix the margins in courselist.jsx, testinomials.jsx and the planner pages.
+Edit the mobile menu already in components/layout/Navbar.jsx. Fix the margins in features/courses/components/CourseList.jsx, features/home/components/Testimonials.jsx and the planner pages.
 
 ### #11 Breadcrumbs, page titles and not-found page
-Add a Breadcrumbs component; use it in pages/CoursePage.jsx and the new pages. Edit the catch-all route in App.jsx.
+Add a Breadcrumbs component; use it in features/courses/pages/CoursePage.jsx and the new pages. Edit the catch-all route in app/App.jsx.
 
 ### #12 Home page: hero with working buttons
-Edit HeroComponent.jsx and HomePage.jsx. Keep coursecard.jsx for the featured courses. Stop rendering HomeDashboard, Reminder, NextAssignmentReminder, NextQuizReminder and the testimonials.
+Edit features/home/components/HeroComponent.jsx and features/home/pages/HomePage.jsx. Keep features/courses/components/CourseCard.jsx for the featured courses. Stop rendering HomeDashboard, Reminder, NextAssignmentReminder, NextQuizReminder and the testimonials.
 
 ### #13 Home upcoming card for signed-in students
-Take the data logic from Reminder.jsx (next class) and NextAssignmentReminder.jsx (next deadline), which call /timetable/getall and /assignments/getall; take the course from the learning store. Show them in one card.
+Take the data logic from features/planner/components/Reminder.jsx (next class) and features/planner/components/NextAssignmentReminder.jsx (next deadline), which call /timetable/getall and /assignments/getall; take the course from the learning store. Show them in one card.
 
 ### #14 Catalogue: course cards grid
-Edit courselist.jsx and coursecard.jsx into one shared CourseCard used by both. Data comes from the course loader.
+Edit features/courses/components/CourseList.jsx and features/courses/components/CourseCard.jsx into one shared CourseCard used by both. Data comes from the course loader.
 
 ### #15 Catalogue: search, filters and result count
-Add the controls inside courselist.jsx, filtering the loader's list in the browser; no backend change.
+Add the controls inside features/courses/components/CourseList.jsx, filtering the loader's list in the browser; no backend change.
 
 ### #16 Catalogue: loading, empty and error states
-Edit courselist.jsx. Put the Skeleton, EmptyState and ErrorState components beside the other shared components for planner pages to reuse.
+Edit features/courses/components/CourseList.jsx. Put the Skeleton, EmptyState and ErrorState components beside the other shared components for planner pages to reuse.
 
 ### #17 Course detail page layout
-Rework CoursePageComponent.jsx (keep the details/summary chapter list) and sidecard.jsx. Route /course-page/:id stays.
+Rework features/courses/components/CoursePageComponent.jsx (keep the details/summary chapter list) and features/courses/components/SideCard.jsx. Route /course-page/:id stays.
 
 ### #18 Learning store (localStorage)
 New file lib/learningStore.js. Reads courses through the course loader and the user id from Clerk useUser. Used by enrol, My Learning, player, quiz, certificate, activity and planner.
 
 ### #19 Working Enrol button
-Edit the Enrol button in sidecard.jsx; call learningStore.enrol(userId, courseId); use the existing react-toastify ToastContainer in App.jsx.
+Edit the Enrol button in features/courses/components/SideCard.jsx; call learningStore.enrol(userId, courseId); use the existing react-toastify ToastContainer in app/App.jsx.
 
 ### #20 My Learning page
 New page; reuse the shared CourseCard, the ProtectedRoute wrapper and learningStore.progressPercent and nextLecture.
@@ -78,7 +149,7 @@ Add learningStore.unenrol; reuse ConfirmDialog and the Undo toast.
 New page. Lesson data is courseContent[].chapterContent[].lectureUrl from the loader; access check uses learningStore; wrap the route in ProtectedRoute.
 
 ### #24 Lesson player: chapter sidebar
-Reuse the chapter list from CoursePageComponent.jsx as one SyllabusList component used by both screens.
+Reuse the chapter list from features/courses/components/CoursePageComponent.jsx as one SyllabusList component used by both screens.
 
 ### #25 Lesson player: Mark complete and progress bar
 Call learningStore.markComplete and unmark; My Learning, the sidebar and Activity read the same state.
@@ -93,7 +164,7 @@ Add to the lesson player only.
 New file data/quizzes.js keyed by the course ids in data/courses.js. Do not use the existing QuizzesModel: it stores reminders, not questions.
 
 ### #29 Quiz page
-New page. The old pages/QuizzesPage.jsx stays as Quiz reminders in the Planner; do not mix the two.
+New page. The old features/planner/pages/QuizzesPage.jsx stays as Quiz reminders in the Planner; do not mix the two.
 
 ### #30 Quiz validation and leave warning
 Reuse FormField for inline messages and ConfirmDialog for leaving.
@@ -108,49 +179,49 @@ New page; eligibility comes from learningStore.progressPercent and quizBest.
 Student name from Clerk useUser; course from the loader; date stored by learningStore.
 
 ### #34 One toast system
-App.jsx already mounts react-toastify's ToastContainer: use it everywhere and replace alert() in Uploads.jsx.
+app/App.jsx already mounts react-toastify's ToastContainer: use it everywhere and replace alert() in features/uploads/components/Uploads.jsx.
 
 ### #35 Confirm dialog for destructive actions
-New shared dialog; use it in Uploads.jsx, TimeTable.jsx, AssignmentsTable.jsx and QuizTable.jsx. Delete endpoints stay the same.
+New shared dialog; use it in features/uploads/components/Uploads.jsx, features/planner/components/TimeTable.jsx, features/planner/components/AssignmentsTable.jsx and features/planner/components/QuizTable.jsx. Delete endpoints stay the same.
 
 ### #36 Undo after delete
 Wrap the delete handlers in TimeTablePage, AssignmentsPage, QuizzesPage/QuizTable and Uploads; call the existing DELETE routes after 5 seconds.
 
 ### #37 Form validation on every form
-Edit SubjectForm, AssignmentForm, QuizForm, the form in RecommendationsPage and the upload form in Uploads.jsx; keep their field names, which backend models expect (subject, day, time, assignmentName, deadlineDate, deadlineTime, quizName, quizDate, quizTime).
+Edit SubjectForm, AssignmentForm, QuizForm, the form in RecommendationsPage and the upload form in features/uploads/components/Uploads.jsx; keep their field names, which backend models expect (subject, day, time, assignmentName, deadlineDate, deadlineTime, quizName, quizDate, quizTime).
 
 ### #38 Safe data fetching everywhere
-New lib/api.js built on config.js; use it in every file that calls fetch. Backend response shapes stay the same.
+New lib/api.js built on config.js; use it inside services/, where all fetch calls now live. Backend response shapes stay the same.
 
 ### #39 Accessibility: contrast, colour and focus
 Apply tokens from the Tailwind setup to all existing pages, especially TimeTable, the tables, AttendanceSummary and sidecard.
 
 ### #40 Accessibility: labels, alt text and targets
-Edit navbar.jsx, Uploads.jsx, the three forms and the course cards.
+Edit components/layout/Navbar.jsx, features/uploads/components/Uploads.jsx, the three forms and the course cards.
 
 ### #41 Text size and reduced motion
 Put the control in the user menu or footer; set a root font size in index.css.
 
 ### #42 Theme Clerk and footer to match
-Edit SigninPage.jsx, SignupPage.jsx and footer.jsx.
+Edit features/auth/pages/SignInPage.jsx, features/auth/pages/SignUpPage.jsx and components/layout/Footer.jsx.
 
 ### #43 My Planner layout with tabs
 New page that renders the existing TimeTablePage, AssignmentsPage, UploadsPage, QuizzesPage and the Activity page as tabs, without rewriting them. Old URLs redirect to the matching tab.
 
 ### #44 Timetable linked to courses
-Edit SubjectForm.jsx and TimeTable.jsx. Course names come from learningStore plus the loader. The /timetable routes and model stay: save the course title in the existing subject field.
+Edit features/planner/components/SubjectForm.jsx and features/planner/components/TimeTable.jsx. Course names come from learningStore plus the loader. The /timetable routes and model stay: save the course title in the existing subject field.
 
 ### #45 Assignments linked to courses
-Edit AssignmentForm.jsx and AssignmentsTable.jsx. To keep the backend unchanged, put the course name at the start of assignmentName.
+Edit features/planner/components/AssignmentForm.jsx and features/planner/components/AssignmentsTable.jsx. To keep the backend unchanged, put the course name at the start of assignmentName.
 
 ### #46 Files and quiz reminders wording
-Rename headings only in UploadsPage, Uploads.jsx and QuizzesPage; keep /uploads and /quizzes routes and backend endpoints.
+Rename headings only in UploadsPage, features/uploads/components/Uploads.jsx and QuizzesPage; keep /uploads and /quizzes routes and backend endpoints.
 
 ### #47 Study reminders that actually run
-Reuse components/Notification.jsx (it already finds the next class and schedules a notification 10 minutes before) and mount it once in App.jsx after the user turns reminders on.
+Reuse features/planner/components/Notification.jsx (it already finds the next class and schedules a notification 10 minutes before) and mount it once in app/App.jsx after the user turns reminders on.
 
 ### #48 Automatic study activity
-Reuse the attendance module's screen: rename pages/AttendancePage.jsx to the Activity tab (keep route /attendance), reuse its card grid for "planned today" from /timetable/getall and the AttendanceSummary.jsx card layout for weekly totals per course. Activity data comes from learningStore.activityDates, written by the lesson player. Remove the calls to /attendance/mark, /today and /summary; leave the backend routes in place.
+Reuse the attendance module's screen: rename features/planner/pages/AttendancePage.jsx to the Activity tab (keep route /attendance), reuse its card grid for "planned today" from /timetable/getall and the features/planner/components/AttendanceSummary.jsx card layout for weekly totals per course. Activity data comes from learningStore.activityDates, written by the lesson player. Remove the calls to /attendance/mark, /today and /summary; leave the backend routes in place.
 
 ### #49 Choose student or teacher role
 Extend the navbar and ProtectedRoute; store the role in Clerk unsafeMetadata.
@@ -159,16 +230,16 @@ Extend the navbar and ProtectedRoute; store the role in Clerk unsafeMetadata.
 Reuse FormField and the shared buttons; use the same course shape as data/courses.js.
 
 ### #51 Teacher: publish to backend
-Add POST to backend/Routes/CourseRoutes.js; Models/coursemodel.js already accepts any fields (strict: false). The course loader picks new courses up.
+Add POST to backend/routes/course.routes.js; backend/models/course.model.js already accepts any fields (strict: false). The course loader picks new courses up.
 
 ### #52 First-time guide and help
-Reuse the shared dialog; extend AboutPage.jsx.
+Reuse the shared dialog; extend features/about/pages/AboutPage.jsx.
 
 ### #53 HCI principles map
 Point each row at real files, including reused ones such as ProtectedRouteComp and the planner components.
 
 ### #54 Wireframes, user flows and personas
-Base wireframes on the routes in App.jsx and note which screens are reused and which are new.
+Base wireframes on the routes in app/App.jsx and note which screens are reused and which are new.
 
 ### #55 Usability test kit
 Use tag baseline-v0 for the "before" screenshots.
