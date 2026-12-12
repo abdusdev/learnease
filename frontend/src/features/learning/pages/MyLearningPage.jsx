@@ -1,6 +1,6 @@
 import useLearning from "../../../hooks/useLearning.js";
 import { nextLecture } from "../../../lib/learningStore.js";
-import { continueCoursePath } from "../../../lib/learningNavigation.js";
+import { continueCoursePath, hasCourseQuiz } from "../../../lib/learningNavigation.js";
 import PageHeader from "../../../components/ui/PageHeader.jsx";
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
@@ -24,7 +24,7 @@ export default function MyLearningPage() {
               const course = learning.courses.find((item) => item.id === courseId);
               if (!course) return <Card key={courseId}>{learning.coursesLoading ? <><p role="status">Loading enrolled course…</p><Skeleton className="mt-4 h-40 w-full" /></> : <><h3 className="mb-3 text-xl font-semibold">Saved course unavailable</h3><p className="text-muted">Your progress is still saved. Reconnect to load this course, or browse another course.</p><Button variant="secondary" className="mt-4" onClick={learning.retryCourses}>Retry course loading</Button><div className="mt-3"><Button to="/courselist" variant="secondary">Browse courses</Button></div></>}</Card>;
               const next = nextLecture(course, record);
-              const actionLabel = next ? "Continue learning" : "Review lessons";
+              const actionLabel = next ? "Continue learning" : hasCourseQuiz(courseId) ? "Take the quiz" : "Review lessons";
               return <CourseCard key={courseId} course={course} to={continueCoursePath(course, record)} actionLabel={actionLabel}><CourseProgress course={course} record={record} /></CourseCard>;
             })}</div></section>}
         </>}
