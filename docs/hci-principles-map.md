@@ -82,3 +82,7 @@ Substitutivity and task migratability: Timetable now shows enrolled-course choic
 ## Assignment deadline evidence (#45)
 
 Observability and task conformance: `frontend/src/features/planner/components/AssignmentForm.jsx` offers an optional enrolled course while retaining the existing backend field via a visible `Course: Assignment` prefix. `AssignmentsTable.jsx` and `lib/assignments.js` sort saved deadlines and pair distinct icons with Overdue, Due today, Upcoming and Deadline unavailable text. Minute/focus updates keep the state current without a reload, and editing/cancelling preserves saved data. Existing custom names remain intact; validation prevents a course prefix from making an empty assignment valid. See [the current Planner evidence](planner-course-links.md) for screenshots, choices and exact checks.
+
+## Automatic Activity (#48)
+
+Task migratability and satisfaction: the lesson player records local study days on opening/completion through `frontend/src/lib/learningStore.js`. Activity reuses the planner card layout for a seven-day strip, streak, real last lesson and per-course unique study-day totals; planned slots remain separate from actual engagement. It does not verify viewing or learning outcomes. Failed storage reads/writes and missing courses retain recovery paths. The former manual attendance screenshot is historical; current captures are [Activity 360px](screenshots/learning-planner/activity-360.png) and [Activity 1280px](screenshots/learning-planner/activity-1280.png), made with isolated test data.

@@ -10,5 +10,5 @@ export default function LessonResume({ courseId, lectureId, setLast }) {
     setError(result.ok ? "" : result.error);
   }, [courseId, lectureId, setLast]);
   if (!error) return null;
-  return <div className="mb-6"><ErrorState message={`Your place could not be saved. ${error}`} retryLabel="Retry saving place" onRetry={() => { const result = setLast(courseId, lectureId); setError(result.ok ? "" : result.error); }} /></div>;
+  return <div className="mb-6"><ErrorState message={`Your place and study activity could not be saved. ${error}`} retryLabel="Retry saving visit" onRetry={() => { const result = setLast(courseId, lectureId); setError(result.ok ? "" : result.error); }} /></div>;
 }

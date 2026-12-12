@@ -67,7 +67,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/timetable` | Redirect to Planner → Timetable |
 | `/assignments` | Redirect to Planner → Assignments |
 | `/quizzes` | Redirect to Planner → Reminders |
-| `/attendance` | Redirect to Planner → Activity |
+| `/attendance` | Redirect to Planner → automatic study Activity |
 | `/uploads` | Redirect to Planner → Files |
 | `/recommendations` | Shared study recommendations |
 | `/about` | About LearnEase |
@@ -89,3 +89,5 @@ npm run preview
 ## HCI report and usability study
 
 Use the [principles map](docs/hci-principles-map.md), [accessibility evidence](docs/accessibility-review.md) and [before/after screenshot checklist](docs/screenshots-checklist.md) for the report. The [five-user usability kit](docs/usability-testing/README.md) includes tasks, observations, SUS scoring, blank severity/fix/retest results and a ready-to-print HTML/PDF packet. The human study has not been conducted; automated captures are labelled test fixtures.
+
+The Planner Activity section records a study day when an enrolled lesson is opened or completed. It shows seven-day activity, a streak, last lesson and study days per course, with planned-today timetable slots shown separately. This browser-local history does not verify how much video was watched.

@@ -64,6 +64,9 @@ function normalizeState(raw) {
       certificateIssuedAt: validTime(record.certificateIssuedAt) ? record.certificateIssuedAt : null,
       activityDates: Array.isArray(record.activityDates) ? [...new Set(record.activityDates.filter(validDay))] : [],
     };
+    // Optional metadata keeps older records valid without inventing a last-visit time.
+    if (Object.hasOwn(record, "lastActivity")) normalized.lastActivity = record.lastActivity && safeId(record.lastActivity.lectureId) && validTime(record.lastActivity.at)
+      ? Object.freeze({ lectureId: record.lastActivity.lectureId, at: record.lastActivity.at }) : null;
     if (Object.keys(normalized).some((field) => JSON.stringify(record[field]) !== JSON.stringify(normalized[field])) || Object.keys(record).some((field) => !(field in normalized))) damaged = true;
     Object.freeze(normalized.completedLectureIds);
     Object.freeze(normalized.activityDates);
@@ -169,14 +172,17 @@ function updateLesson(userId, courseId, lectureId, action, options = {}) {
     const next = { ...record };
     if (action === "complete") {
       next.completedLectureIds = [...new Set([...record.completedLectureIds, lectureId])];
-      const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-      next.activityDates = [...new Set([...record.activityDates, day])];
     } else if (action === "unmark") {
       next.completedLectureIds = record.completedLectureIds.filter((id) => id !== lectureId);
     } else {
-      if (record.lastLectureId === lectureId) return { state };
       next.lastLectureId = lectureId;
     }
+    if (action !== "unmark") {
+      const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      next.activityDates = [...new Set([...record.activityDates, day])];
+      next.lastActivity = { lectureId, at: now.toISOString() };
+    }
+    if (JSON.stringify(next) === JSON.stringify(record)) return { state };
     return { state: { ...state, [courseId]: next } };
   }, options);
 }
