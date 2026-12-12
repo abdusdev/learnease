@@ -16,7 +16,7 @@
 
 body { margin: 0; background: var(--color-canvas); color: #f8fafc; }
 /* Targets stay usable even at the smaller reading size. */
-:where(button, input, select, textarea, summary, a) { min-height: 44px; }
+:where(button, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea, summary, a) { min-height: 44px; }
 button { min-width: 44px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -35,4 +35,3 @@ input[type="file"]::file-selector-button { min-height: 44px; cursor: pointer; }
 .Toastify__close-button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
 .Toastify__toast-container { pointer-events: none; }
 .Toastify__toast { pointer-events: auto; }
-

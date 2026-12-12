@@ -337,3 +337,5 @@ Help (#52): features/help/components/FirstTimeGuide.jsx uses the shared dialog o
 Unenrolment (#22): CourseMenu in My Learning reuses ConfirmDialog and the existing learning resource in UndoDeleteProvider/deletionQueue. useLearning filters only pending removals; learningStore.unenrol commits after five seconds with existing checked storage writes. Undo therefore retains the entire original record, including legacy/unavailable course progress.
 
 Player shortcuts (#27): LessonShortcuts.jsx adds the scoped listener/help dialog and saved enable preference; lessonShortcuts.js filters events. It reuses adjacentLessons/lessonPlayerPath and the existing completion button ref/handler, with C marking only. ConfirmDialog accepts null cancelLabel for a single Done control.
+
+Final review (#56): docs/final-review.md records all 39 HCI row checks, automated/live scope, recovery tests, demo/viva notes and backend-first/frontend-second redeployment. Planner is lazy under existing RouteContent; shared dialog focus falls back to main when its trigger disappears. Existing APIs/routes remain.

@@ -10,7 +10,7 @@ export default function ConfirmDialog({ open, title, description, onConfirm, onC
     if (!open) { if (dialog.open) dialog.close(); return; }
     const previous = document.activeElement;
     if (!dialog.open) dialog.showModal();
-    return () => { if (dialog.open) dialog.close(); if (previous?.isConnected) previous.focus(); };
+    return () => { if (dialog.open) dialog.close(); if (previous?.isConnected && previous !== document.body) previous.focus(); else document.getElementById('main-content')?.focus({ preventScroll: true }); };
   }, [open]);
   useEffect(() => {
     if (!open) return;

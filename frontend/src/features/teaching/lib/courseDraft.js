@@ -17,7 +17,7 @@ export function validateCourseDraft(draft) {
     for (const [field, label] of [['chapter', 'chapter name'], ['title', 'lesson title']]) {
       if (!lesson[field]?.trim() || lesson[field].trim().length > 120) errors[`${index}.${field}`] = `Enter a ${label} of 1–120 characters.`;
     }
-    if (!youtubeLessonUrl(lesson.url)) errors[`${index}.url`] = 'Use a YouTube watch or youtu.be link with a valid video id.';
+    if (!youtubeLessonUrl(lesson.url)) errors[`${index}.url`] = 'Copy a full video link from YouTube, then try again.';
     if (!Number.isFinite(Number(lesson.minutes)) || Number(lesson.minutes) <= 0 || Number(lesson.minutes) > 1440) errors[`${index}.minutes`] = 'Enter a duration above 0 and up to 1440 minutes.';
   });
   return errors;
