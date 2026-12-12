@@ -1,0 +1,13 @@
+{
+  "tag": "baseline-v0",
+  "tagCommit": "b5223240418141ba2177b69323b60a96e38d57f4",
+  "date": "2026-12-12T14:00:58.861Z",
+  "source": "Untouched git archive baseline-v0, served from temporary directory. No baseline source edits.",
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "fixtures": "Clerk and backend isolated; current curated course dataset mapped to legacy _id, same planner fixture names/dates as after evidence. Added java.svg/cpp.svg are served only by the fixture route to keep the shared course images comparable; baseline source/assets remain untouched. Historical hard-coded template claims remain visible in baseline only.",
+  "limitations": "Before source/layout is genuine baseline-v0; course response content is controlled shared fixture data, not a historical database snapshot. New learning/player/quiz/certificate routes do not exist in baseline.",
+  "pageErrors": []
+}
