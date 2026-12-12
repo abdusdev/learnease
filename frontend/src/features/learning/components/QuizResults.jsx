@@ -25,7 +25,7 @@ export default function QuizResults({ course, questions, result, saved, saveErro
       <p className="font-semibold">{record.quizBest === null ? "No saved score yet." : `Best saved score: ${record.quizBest}%`}</p>
       {saved ? <p role="status" className="text-sm text-muted">Your best score is saved for this account in this browser.</p> : <ErrorState message={`This result has not been saved. ${saveError}`} onRetry={onSave} retryLabel="Retry saving result" />}
       <p className="text-sm text-muted">{eligible ? "Certificate requirements met: all lessons complete and a saved quiz score of at least 60%." : "To meet the certificate requirements, complete all lessons and save a quiz score of at least 60%."}</p>
-      <div className="flex flex-wrap gap-3"><Button onClick={() => saved ? onRetry() : setRetryRequested(true)}>Retry quiz</Button>{!eligible && <Button to={`/certificate/${encodeURIComponent(course.id)}`} variant="secondary">Certificate requirements</Button>}<Button to={`/course-page/${encodeURIComponent(course.id)}`} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
+      <div className="flex flex-wrap gap-3"><Button onClick={() => saved ? onRetry() : setRetryRequested(true)}>Retry quiz</Button><Button to={`/certificate/${encodeURIComponent(course.id)}`} variant="secondary">{eligible ? "View certificate" : "Certificate requirements"}</Button><Button to={`/course-page/${encodeURIComponent(course.id)}`} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
     </Card>
     <h2 className="text-2xl font-bold">Answer review</h2>
     <ol className="space-y-6">{questions.map((question, index) => {
