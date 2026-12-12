@@ -8,7 +8,7 @@ function Courselist() {
   return (
     <>
       <div className='mt-[100px]'>
-        <p className=' font-bold text-white text-4xl ml-[220px] underline'>Course List</p>
+        <p className=' font-bold text-white text-4xl text-center underline'>Course List</p>
       </div>
 
       <div className="p-6 max-w-7xl mx-auto mt-[20px] md:mt-[30px] lg:mt-[40px] mb-[15px] lg:mb-[30px]">
@@ -19,7 +19,7 @@ function Courselist() {
             <Link 
               key={index} 
               to={`/course-page/${item.id}`} // yahan slug ya id use karo
-              className="border border-gray-300 rounded-xl w-[300px] shadow-md bg-white text-slate-900 hover:shadow-lg transition-shadow duration-300"
+              className="border border-gray-300 rounded-xl w-full max-w-sm shadow-md bg-white text-slate-900 hover:shadow-lg transition-shadow duration-300"
             >
               {/* Image Section */}
               <div>
