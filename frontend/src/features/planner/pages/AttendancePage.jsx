@@ -34,7 +34,8 @@ const Attendance = () => {
   if (todayClasses.length === 0)
     return (
       <div className="mt-[120px] text-center text-gray-300">
-        <h2 className="text-3xl font-bold text-blue-400">No Classes Today </h2>
+        <h1 className="mb-4 text-4xl font-bold text-white">Your Activity</h1>
+        <h2 className="text-3xl font-bold text-blue-400">No Classes Today</h2>
         <p className="mt-2">Your attendance will be displayed here once classes are scheduled.</p>
         <AttendanceSummary />
       </div>
@@ -46,7 +47,7 @@ const Attendance = () => {
       {/* HEADER SECTION */}
       <div className="text-center mb-10">
         <h1 className="text-4xl font-extrabold text-yellow-400 drop-shadow-lg">
-           Welcome Back, {user?.firstName}!
+           Your Activity
         </h1>
 
         <p className="text-gray-300 mt-3 text-lg">

@@ -5,7 +5,7 @@ import { getCourseSnapshot, subscribeCourses } from "../services/course.service.
 const titles = {
   "/": "Home", "/courselist": "Courses", "/about": "About",
   "/timetable": "Timetable", "/assignments": "Assignments", "/uploads": "Files",
-  "/quizzes": "Quiz reminders", "/attendance": "Activity", "/recommendations": "Study recommendations",
+  "/quizzes": "Reminders", "/attendance": "Activity", "/recommendations": "Study recommendations",
 };
 
 export default function RouteEffects() {

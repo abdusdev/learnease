@@ -46,7 +46,7 @@ const QuizzesPage = () => {
 
   return (
     <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
-      <PageHeader title="Your Quizzes" />
+      <PageHeader title="Your Reminders" />
 
       <QuizForm
         userId={user?.id}
