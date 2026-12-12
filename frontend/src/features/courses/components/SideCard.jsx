@@ -8,7 +8,7 @@ import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 import useLearning from "../../../hooks/useLearning.js";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
-import { continueCoursePath, courseQuizPath, hasCourseQuiz } from "../../../lib/learningNavigation.js";
+import { continueCoursePath, courseQuizPath, hasCourseQuiz, lessonPlayerPath } from "../../../lib/learningNavigation.js";
 
 export default function SideCard({ data }) {
   const thumbnail = data.courseThumbnail || data.img;
@@ -33,6 +33,7 @@ export default function SideCard({ data }) {
     toast.success(`You’re enrolled in ${data.courseTitle}.`, { toastId: `enrolled-${learning.userId}-${data.id}` });
   };
   const lessons = courseLessons(data);
+  const reviewLesson = lessons.find((lesson) => lesson.lectureId === record?.lastLectureId) || lessons[0];
   const videoCount = lessons.filter((lesson) => youtubeLessonUrl(lesson.lectureUrl)).length;
   return <Card className="text-white">
     {thumbnail && failedImage !== thumbnail ? <img src={thumbnail} alt={`${data.courseTitle} course`} onError={() => setFailedImage(thumbnail)} className="h-44 w-full rounded-control object-cover" /> : <div role="img" aria-label="Course image unavailable" className="flex h-44 items-center justify-center rounded-control bg-slate-800"><BookOpen size={40} aria-hidden="true" /></div>}
@@ -43,7 +44,7 @@ export default function SideCard({ data }) {
       {!learning.isLoaded ? <Button disabled className="w-full">Checking enrolment…</Button>
         : !lessons.length ? <Button disabled className="w-full">No lessons available</Button>
           : !learning.userId ? <Button to={signInUrl} className="w-full">Sign in to enrol</Button>
-          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p><Button to={continuePath} state={location.state} className="w-full">{quizIsNext ? "Take the quiz" : "Continue learning"}</Button>{quizAvailable && !quizIsNext && <Button to={courseQuizPath(data.id)} variant="secondary" className="w-full">Take the quiz</Button>}</>
+          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p><Button to={continuePath} state={location.state} className="w-full">{quizIsNext ? "Take the quiz" : "Continue learning"}</Button>{quizIsNext && <Button to={lessonPlayerPath(data.id, reviewLesson.lectureId)} variant="secondary" className="w-full">Review lessons</Button>}{quizAvailable && !quizIsNext && <Button to={courseQuizPath(data.id)} variant="secondary" className="w-full">Take the quiz</Button>}</>
             : <Button onClick={handleEnrol} className="w-full" disabled={Boolean(learning.error)}>Enrol in course</Button>}
       {!lessons.length && <p className="text-sm text-muted">Enrolment opens when this course has lessons.</p>}
       {learning.warning && <p role="status" className="text-sm text-amber-200">{learning.warning}</p>}
