@@ -70,3 +70,7 @@ For a viva demonstration, pick a row, open the named screen, perform the describ
 ## Design references (#54)
 
 [Eight low-fidelity wireframes](wireframes.md), [student/teacher/planner flows](user-flows.md) and [two design personas/scenarios](personas-scenarios.md) connect the real student screens to tasks and closure. The teacher authoring flow is explicitly proposed, not implemented, and personas are design assumptions rather than research findings. The Planner sketch identifies the #43–#45 additions in this batch. This supports the task-conformance row without claiming new teacher behavior or historical pre-development evidence.
+
+## Shared Planner evidence (#43)
+
+Memorability and multi-threading: `frontend/src/features/planner/pages/PlannerPage.jsx` groups Timetable, Assignments, Files, Reminders and Activity in the same URL-backed navigation. Old tool URLs still reach the matching section. Switching tools keeps typed drafts, selected files and edit state within the current Planner visit, and a pending save can finish while another tool remains usable. Hidden fetch/modal effects are cleaned up and re-established on return; account changes reset the tool tree. Shared fields, buttons, dialogs, loading/empty/error states and services are reused rather than replaced. Keyboard users use native navigation links and the existing skip link.

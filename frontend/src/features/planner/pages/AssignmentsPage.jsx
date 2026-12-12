@@ -9,7 +9,8 @@ import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import AssignmentForm from "../components/AssignmentForm.jsx";
 import AssignmentsTable from "../components/AssignmentsTable.jsx";
 const FIELDS = ["_id", "assignmentName", "deadlineDate", "deadlineTime"];
-function AssignmentContent({ user }) {
+function AssignmentContent({ user, embedded }) {
+  const Container = embedded ? "section" : "main";
   const list = useRemoteList(getAssignments, user?.id, FIELDS);
   const [editId, setEditId] = useState(null);
   const save = async (values) => {
@@ -26,10 +27,10 @@ function AssignmentContent({ user }) {
     try { await deleteAssignment(id); list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); toast.success("Assignment deleted."); return true; }
     catch (error) { toast.error(requestError(error, "Assignment could not be deleted. Try again.")); return false; }
   };
-  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
-    <PageHeader title="Your Assignments" />
+  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6"}>
+    <PageHeader level={embedded ? 2 : 1} title="Your Assignments" />
     <AssignmentForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
     <ListFeedback {...list} empty={!list.data.length} title="No assignments yet" description="Add an assignment with a future deadline.">{list.data.length > 0 && <AssignmentsTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>
-  </main>;
+  </Container>;
 }
-export default function AssignmentsPage() { const { user } = useUser(); return <AssignmentContent key={user?.id} user={user} />; }
+export default function AssignmentsPage({ embedded = false }) { const { user } = useUser(); return <AssignmentContent key={user?.id} user={user} embedded={embedded} />; }
