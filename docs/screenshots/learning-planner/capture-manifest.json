@@ -1,0 +1,36 @@
+{
+  "baseCommit": "003a3a3",
+  "capturedAt": "2026-12-12T18:22:32.670026+00:00",
+  "fixtures": "Local Vite app in Edge headless; Clerk/API/YouTube are isolated fixtures. No production records or human research results. Activity uses 12 December 2026 23:59 Asia/Karachi then a midnight rollover; Undo uses a controlled five-second clock boundary; summary/file records are dedicated test data.",
+  "widths": [
+    360,
+    1280
+  ],
+  "screens": [
+    "activity-1280.png",
+    "activity-360.png",
+    "files-1280.png",
+    "files-360.png",
+    "my-learning-1280.png",
+    "my-learning-360.png",
+    "undo-1280.png",
+    "undo-360.png"
+  ],
+  "checks": [
+    "real lesson opening and completion history without automatic completion",
+    "same-lesson midnight and cross-tab/account activity",
+    "upload by click, keyboard and real DataTransfer drop with XHR multipart/progress",
+    "summary/badges/current eligibility and historical issuance",
+    "all four lists: Undo before expiry, one DELETE after expiry, restore on failure and retry",
+    "concurrent operations, stable open dialogs, app navigation and planned-today filtering",
+    "owner/reload cancellation of unsent deletion",
+    "WCAG A/AA/best-practice axe checks and no page overflow at both widths"
+  ],
+  "results": {
+    "frontendTests": 57,
+    "backendTests": 9,
+    "lint": "pass, zero warnings/errors",
+    "build": "pass",
+    "axe": "zero findings on Activity, Notes and files, My Learning and visible Undo at 360/1280"
+  }
+}

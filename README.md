@@ -93,3 +93,5 @@ Use the [principles map](docs/hci-principles-map.md), [accessibility evidence](d
 The Planner Activity section records a study day when an enrolled lesson is opened or completed. It shows seven-day activity, a streak, last lesson and study days per course, with planned-today timetable slots shown separately. This browser-local history does not verify how much video was watched.
 
 My Learning summarizes courses with remaining lesson/quiz requirements, valid completed lessons and saved earned certificates. Quiz passed and Certificate ready badges reflect current requirements; a saved first-issuance date remains an earned achievement if progress is later undone. Unavailable course outlines have an explicit partial-totals notice.
+
+After confirming deletion of a timetable slot, assignment, quiz reminder or file, you have five seconds to Undo before the request is sent. Navigation within the app keeps that window active; a failed deletion restores the item. Reloading/closing or changing accounts during the window cancels unsent deletion.

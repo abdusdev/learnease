@@ -1,5 +1,5 @@
 import useLearning from "../../../hooks/useLearning.js";
-import useRemoteList from "../../../hooks/useRemoteList.js";
+import useUndoableList from "../../../hooks/useUndoableList.js";
 import usePlannerClock from "../hooks/usePlannerClock.js";
 import { getTimetable } from "../../../services/timetable.service.js";
 import { studyActivity } from "../lib/studyActivity.js";
@@ -19,7 +19,7 @@ const FIELDS = ["_id", "subject", "day", "time"];
 export default function AttendancePage({ embedded = false }) {
   const learning = useLearning();
   const now = usePlannerClock();
-  const timetable = useRemoteList(getTimetable, learning.userId, FIELDS);
+  const timetable = useUndoableList(getTimetable, learning.userId, FIELDS, "timetable");
   const activity = studyActivity(learning.state, learning.courses, now);
   const weekday = now.toLocaleDateString("en-US", { weekday: "long" });
   const planned = sortStudySlots(timetable.data.filter((item) => item.day === weekday));

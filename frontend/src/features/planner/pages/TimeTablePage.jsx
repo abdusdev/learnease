@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { toast } from "react-toastify";
-import { getTimetable, updateTimetableEntry, addTimetableEntry, deleteTimetableEntry } from "../../../services/timetable.service.js";
+import { getTimetable, updateTimetableEntry, addTimetableEntry } from "../../../services/timetable.service.js";
 import { readRecord, requestError } from "../../../lib/api.js";
-import useRemoteList from "../../../hooks/useRemoteList.js";
+import useUndoableList from "../../../hooks/useUndoableList.js";
 import PageHeader from "../../../components/ui/PageHeader.jsx";
 import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import SubjectForm from "../components/SubjectForm.jsx";
@@ -11,7 +11,7 @@ import TimeTable from "../components/TimeTable.jsx";
 const FIELDS = ["_id", "subject", "day", "time"];
 function TimetableContent({ user, embedded }) {
   const Container = embedded ? "section" : "main";
-  const list = useRemoteList(getTimetable, user?.id, FIELDS);
+  const list = useUndoableList(getTimetable, user?.id, FIELDS, "timetable");
   const [editId, setEditId] = useState(null);
   const save = async (values) => {
     try {
@@ -23,9 +23,12 @@ function TimetableContent({ user, embedded }) {
       return true;
     } catch (error) { toast.error(requestError(error, "Study slot could not be saved. Try again.")); return false; }
   };
-  const remove = async (id) => {
-    try { await deleteTimetableEntry(id); list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); toast.success("Study slot deleted."); return true; }
-    catch (error) { toast.error(requestError(error, "Study slot could not be deleted. Try again.")); return false; }
+  const remove = (id) => {
+    const record = list.data.find((item) => item._id === id);
+    if (!record) return false;
+    const staged = list.queueDelete(record, `Study slot: ${record.subject}`, `Delete study slot: ${record.subject}`);
+    if (staged && editId === id) setEditId(null);
+    return staged;
   };
   return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6"}>
     <PageHeader level={embedded ? 2 : 1} title="Your Timetable" />

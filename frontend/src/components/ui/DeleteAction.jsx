@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import Button from "./Button.jsx";
 import ConfirmDialog from "./ConfirmDialog.jsx";
 
-export default function DeleteAction({ name, actionLabel, onDelete }) {
+export default function DeleteAction({ name, actionLabel, onDelete, undoable = false }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -22,5 +22,5 @@ export default function DeleteAction({ name, actionLabel, onDelete }) {
       setBusy(false);
     }
   };
-  return <><Button variant="danger" aria-label={`${actionLabel}: ${name}`} onClick={() => { setError(""); setOpen(true); }}>Delete</Button><ConfirmDialog open={open} title={`${actionLabel}?`} description={`Delete “${name}”? This cannot be undone.`} confirmLabel={actionLabel} cancelLabel="Cancel" confirmVariant="danger" busy={busy} busyLabel="Deleting… Please wait." error={error} onCancel={() => setOpen(false)} onConfirm={confirm} /></>;
+  return <><Button variant="danger" aria-label={`${actionLabel}: ${name}`} onClick={() => { setError(""); setOpen(true); }}>Delete</Button><ConfirmDialog open={open} title={`${actionLabel}?`} description={`Delete “${name}”? ${undoable ? "You can undo for five seconds after confirming." : "This cannot be undone."}`} confirmLabel={actionLabel} cancelLabel="Cancel" confirmVariant="danger" busy={busy} busyLabel="Deleting… Please wait." error={error} onCancel={() => setOpen(false)} onConfirm={confirm} /></>;
 }

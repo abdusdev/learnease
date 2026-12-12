@@ -27,6 +27,8 @@ body { margin: 0; background: var(--color-canvas); color: #f8fafc; }
 .skip-link:focus { transform: translateY(0); }
 input[type="file"]::file-selector-button { min-height: 44px; cursor: pointer; }
 .Toastify__close-button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.Toastify__toast-container { pointer-events: none; }
+.Toastify__toast { pointer-events: auto; }
 
 /* Apply dark background to Clerk modals */
 .clerk-modal,
