@@ -62,6 +62,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/my-learning` | Enrolled courses and saved lesson progress (sign-in required) |
 | `/learn/:courseId/:lectureId` | Lesson video, chapter list, completion/undo and Previous/Next (sign-in and enrolment required) |
 | `/quiz/:courseId` | Five-question course quiz, answer review and saved best score (sign-in and enrolment required) |
+| `/certificate/:courseId` | Certificate requirements, unlocked certificate and Print / Save as PDF (sign-in required) |
 | `/timetable` | Weekly timetable |
 | `/assignments` | Assignment deadlines |
 | `/quizzes` | Quiz reminders |
@@ -70,7 +71,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/recommendations` | Shared study recommendations |
 | `/about` | About LearnEase |
 
-See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment, lesson progress, your last visited lesson and your best quiz score are saved per account in this browser using the [learning store](docs/learning-store.md). Continue resumes the saved lesson, falling back to the first unfinished lesson; completed built-in courses continue to their quiz. The final lesson also offers Take the quiz, and enrolled students can take it earlier from course details. Quizzes pass at 60%; answer drafts recover within the same tab after a refresh. Certificate screens remain planned work.
+See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment, lesson progress, your last visited lesson and your best quiz score are saved per account in this browser using the [learning store](docs/learning-store.md). Continue resumes the saved lesson, falling back to the first unfinished lesson; completed built-in courses continue to their quiz. The final lesson also offers Take the quiz, and enrolled students can take it earlier from course details. Quizzes pass at 60%; answer drafts recover within the same tab after a refresh. Complete every lesson and save a passing quiz score to unlock the certificate. Quiz results link to its requirements or, when eligible, View certificate. The first-view date and certificate ID stay stable; use Print / Save as PDF for a one-page landscape certificate with your account name.
 
 ## Check and build
 

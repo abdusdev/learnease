@@ -210,3 +210,36 @@ export function certificateStatus(course, record) {
   const lessonsComplete = progress.total > 0 && progress.completed === progress.total;
   return { ...progress, enrolled, remaining: progress.total - progress.completed, quizPassed, lessonsComplete, eligible: enrolled && lessonsComplete && quizPassed };
 }
+
+function certificateTimestamp(now) {
+  if (!Number.isFinite(now.getTime())) throw new Error("Invalid certificate date");
+  const pad = (value, width = 2) => String(value).padStart(width, "0");
+  const offset = -now.getTimezoneOffset();
+  const zone = `${offset < 0 ? "-" : "+"}${pad(Math.floor(Math.abs(offset) / 60))}:${pad(Math.abs(offset) % 60)}`;
+  return `${pad(now.getFullYear(), 4)}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}.${pad(now.getMilliseconds(), 3)}${zone}`;
+}
+
+export async function issueCertificate(userId, courseId, options = {}) {
+  const issue = () => {
+    const course = resolveCourse(courseId, options);
+    if (!course) return { ok: false, issued: false, error: "Course not found. Refresh courses and try again." };
+    let issued = false;
+    const outcome = changeLearning(userId, (state, now) => {
+      const record = state[courseId];
+      if (!certificateStatus(course, record).eligible) return { error: "Complete every lesson and save a passing quiz score before viewing a certificate." };
+      if (record.certificateIssuedAt) return { state };
+      const certificateIssuedAt = certificateTimestamp(now);
+      issued = true;
+      return { state: { ...state, [courseId]: { ...record, certificateIssuedAt } } };
+    }, options);
+    return { ...outcome, issued: outcome.ok && issued };
+  };
+  try {
+    // Serialize first views across tabs where Web Locks is available. Re-read the
+    // record inside the lock, so an existing date is never replaced by this helper.
+    const locks = options.locks === undefined ? globalThis.navigator?.locks : options.locks;
+    return locks?.request ? await locks.request(learningKey(userId), issue) : issue();
+  } catch {
+    return { ok: false, issued: false, error: "The certificate date could not be saved. Try again or reopen this page." };
+  }
+}

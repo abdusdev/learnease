@@ -8,6 +8,7 @@ export default function useLearning() {
   const userId = user?.id;
   const catalogue = useCourses();
   const setLast = useCallback((courseId, lectureId) => store.setLast(userId, courseId, lectureId, { course: catalogue.courses.find((course) => course.id === courseId) }), [userId, catalogue.courses]);
+  const issueCertificate = useCallback((courseId) => store.issueCertificate(userId, courseId, { course: catalogue.courses.find((course) => course.id === courseId) }), [userId, catalogue.courses]);
   const subscribe = useCallback((listener) => store.subscribeLearning(userId, listener), [userId]);
   const snapshot = useCallback(() => store.getLearningSnapshot(userId), [userId]);
   const learning = useSyncExternalStore(subscribe, snapshot);
@@ -20,6 +21,7 @@ export default function useLearning() {
     markComplete: (courseId, lectureId) => store.markComplete(userId, courseId, lectureId, options(courseId)),
     unmark: (courseId, lectureId) => store.unmark(userId, courseId, lectureId, options(courseId)),
     setLast,
+    issueCertificate,
     saveQuiz: (courseId, score) => store.saveQuiz(userId, courseId, score),
   };
 }
