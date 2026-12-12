@@ -1,8 +1,9 @@
 import { useUser } from "@clerk/clerk-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import { userRole } from '../../lib/userRole.js';
 
-const ProtectedRoute = ({ children }) => {
-  const { isLoaded, isSignedIn } = useUser();
+const ProtectedRoute = ({ children, role }) => {
+  const { isLoaded, isSignedIn, user } = useUser();
   const location = useLocation();
 
   if (!isLoaded) {
@@ -21,6 +22,7 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to={`/signin?reason=signin-required&redirect_url=${encodeURIComponent(returnTo)}`} replace />;
   }
 
+  if (role && userRole(user) !== role) return <main id="main-content" tabIndex={-1} className="min-h-screen px-4 pb-12 pt-28"><h1 className="text-page-title font-bold">Choose your role</h1><p className="my-4">Choose Teacher to use this workspace.</p><Link to="/role" className="inline-flex min-h-11 items-center rounded px-3 underline">Choose role</Link><Link to="/" className="inline-flex min-h-11 items-center rounded px-3 underline">Back to home</Link></main>;
   return children;
 };
  

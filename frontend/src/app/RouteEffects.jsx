@@ -6,6 +6,7 @@ import { getCourseSnapshot, subscribeCourses } from "../services/course.service.
 import { plannerTab } from "../features/planner/lib/plannerNavigation.js";
 
 const titles = {
+  '/role': 'Your role', '/teach': 'Teach',
   "/": "Home", "/courselist": "Courses", "/my-learning": "My Learning", "/about": "About",
   "/timetable": "Timetable", "/assignments": "Assignments", "/uploads": "Files",
   "/quizzes": "Reminders", "/attendance": "Activity", "/recommendations": "Study recommendations",

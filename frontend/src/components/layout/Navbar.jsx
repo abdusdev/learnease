@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
-import { Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/clerk-react";
+import { Menu, X, Users } from "lucide-react";
 import { getSafeReturnTo } from "../../lib/authRedirect.js";
+import { userRole } from '../../lib/userRole.js';
 
 const links = [{ title: "Home", path: "/" }, { title: "Courses", path: "/courselist" }, { title: "My Learning", path: "/my-learning" }];
 const linkClass = ({ isActive }) => `inline-flex min-h-11 items-center rounded px-3 ${isActive ? "font-bold underline decoration-2 underline-offset-8 text-blue-800" : "text-slate-700 hover:text-blue-800"}`;
 
 export default function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef(null);
 
@@ -25,11 +28,12 @@ export default function Navbar() {
   const navigationLinks = () => <>
     {links.map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
     <NavLink to="/planner" onClick={closeOnChoice} className={linkClass}>My Planner</NavLink>
+    {userRole(user) === 'teacher' && <NavLink to="/teach" onClick={closeOnChoice} className={linkClass}>Teach</NavLink>}
     <NavLink to="/about" onClick={closeOnChoice} className={linkClass}>About</NavLink>
   </>;
   const authControls = () => <>
     <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white hover:bg-blue-700">Sign in</Link></SignedOut>
-    <SignedIn><UserButton afterSignOutUrl="/" appearance={{ elements: { userButtonTrigger: "min-h-11 min-w-11" } }} /></SignedIn>
+    <SignedIn><UserButton afterSignOutUrl="/" appearance={{ elements: { userButtonTrigger: "min-h-11 min-w-11" } }}><UserButton.MenuItems><UserButton.Action label="Your role" labelIcon={<Users size={18} />} onClick={() => { closeOnChoice(); navigate('/role'); }} /></UserButton.MenuItems></UserButton></SignedIn>
   </>;
   const handleEscape = (event) => {
     if (event.key !== "Escape") return;
