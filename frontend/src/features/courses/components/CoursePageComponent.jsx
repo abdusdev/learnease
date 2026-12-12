@@ -2,10 +2,17 @@ import { Link, useParams } from "react-router-dom";
 import { useCourse } from "../../../hooks/useCourses.js";
 import Sidecard from "./SideCard.jsx";
 import Breadcrumbs from "../../../components/layout/Breadcrumbs.jsx";
+import { useEffect } from "react";
+import { useUser } from "@clerk/clerk-react";
+import { rememberCourse } from "../../../lib/learningStore.js";
 
 function CoursePageComponent() {
   const { id } = useParams();
   const { course: data, loading, error, retry } = useCourse(id);
+  const { user } = useUser();
+  const courseId = data?.id;
+  const userId = user?.id;
+  useEffect(() => { if (courseId && userId) rememberCourse(userId, courseId); }, [courseId, userId]);
   if (loading) return <main className="mx-auto min-h-screen max-w-7xl px-4 pt-28"><p role="status" className="text-white">Loading course…</p></main>;
   if (!data) return <main className="mx-auto min-h-screen max-w-7xl px-4 pt-28 text-white"><h1 className="text-3xl font-bold">Course unavailable</h1><p role="alert" className="my-4">{error}</p><button onClick={retry} className="min-h-11 rounded bg-blue-600 px-4">Try again</button><Link to="/courselist" className="ml-4 inline-flex min-h-11 items-center underline">Back to courses</Link></main>;
   return (
