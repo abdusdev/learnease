@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12T13:50:09.110Z",
+  "branch": "issue-39-accessibility-evidence",
+  "implementationCommit": "651ac5a",
+  "fixtures": "Isolated Clerk/API/YouTube; planner records, enrolments, answers and completion seeded for evidence only. Not human-test results or live student records.",
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "mobileWidth": 360,
+  "routes": [
+    {
+      "name": "course-detail",
+      "path": "/course-page/java-basics"
+    },
+    {
+      "name": "my-learning",
+      "path": "/my-learning"
+    },
+    {
+      "name": "timetable",
+      "path": "/timetable"
+    },
+    {
+      "name": "assignments",
+      "path": "/assignments"
+    },
+    {
+      "name": "reminders",
+      "path": "/quizzes"
+    },
+    {
+      "name": "files",
+      "path": "/uploads"
+    },
+    {
+      "name": "recommendations",
+      "path": "/recommendations"
+    },
+    {
+      "name": "activity",
+      "path": "/attendance"
+    },
+    {
+      "name": "certificate-locked",
+      "path": "/certificate/java-basics"
+    }
+  ],
+  "additionalStates": [
+    "assignment-validation",
+    "delete-confirmation",
+    "course-search",
+    "quiz-validation",
+    "quiz-results",
+    "certificate-earned",
+    "lesson-greyscale",
+    "fetch-recovery",
+    "mobile-navigation"
+  ]
+}
