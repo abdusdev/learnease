@@ -8,7 +8,7 @@ import Button from "../../../components/ui/Button.jsx";
 import Skeleton from "../../../components/ui/Skeleton.jsx";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
 import EmptyState from "../../../components/ui/EmptyState.jsx";
-import QuizAttempt from "../components/QuizAttempt.jsx";
+import QuizSession from "../components/QuizSession.jsx";
 
 export default function CourseQuizPage() {
   const { courseId } = useParams();
@@ -27,7 +27,7 @@ export default function CourseQuizPage() {
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: "Course quiz" }]} />
     <PageHeader title={`${course.courseTitle} quiz`} description={`${questions.length} questions. Choose one answer for each. You can take the quiz any time after enrolling.`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
-    <QuizAttempt key={`${learning.userId}:${courseId}`} questions={questions} userId={learning.userId} courseId={courseId} />
+    <QuizSession key={`${learning.userId}:${courseId}`} questions={questions} course={course} learning={learning} />
     <div className="mt-6"><Button to={coursePath} variant="secondary">Back to course</Button></div>
   </main>;
 }
