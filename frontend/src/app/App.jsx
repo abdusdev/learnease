@@ -1,5 +1,7 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import RouteEffects from './RouteEffects.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
 import { ToastContainer, Slide } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -25,6 +27,7 @@ import CoursePage from '../features/courses/pages/CoursePage.jsx';
 function App() {
   return (
     <BrowserRouter>
+      <RouteEffects />
       <Navbar />
    
       <Routes>
@@ -52,7 +55,7 @@ function App() {
         />
 
         {/* Catch-all redirect */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
          <Footer/>
