@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import React, { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import Recommendations from "../components/recommendations";
@@ -28,7 +29,7 @@ const RecommendationsPage = () => {
 
     try {
       const res = await fetch(
-        "https://learneasebackend-79bj.onrender.com/userRecommendations/add",
+        `${API_URL}/userRecommendations/add`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

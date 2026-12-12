@@ -1,12 +1,14 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/timetable`;
 
 const NextClassReminder = () => {
   const { user } = useUser();
   const [upcoming, setUpcoming] = useState([]);
   const [timers, setTimers] = useState({});
 
-  const API = "https://learneasebackend-79bj.onrender.com/timetable";
 
   // Convert 24-hour string ("22:00") to 12-hour with AM/PM
   function format12Hour(timeStr) {

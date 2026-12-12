@@ -1,12 +1,14 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/quizzes`;
 
 const NextQuizReminder = () => {
   const { user } = useUser();
   const [upcoming, setUpcoming] = useState([]);
   const [timers, setTimers] = useState({});
 
-  const API = "https://learneasebackend-79bj.onrender.com/quizzes";
 
   function format12Hour(timeStr) {
     let [hour, minute] = timeStr.split(":").map(Number);

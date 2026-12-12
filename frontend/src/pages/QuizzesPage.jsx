@@ -1,14 +1,16 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import QuizForm from "../components/QuizForm";
 import QuizzesTable from "../components/QuizTable";
+
+const API = `${API_URL}/quizzes`;
 
 const QuizzesPage = () => {
   const { user } = useUser();
   const [quizzes, setQuizzes] = useState([]);
   const [editData, setEditData] = useState(null);
 
-  const API = "https://learneasebackend-79bj.onrender.com/quizzes";
 
   // --- Step 2: Load all quizzes ---
   useEffect(() => {

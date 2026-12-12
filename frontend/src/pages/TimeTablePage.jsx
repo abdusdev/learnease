@@ -1,14 +1,16 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import SubjectForm from "../components/SubjectForm";
 import TimeTable from "../components/TimeTable";
 import { useUser } from "@clerk/clerk-react";
+
+const API = `${API_URL}/timetable`;
 
 const TimeTablePage = () => {
   const { user } = useUser();
   const [subjects, setSubjects] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
 
-  const API = "https://learneasebackend-79bj.onrender.com/timetable";
 
   // 🔹 Load only logged-in user's data
   useEffect(() => {

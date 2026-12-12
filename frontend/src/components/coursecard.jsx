@@ -1,7 +1,8 @@
+import { API_URL } from "../config";
 import React from 'react';
 import { useState,useEffect } from 'react';
 import { Rating } from 'react-simple-star-rating';
-import { Link, useFetcher } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 function Coursecard() {
    const [data,setdata]=useState([]);
@@ -10,7 +11,7 @@ function Coursecard() {
 
 async function getData() {
   try {
-    const response = await fetch("https://learneasebackend-79bj.onrender.com/courses");
+    const response = await fetch(`${API_URL}/courses`);
 
     if (!response.ok) {
       throw new Error("Failed to fetch courses");

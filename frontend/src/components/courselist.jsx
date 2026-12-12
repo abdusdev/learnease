@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import React, { useState, useEffect } from 'react';
 import { Rating } from "react-simple-star-rating";
 import { Link } from 'react-router-dom';
@@ -7,7 +8,7 @@ function Courselist() {
 
   useEffect(() => {
     async function getData() {
-      const response = await fetch("https://learneasebackend-79bj.onrender.com/courses", {
+      const response = await fetch(`${API_URL}/courses`, {
         method: "GET"
       });
       const data = await response.json();
