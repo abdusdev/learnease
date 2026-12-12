@@ -2,6 +2,7 @@ import { getRecommendations } from "../../../services/recommendation.service.js"
 import { getUserRecommendations, deleteUserRecommendation } from "../../../services/userRecommendation.service.js";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 
 const Recommendations = ({ currentUserId }) => {
   const [data, setData] = useState([]);
@@ -71,12 +72,7 @@ const Recommendations = ({ currentUserId }) => {
 
             {/* Delete Button */}
             {item.isDeletable && (
-              <button
-                onClick={() => handleDelete(item._id)}
-                className="absolute top-3 right-3 text-red-500 hover:text-red-700"
-              >
-                Delete
-              </button>
+              <DeleteAction name={item.subject} actionLabel="Delete recommendation" onDelete={() => handleDelete(item._id)} />
             )}
           </div>
         ))}

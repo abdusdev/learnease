@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 const AssignmentsPage = () => {
   const { user } = useUser();
   const [assignments, setAssignments] = useState([]);
-  const [editIndex, setEditIndex] = useState(null);
+  const [editId, setEditId] = useState(null);
 
 
   useEffect(() => {
@@ -23,8 +23,8 @@ const AssignmentsPage = () => {
 
   const addAssignment = async (entry) => {
     try {
-    if (editIndex !== null) {
-      const id = assignments[editIndex]._id;
+    if (editId !== null) {
+      const id = editId;
 
       const res = await updateAssignment(id, {
           assignmentName: entry.assignmentName,
@@ -35,10 +35,8 @@ const AssignmentsPage = () => {
 
       if (!res.ok) throw new Error("Save failed");
       const updated = await res.json();
-      const updatedList = [...assignments];
-      updatedList[editIndex] = updated;
-      setAssignments(updatedList);
-      setEditIndex(null);
+      setAssignments((previous) => previous.map((item) => item._id === id ? updated : item));
+      setEditId(null);
     } else {
       const res = await createAssignment({
           assignmentName: entry.assignmentName,
@@ -51,7 +49,7 @@ const AssignmentsPage = () => {
       const newAssignment = await res.json();
       setAssignments(prev => [...prev, newAssignment]);
     }
-    toast.success(editIndex !== null ? "Assignment updated." : "Assignment added.");
+    toast.success(editId !== null ? "Assignment updated." : "Assignment added.");
     return true;
     } catch {
       toast.error("Assignment could not be saved. Try again.");
@@ -59,12 +57,12 @@ const AssignmentsPage = () => {
     }
   };
 
-  const handleDelete = async (index) => {
-    const id = assignments[index]._id;
+  const handleDelete = async (id) => {
     try {
       const res = await deleteAssignment(id);
       if (!res.ok) throw new Error("Delete failed");
-      setAssignments(prev => prev.filter((_, i) => i !== index));
+      setAssignments(prev => prev.filter((item) => item._id !== id));
+      if (editId === id) setEditId(null);
       toast.success("Assignment deleted.");
       return true;
     } catch {
@@ -73,14 +71,14 @@ const AssignmentsPage = () => {
     }
   };
 
-  const handleEdit = (index) => setEditIndex(index);
+  const handleEdit = (id) => setEditId(id);
 
   return (
     <div className="min-h-screen px-4 pb-10 pt-28 sm:px-6 bg-gray-950 text-white">
       <PageHeader title="Your Assignments" />
       <AssignmentForm
         onAdd={addAssignment}
-        editData={editIndex !== null ? assignments[editIndex] : null}
+        editData={assignments.find((item) => item._id === editId) || null}
       />
       <AssignmentsTable
         data={assignments}

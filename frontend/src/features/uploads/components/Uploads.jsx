@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { CloudUpload as FiUploadCloud, FileText as FiFileText, File as FiFile } from "lucide-react";
 import { toast } from "react-toastify";
+import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 
 const UploadComponent = () => {
   const { user } = useUser();
@@ -45,8 +46,6 @@ const UploadComponent = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this file?")) return;
-
     try {
       const res = await deleteUpload(id);
       if (!res.ok) throw new Error("Delete failed");
@@ -135,12 +134,7 @@ const UploadComponent = () => {
                 Preview
               </a>
 
-              <button
-                onClick={() => handleDelete(file._id)}
-                className="px-2 py-1 bg-red-600 hover:bg-red-700 rounded text-white text-sm font-medium transition"
-              >
-                Delete
-              </button>
+              <DeleteAction name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} />
             </div>
           </div>
         ))}

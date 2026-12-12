@@ -1,5 +1,6 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
+import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { deleteQuizReminder } from "../../../services/quiz.service.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { toast } from "react-toastify";
@@ -57,12 +58,7 @@ const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
           >
             Edit
           </Button>
-          <Button variant="danger"
-            onClick={() => handleDelete(row.original._id)}
-
-          >
-            Delete
-          </Button>
+          <DeleteAction name={row.original.quizName} actionLabel="Delete quiz reminder" onDelete={() => handleDelete(row.original._id)} />
         </div>
       ),
     },
@@ -71,6 +67,7 @@ const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
   const table = useReactTable({
     data: data || [], // always array
     columns,
+    getRowId: (row) => row._id,
     getCoreRowModel: getCoreRowModel(),
   });
 

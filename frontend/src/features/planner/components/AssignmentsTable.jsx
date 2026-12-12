@@ -1,5 +1,6 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
+import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 
 //  Helper to convert 24h -> 12h
@@ -33,14 +34,14 @@ const AssignmentsTable = ({ data, onEdit, onDelete }) => {
       header: "Actions",
       cell: ({ row }) => (
         <div className="flex gap-2 justify-center">
-          <Button variant="secondary" onClick={() => onEdit(row.index)}>Edit</Button>
-          <Button variant="danger" onClick={() => onDelete(row.index)}>Delete</Button>
+          <Button variant="secondary" onClick={() => onEdit(row.original._id)}>Edit</Button>
+          <DeleteAction name={row.original.assignmentName} actionLabel="Delete assignment" onDelete={() => onDelete(row.original._id)} />
         </div>
       ),
     },
   ];
 
-  const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+  const table = useReactTable({ data, columns, getRowId: (row) => row._id, getCoreRowModel: getCoreRowModel() });
 
   return (
     <Card as="div" className="mt-6 overflow-x-auto">

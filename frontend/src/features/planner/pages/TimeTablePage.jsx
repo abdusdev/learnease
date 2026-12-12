@@ -10,7 +10,7 @@ import { toast } from "react-toastify";
 const TimeTablePage = () => {
   const { user } = useUser();
   const [subjects, setSubjects] = useState([]);
-  const [editIndex, setEditIndex] = useState(null);
+  const [editId, setEditId] = useState(null);
 
 
   //  Load only logged-in user's data
@@ -27,9 +27,9 @@ const TimeTablePage = () => {
   //  Add or Update
   const addSubject = async (entry) => {
     try {
-    if (editIndex !== null) {
+    if (editId !== null) {
       // UPDATE
-      const id = subjects[editIndex]._id;
+      const id = editId;
 
       const res = await updateTimetableEntry(id, {
           subject: entry.subject,
@@ -41,11 +41,9 @@ const TimeTablePage = () => {
       if (!res.ok) throw new Error("Save failed");
       const updatedRecord = await res.json();
 
-      const updatedList = [...subjects];
-      updatedList[editIndex] = updatedRecord;
-      setSubjects(updatedList);
+      setSubjects((previous) => previous.map((item) => item._id === id ? updatedRecord : item));
 
-      setEditIndex(null);
+      setEditId(null);
     } else {
       // ADD NEW
       const res = await addTimetableEntry({
@@ -59,7 +57,7 @@ const TimeTablePage = () => {
       const newRecord = await res.json();
       setSubjects(prev => [...prev, newRecord]);
     }
-    toast.success(editIndex !== null ? "Study slot updated." : "Study slot added.");
+    toast.success(editId !== null ? "Study slot updated." : "Study slot added.");
     return true;
     } catch {
       toast.error("Study slot could not be saved. Try again.");
@@ -69,13 +67,13 @@ const TimeTablePage = () => {
 
 
   //  Delete
-  const handleDelete = async (index) => {
-    const id = subjects[index]._id;
+  const handleDelete = async (id) => {
 
     try {
       const res = await deleteTimetableEntry(id);
       if (!res.ok) throw new Error("Delete failed");
-      setSubjects(prev => prev.filter((_, i) => i !== index));
+      setSubjects(prev => prev.filter((item) => item._id !== id));
+      if (editId === id) setEditId(null);
       toast.success("Study slot deleted.");
       return true;
     } catch {
@@ -85,7 +83,7 @@ const TimeTablePage = () => {
   };
 
 
-  const handleEdit = (index) => setEditIndex(index);
+  const handleEdit = (id) => setEditId(id);
 
 
   return (
@@ -94,7 +92,7 @@ const TimeTablePage = () => {
 
       <SubjectForm
         onAdd={addSubject}
-        editData={editIndex !== null ? subjects[editIndex] : null}
+        editData={subjects.find((item) => item._id === editId) || null}
       />
 
       <TimeTable
