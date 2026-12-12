@@ -4,6 +4,7 @@ import { quizzes } from "../data/quizzes.js";
 
 export const lessonPlayerPath = (courseId, lectureId) => `/learn/${encodeURIComponent(courseId)}/${encodeURIComponent(lectureId)}`;
 export const courseQuizPath = (courseId) => `/quiz/${encodeURIComponent(courseId)}`;
+export const certificatePath = (courseId) => `/certificate/${encodeURIComponent(courseId)}`;
 export const hasCourseQuiz = (courseId) => Object.hasOwn(quizzes, courseId);
 
 export function continueCoursePath(course, record) {

@@ -6,9 +6,10 @@ import Badge from "../../../components/ui/Badge.jsx";
 import { courseLessons, youtubeLessonUrl } from "../lib/courseOverview.js";
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
+import { certificateStatus } from "../../../lib/learningStore.js";
 import useLearning from "../../../hooks/useLearning.js";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
-import { continueCoursePath, courseQuizPath, hasCourseQuiz, lessonPlayerPath } from "../../../lib/learningNavigation.js";
+import { certificatePath, continueCoursePath, courseQuizPath, hasCourseQuiz, lessonPlayerPath } from "../../../lib/learningNavigation.js";
 
 export default function SideCard({ data }) {
   const thumbnail = data.courseThumbnail || data.img;
@@ -18,6 +19,7 @@ export default function SideCard({ data }) {
   const learning = useLearning();
   const record = learning.state[data.id];
   const quizAvailable = hasCourseQuiz(data.id);
+  const { eligible } = certificateStatus(data, record);
   const continuePath = continueCoursePath(data, record);
   const quizIsNext = continuePath === courseQuizPath(data.id);
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
@@ -44,7 +46,7 @@ export default function SideCard({ data }) {
       {!learning.isLoaded ? <Button disabled className="w-full">Checking enrolment…</Button>
         : !lessons.length ? <Button disabled className="w-full">No lessons available</Button>
           : !learning.userId ? <Button to={signInUrl} className="w-full">Sign in to enrol</Button>
-          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p><Button to={continuePath} state={location.state} className="w-full">{quizIsNext ? "Take the quiz" : "Continue learning"}</Button>{quizIsNext && <Button to={lessonPlayerPath(data.id, reviewLesson.lectureId)} variant="secondary" className="w-full">Review lessons</Button>}{quizAvailable && !quizIsNext && <Button to={courseQuizPath(data.id)} variant="secondary" className="w-full">Take the quiz</Button>}</>
+          : record ? <><p role="status" className="text-sm text-muted">You’re enrolled in this course.</p>{eligible && <Button to={certificatePath(data.id)} className="w-full">View certificate</Button>}<Button to={continuePath} state={location.state} variant={eligible ? "secondary" : "primary"} className="w-full">{quizIsNext ? "Take the quiz" : "Continue learning"}</Button>{quizIsNext && <Button to={lessonPlayerPath(data.id, reviewLesson.lectureId)} variant="secondary" className="w-full">Review lessons</Button>}{quizAvailable && !quizIsNext && <Button to={courseQuizPath(data.id)} variant="secondary" className="w-full">Take the quiz</Button>}</>
             : <Button onClick={handleEnrol} className="w-full" disabled={Boolean(learning.error)}>Enrol in course</Button>}
       {!lessons.length && <p className="text-sm text-muted">Enrolment opens when this course has lessons.</p>}
       {learning.warning && <p role="status" className="text-sm text-amber-200">{learning.warning}</p>}
