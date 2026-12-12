@@ -34,6 +34,7 @@ export default function SideCard({ data }) {
   return <Card className="text-white">
     {thumbnail && failedImage !== thumbnail ? <img src={thumbnail} alt={`${data.courseTitle} course`} onError={() => setFailedImage(thumbnail)} className="h-44 w-full rounded-control object-cover" /> : <div role="img" aria-label="Course image unavailable" className="flex h-44 items-center justify-center rounded-control bg-slate-800"><BookOpen size={40} aria-hidden="true" /></div>}
     <div className="mt-6 space-y-4">
+      {location.state?.learningNotice === "enrol-required" && !record && <p role="status" className="rounded-control border border-blue-300 p-3 text-sm text-blue-100">Enrol in this course to open its lessons.</p>}
       <Badge icon={BookOpen}>Free course</Badge>
       {!learning.isLoaded ? <Button disabled className="w-full">Checking enrolment…</Button>
         : !lessons.length ? <Button disabled className="w-full">No lessons available</Button>

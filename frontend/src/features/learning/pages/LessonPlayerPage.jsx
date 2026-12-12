@@ -1,0 +1,37 @@
+import { Navigate, useLocation, useParams } from "react-router-dom";
+import { useCourse } from "../../../hooks/useCourses.js";
+import useLearning from "../../../hooks/useLearning.js";
+import { courseLessons, formatDuration, lessonSeconds } from "../../courses/lib/courseOverview.js";
+import Breadcrumbs from "../../../components/layout/Breadcrumbs.jsx";
+import PageHeader from "../../../components/ui/PageHeader.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import Skeleton from "../../../components/ui/Skeleton.jsx";
+import ErrorState from "../../../components/ui/ErrorState.jsx";
+import EmptyState from "../../../components/ui/EmptyState.jsx";
+import LessonVideo from "../components/LessonVideo.jsx";
+
+export default function LessonPlayerPage() {
+  const { courseId, lectureId } = useParams();
+  const location = useLocation();
+  const { course, loading, error, retry } = useCourse(courseId);
+  const learning = useLearning();
+  const coursePath = `/course-page/${encodeURIComponent(courseId)}`;
+  const layout = "mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6";
+
+  if (loading || !learning.isLoaded) return <main className={layout}><p role="status">Loading lesson…</p><Skeleton className="mt-4 aspect-video w-full" /></main>;
+  if (!course) return <main className={layout}><PageHeader title="Course unavailable" /><ErrorState message={error || "This course could not be found. Choose another course or retry."} onRetry={retry} /><Button to="/my-learning" variant="secondary">Back to My Learning</Button></main>;
+  if (learning.error) return <main className={layout}><PageHeader title="Learning data unavailable" /><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to={coursePath} variant="secondary">Back to course</Button></main>;
+  if (!learning.state[courseId]) return <Navigate to={coursePath} state={{ ...location.state, learningNotice: "enrol-required" }} replace />;
+  const lessons = courseLessons(course);
+  const index = lessons.findIndex((lesson) => lesson.lectureId === lectureId);
+  const lesson = lessons[index];
+  if (!lesson) return <main className={layout}><EmptyState title={lessons.length ? "Lesson not found" : "No lessons available"} description="Choose a lesson from this course's chapter list." action={<Button to={`${coursePath}#course-chapters`}>Back to course chapters</Button>} /></main>;
+
+  return <main className={layout}>
+    <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: lesson.lectureTitle }]} />
+    <PageHeader title={lesson.lectureTitle} description={`${course.courseTitle} · Lesson ${index + 1} of ${lessons.length} · ${formatDuration(lessonSeconds(lesson))}`} />
+    {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
+    <LessonVideo key={`${courseId}:${lectureId}`} lesson={lesson} courseTitle={course.courseTitle} />
+    <div className="mt-6 flex flex-wrap gap-3"><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
+  </main>;
+}

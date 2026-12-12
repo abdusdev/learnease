@@ -25,6 +25,7 @@ import Footer from '../components/layout/Footer.jsx';
 import Courselist from '../features/courses/components/CourseList.jsx';
 const CoursePage = lazy(() => import('../features/courses/pages/CoursePage.jsx'));
 const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningPage.jsx'));
+const LessonPlayerPage = lazy(() => import('../features/learning/pages/LessonPlayerPage.jsx'));
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
 
         {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
         <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
         <Route path="/timetable" element={<ProtectedRoute><TimeTablePage /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
         <Route path="/assignments" element={<ProtectedRoute><AssignmentsPage /></ProtectedRoute>} />
