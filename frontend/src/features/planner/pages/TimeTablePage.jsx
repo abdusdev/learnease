@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import SubjectForm from "../components/SubjectForm.jsx";
 import TimeTable from "../components/TimeTable.jsx";
 import { useUser } from "@clerk/clerk-react";
+import { toast } from "react-toastify";
 
 
 const TimeTablePage = () => {
@@ -25,6 +26,7 @@ const TimeTablePage = () => {
 
   //  Add or Update
   const addSubject = async (entry) => {
+    try {
     if (editIndex !== null) {
       // UPDATE
       const id = subjects[editIndex]._id;
@@ -36,6 +38,7 @@ const TimeTablePage = () => {
           userId: user.id,
         });
 
+      if (!res.ok) throw new Error("Save failed");
       const updatedRecord = await res.json();
 
       const updatedList = [...subjects];
@@ -52,8 +55,15 @@ const TimeTablePage = () => {
           userId: user.id,
         });
 
+      if (!res.ok) throw new Error("Save failed");
       const newRecord = await res.json();
       setSubjects(prev => [...prev, newRecord]);
+    }
+    toast.success(editIndex !== null ? "Study slot updated." : "Study slot added.");
+    return true;
+    } catch {
+      toast.error("Study slot could not be saved. Try again.");
+      return false;
     }
   };
 
@@ -62,9 +72,16 @@ const TimeTablePage = () => {
   const handleDelete = async (index) => {
     const id = subjects[index]._id;
 
-    await deleteTimetableEntry(id);
-
-    setSubjects(prev => prev.filter((_, i) => i !== index));
+    try {
+      const res = await deleteTimetableEntry(id);
+      if (!res.ok) throw new Error("Delete failed");
+      setSubjects(prev => prev.filter((_, i) => i !== index));
+      toast.success("Study slot deleted.");
+      return true;
+    } catch {
+      toast.error("Study slot could not be deleted. Try again.");
+      return false;
+    }
   };
 
 

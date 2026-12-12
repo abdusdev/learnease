@@ -2,6 +2,7 @@ import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
 import { deleteQuizReminder } from "../../../services/quiz.service.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { toast } from "react-toastify";
 
 //  Helper to convert 24h -> 12h
 const formatTime12h = (time24) => {
@@ -22,10 +23,15 @@ const formatDateReadable = (dateStr) => {
 const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
   const handleDelete = async (id) => {
     try {
-      await deleteQuizReminder(id);
+      const res = await deleteQuizReminder(id);
+      if (!res.ok) throw new Error("Delete failed");
       onDeleteSuccess(id);
+      toast.success("Quiz reminder deleted.");
+      return true;
     } catch (err) {
       console.error("Error deleting quiz:", err);
+      toast.error("Quiz reminder could not be deleted. Try again.");
+      return false;
     }
   };
 

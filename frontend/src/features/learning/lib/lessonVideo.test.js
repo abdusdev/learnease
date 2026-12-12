@@ -12,7 +12,7 @@ test("YouTube watch and short links become non-autoplay embeds", () => {
 });
 
 test("missing, malformed and unsafe links use an encoded YouTube search without an embed", () => {
-  for (const lectureUrl of [undefined, "not-a-url", "javascript:alert(1)", "https://youtube.com.evil.test/watch?v=abcDEF_12-3", "https://www.youtube.com/watch?v=missing"]) {
+  for (const lectureUrl of [undefined, "not-a-url", "javascript:void(0)", "https://youtube.com.evil.test/watch?v=abcDEF_12-3", "https://www.youtube.com/watch?v=missing"]) {
     const video = lessonVideo({ lectureUrl, lectureTitle: "Input & output" }, "C++");
     assert.equal(video.embed, null);
     assert.equal(video.isSearch, true);

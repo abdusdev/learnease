@@ -2,6 +2,7 @@ import { getTodayAttendance, markAttendance as saveAttendance } from "../../../s
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import AttendanceSummary from "../components/AttendanceSummary.jsx";
+import { toast } from "react-toastify";
 
 
 const Attendance = () => {
@@ -20,8 +21,9 @@ const Attendance = () => {
   }, [user]);
 
   const markAttendance = async (classId, status) => {
+    try {
     const res = await saveAttendance({ userId: user.id, classId, status });
-
+    if (!res.ok) throw new Error("Save failed");
     const updated = await res.json();
 
     setTodayClasses(prev =>
@@ -29,6 +31,10 @@ const Attendance = () => {
         cls._id === updated.classId ? { ...cls, attendanceStatus: status } : cls
       )
     );
+    toast.success("Attendance saved.");
+    } catch {
+      toast.error("Attendance could not be saved. Try again.");
+    }
   };
 
   if (todayClasses.length === 0)

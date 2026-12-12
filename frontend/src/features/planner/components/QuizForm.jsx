@@ -1,5 +1,6 @@
 import { updateQuizReminder, addQuizReminder } from "../../../services/quiz.service.js";
 import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 
 const QuizForm = ({ userId, editData, onSuccess }) => {
   const [quizName, setQuizName] = useState("");
@@ -27,13 +28,16 @@ const QuizForm = ({ userId, editData, onSuccess }) => {
         res = await addQuizReminder({ quizName, quizDate, quizTime, userId });
       }
 
+      if (!res.ok) throw new Error("Save failed");
       const data = await res.json();
       onSuccess(data);
       setQuizName("");
       setQuizDate("");
       setQuizTime("");
+      toast.success(editData ? "Quiz reminder updated." : "Quiz reminder added.");
     } catch (err) {
       console.error("Error submitting quiz:", err);
+      toast.error("Quiz reminder could not be saved. Try again.");
     }
   };
 

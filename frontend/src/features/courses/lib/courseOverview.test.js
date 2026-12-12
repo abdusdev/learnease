@@ -15,5 +15,5 @@ test("course summaries use source seconds, handle missing durations and support 
 
 test("lesson links accept real YouTube ids and reject placeholders and unsafe destinations", () => {
   assert.equal(youtubeLessonUrl("https://youtu.be/23HFxAPyJ9U?t=5"), "https://www.youtube.com/watch?v=23HFxAPyJ9U");
-  for (const value of ["javascript:alert(1)", "https://example.com/watch?v=23HFxAPyJ9U", "https://youtu.be/samplelink", null]) assert.equal(youtubeLessonUrl(value), null);
+  for (const value of ["javascript:void(0)", "https://example.com/watch?v=23HFxAPyJ9U", "https://youtu.be/samplelink", null]) assert.equal(youtubeLessonUrl(value), null);
 });

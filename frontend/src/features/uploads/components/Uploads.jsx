@@ -2,6 +2,7 @@ import { getUploads, uploadFile, deleteUpload } from "../../../services/upload.s
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { CloudUpload as FiUploadCloud, FileText as FiFileText, File as FiFile } from "lucide-react";
+import { toast } from "react-toastify";
 
 const UploadComponent = () => {
   const { user } = useUser();
@@ -30,12 +31,14 @@ const UploadComponent = () => {
 
     try {
       const res = await uploadFile(formData);
+      if (!res.ok) throw new Error("Upload failed");
       const newFile = await res.json();
       setFiles((prev) => [newFile, ...prev]);
       setSelectedFile(null);
+      toast.success("File uploaded.");
     } catch (err) {
       console.log(err);
-      alert("Upload failed");
+      toast.error("File could not be uploaded. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -45,11 +48,15 @@ const UploadComponent = () => {
     if (!window.confirm("Are you sure you want to delete this file?")) return;
 
     try {
-      await deleteUpload(id);
+      const res = await deleteUpload(id);
+      if (!res.ok) throw new Error("Delete failed");
       setFiles((prev) => prev.filter((f) => f._id !== id));
+      toast.success("File deleted.");
+      return true;
     } catch (err) {
       console.log(err);
-      alert("Delete failed");
+      toast.error("File could not be deleted. Try again.");
+      return false;
     }
   };
 
