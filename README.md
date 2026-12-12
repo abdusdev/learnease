@@ -84,3 +84,7 @@ npm run preview
 ```
 
 `build` writes the production frontend to `frontend/dist/`. `preview` serves that build locally. Production hosting must route frontend URLs (including nested Clerk verification URLs) back to `index.html`. The backend runs separately with `npm start` and needs its own environment variables.
+
+## HCI report and usability study
+
+Use the [principles map](docs/hci-principles-map.md), [accessibility evidence](docs/accessibility-review.md) and [before/after screenshot checklist](docs/screenshots-checklist.md) for the report. The [five-user usability kit](docs/usability-testing/README.md) includes tasks, observations, SUS scoring, blank severity/fix/retest results and a ready-to-print HTML/PDF packet. The human study has not been conducted; automated captures are labelled test fixtures.
