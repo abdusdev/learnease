@@ -42,6 +42,7 @@ const QuizzesPage = () => {
 
   const handleDeleteSuccess = (id) => {
     setQuizzes((prev) => prev.filter((q) => q._id !== id));
+    if (editData?._id === id) setEditData(null);
   };
 
   return (

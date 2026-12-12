@@ -1,5 +1,6 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
+import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import {
   flexRender,
   getCoreRowModel,
@@ -29,17 +30,12 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
       cell: ({ row }) => (
         <div className="flex gap-2 justify-center">
           <Button variant="secondary"
-            onClick={() => onEdit(row.index)}
+            onClick={() => onEdit(row.original._id)}
 
           >
             Edit
           </Button>
-          <Button variant="danger"
-            onClick={() => onDelete(row.index)}
-
-          >
-            Delete
-          </Button>
+          <DeleteAction name={row.original.subject} actionLabel="Delete study slot" onDelete={() => onDelete(row.original._id)} />
         </div>
       ),
     },
@@ -48,6 +44,7 @@ const TimeTable = ({ data, onDelete, onEdit }) => {
   const table = useReactTable({
     data,
     columns,
+    getRowId: (row) => row._id,
     getCoreRowModel: getCoreRowModel(),
   });
 
