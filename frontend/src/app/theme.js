@@ -1,4 +1,4 @@
-import { createTheme, AppShell, Button, Paper, TextInput, Textarea, NativeSelect, Modal, Drawer, Table, NavLink, ActionIcon, defaultVariantColorsResolver } from '@mantine/core';
+import { createTheme, Anchor, AppShell, Button, Paper, TextInput, Textarea, NativeSelect, Modal, Drawer, Table, NavLink, ActionIcon, defaultVariantColorsResolver } from '@mantine/core';
 
 export const tokens = {
   canvas: '#F8FAFC', surface: '#FFFFFF', ink: '#111827', muted: '#4B5563', border: '#E5E7EB', accent: '#0F766E', accentHover: '#115E59', accentSoft: '#F0FDFA', danger: '#B91C1C', warning: '#92400E',
@@ -16,6 +16,7 @@ export const theme = createTheme({
   spacing: tokens.spacing, radius: tokens.radius, defaultRadius: 'sm', respectReducedMotion: true,
   variantColorResolver(input) { const result = defaultVariantColorsResolver(input); return input.variant === 'filled' && (!input.color || input.color === 'brand') ? { ...result, background: tokens.accent, hover: tokens.accentHover, color: tokens.surface } : result; },
   components: {
+    Anchor: Anchor.extend({ styles: { root: { minHeight: 44, minWidth: 44, maxWidth: '100%', display: 'inline-flex', alignItems: 'center', overflowWrap: 'anywhere' } } }),
     AppShell: AppShell.extend({ styles: { header: { background: tokens.surface }, navbar: { background: tokens.surface }, main: { background: tokens.canvas } } }),
     Button: Button.extend({ defaultProps: { size: 'md' }, styles: { root: { minHeight: 44, minWidth: 44, fontWeight: 600 }, label: { whiteSpace: 'normal', textAlign: 'center' } } }),
     ActionIcon: ActionIcon.extend({ defaultProps: { size: 44, variant: 'subtle' }, styles: { root: { minWidth: 44, minHeight: 44 } } }),

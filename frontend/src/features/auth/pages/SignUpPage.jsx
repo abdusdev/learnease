@@ -1,31 +1,10 @@
-import React from 'react';
 import { ClerkLoaded, ClerkLoading, SignUp } from '@clerk/clerk-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Box, Grid, Stack, Text } from '@mantine/core';
+import { useSearchParams } from 'react-router-dom';
+import Page from '../../../components/ui/Page.jsx';
+import Skeleton from '../../../components/ui/Skeleton.jsx';
 import { getSafeReturnTo } from '../../../lib/authRedirect.js';
-
-const SignUpPage = () => {
-  const [searchParams] = useSearchParams();
-  const returnTo = getSafeReturnTo(searchParams.get('redirect_url'));
-
-  return (
-    <main id="main-content" tabIndex={-1} className="flex flex-col gap-4 justify-center items-center min-h-screen bg-canvas px-4 pb-12 pt-24">
-      <ClerkLoading>
-        <p role="status" className="text-ink">Loading sign-up…</p>
-      </ClerkLoading>
-      <ClerkLoaded><div className="w-full max-w-sm [&_.cl-rootBox]:w-full [&_.cl-cardBox]:w-full">
-      <SignUp
-        path="/signup"      //  tells Clerk this is your local route
-        routing="path"      //  ensures local React routing is used
-        signInUrl={`/signin?redirect_url=${encodeURIComponent(returnTo)}`}
-        forceRedirectUrl={returnTo}
-        signInForceRedirectUrl={returnTo}
-      />
-      </div></ClerkLoaded>
-      <Link to="/" className="inline-flex min-h-11 items-center rounded px-3 text-ink underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-        Back to home
-      </Link>
-    </main>
-  );
-};
-
-export default SignUpPage;
+export default function SignUpPage() {
+  const [params] = useSearchParams(); const returnTo = getSafeReturnTo(params.get('redirect_url'));
+  return <Page size="md"><Grid gutter="xl" align="center" py="lg"><Grid.Col span={{ base: 12, md: 5 }}><Stack gap="md"><Text fw={650} fz="1.5rem">Make room for learning.</Text><Text c="dimmed">Create an account to enrol, save your place and build a study routine.</Text><Text size="sm" c="dimmed">Your learning progress stays in this browser for your account.</Text></Stack></Grid.Col><Grid.Col span={{ base: 12, md: 7 }}><ClerkLoading><Text role="status">Loading sign-up…</Text><Skeleton h={260} mt="md" /></ClerkLoading><ClerkLoaded><Box maw={420} mx="auto" className="auth-widget"><SignUp path="/signup" routing="path" signInUrl={`/signin?redirect_url=${encodeURIComponent(returnTo)}`} forceRedirectUrl={returnTo} signInForceRedirectUrl={returnTo} /></Box></ClerkLoaded></Grid.Col></Grid></Page>;
+}

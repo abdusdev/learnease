@@ -1,68 +1,35 @@
 import { useRef, useState } from 'react';
+import { Box, Divider, Group, Image, Menu, Paper, SimpleGrid, Stack, Stepper, Text, Title } from '@mantine/core';
+import { MoreHorizontal, Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react';
 import FormField from '../../../components/ui/FormField.jsx';
 import Button from '../../../components/ui/Button.jsx';
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx';
 import SyllabusList from '../../courses/components/SyllabusList.jsx';
 import useUnsavedChanges from '../../../hooks/useUnsavedChanges.js';
 import { draftToCourse, moveLesson, newCourseDraft, newLesson, validateCourseDraft } from '../lib/courseDraft.js';
-
-export default function CourseForm({ user, onPublish }) {
-  const [draft, setDraft] = useState(newCourseDraft);
-  const [errors, setErrors] = useState({});
-  const [attempted, setAttempted] = useState(false);
-  const [preview, setPreview] = useState(null);
-  const [imageFailed, setImageFailed] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [removeIndex, setRemoveIndex] = useState(null);
-  const pending = useRef(false);
-  const formRef = useRef(null);
-  const previewRef = useRef(null);
-  const dirty = Boolean(draft.title || draft.description || draft.image || draft.lessons.some(lesson => lesson.chapter || lesson.title || lesson.url || lesson.minutes));
+export default function CourseForm({ user, onPublish, onPublished }) {
+  const [draft, setDraft] = useState(newCourseDraft), [step, setStep] = useState(0), [errors, setErrors] = useState({}), [attempted, setAttempted] = useState(false), [preview, setPreview] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), [removeIndex, setRemoveIndex] = useState(null), [imageFailed, setImageFailed] = useState(false);
+  const pending = useRef(false), form = useRef(null), heading = useRef(null);
+  const dirty = Boolean(draft.title || draft.description || draft.image || draft.category !== 'Programming' || draft.level !== 'Beginner' || draft.lessons.some(lesson => lesson.chapter || lesson.title || lesson.url || lesson.minutes));
   const leave = useUnsavedChanges(dirty && !busy);
-  function update(next) { setDraft(next); setPreview(null); if (attempted) setErrors(validateCourseDraft(next)); }
-  function change(field, value) { update({ ...draft, [field]: value }); }
-  function changeLesson(index, field, value) { change('lessons', draft.lessons.map((lesson, i) => i === index ? { ...lesson, [field]: value } : lesson)); }
-  function showPreview(event) {
-    event.preventDefault();
-    const next = validateCourseDraft(draft); setErrors(next); setAttempted(true);
-    if (Object.keys(next).length) { requestAnimationFrame(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus()); return; }
-    setImageFailed(false); setPreview(draftToCourse(draft, user));
-    requestAnimationFrame(() => previewRef.current?.focus());
+  function update(next) { setDraft(next); if (attempted) setErrors(validateCourseDraft(next)); }
+  function change(name, value) { update({ ...draft, [name]: value }); }
+  function changeLesson(index, name, value) { change('lessons', draft.lessons.map((lesson, i) => i === index ? { ...lesson, [name]: value } : lesson)); }
+  function next(event) {
+    event.preventDefault(); const all = validateCourseDraft(draft); const found = step === 0 ? Object.fromEntries(Object.entries(all).filter(([key]) => ['title', 'description', 'category', 'level', 'image'].includes(key))) : all;
+    setErrors(found); setAttempted(true); if (Object.keys(found).length) { requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus()); return; }
+    if (step === 1) { setPreview(draftToCourse(draft, user)); setImageFailed(false); }
+    setStep(step + 1); setAttempted(false); requestAnimationFrame(() => heading.current?.focus());
   }
   async function publish() {
     if (pending.current || !preview || Object.keys(validateCourseDraft(draft)).length) return;
     pending.current = true; setBusy(true); setError('');
-    try { await onPublish(preview); setDraft(newCourseDraft()); setPreview(null); setAttempted(false); setErrors({}); }
+    try { await onPublish(preview); setDraft(newCourseDraft()); setPreview(null); setStep(0); setErrors({}); setAttempted(false); onPublished?.(); }
     catch { setError('Your course was not published. Check your connection and try again. Your entries are still here.'); }
     finally { pending.current = false; setBusy(false); }
   }
   const field = (name, label, props = {}) => <FormField label={label} value={draft[name]} onChange={event => change(name, event.target.value)} error={errors[name]} disabled={busy} {...props} />;
-  return <section aria-labelledby="course-form-title" className="mt-8">
-    <h2 id="course-form-title" className="mb-4 text-2xl font-bold">Create a course</h2>
-    {preview ? <section ref={previewRef} tabIndex={-1} aria-label="Course preview" className="space-y-4 rounded-panel border border-outline p-page">
-      <h3 className="text-xl font-bold">Preview: {preview.courseTitle}</h3>
-      {imageFailed ? <p role="status" className="text-muted">The image could not be loaded. Go back to editing to check its link.</p> : <img src={preview.img} alt={`${preview.courseTitle} course`} className="h-44 w-full rounded object-cover" onError={() => setImageFailed(true)} />}
-      <p className="text-muted">{preview.category} · {preview.level} · {preview.instructor}</p><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{preview.courseDescription}</p>
-      <SyllabusList course={preview} />
-      {error && <p role="alert" className="text-danger">{error}</p>}
-      <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={busy} onClick={() => { setPreview(null); requestAnimationFrame(() => formRef.current?.querySelector('input')?.focus()); }}>Back to editing</Button>{onPublish && <Button disabled={busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish course'}</Button>}</div>
-      {!onPublish && <p className="text-muted">This is a preview. Your course has not been published.</p>}
-    </section> : <form ref={formRef} onSubmit={showPreview} noValidate className="max-w-3xl space-y-5" aria-busy={busy}>
-      {field('title', 'Course title', { maxLength: 120, required: true })}
-      {field('description', 'Description', { as: 'textarea', rows: 4, maxLength: 3000, required: true })}
-      {field('category', 'Category', { maxLength: 60, required: true })}
-      {field('level', 'Level', { as: 'select', children: ['Beginner', 'Intermediate', 'Advanced'].map(level => <option key={level}>{level}</option>) })}
-      {field('image', 'Image link', { type: 'url', hint: 'Use a full https link to an image you have permission to use.', required: true })}
-      <h3 className="text-xl font-semibold">Lessons</h3><p className="text-muted">Lessons play in this order. Consecutive lessons with the same chapter name appear together.</p>
-      {errors.lessons && <p role="alert">{errors.lessons}</p>}
-      {draft.lessons.map((lesson, index) => <fieldset key={lesson.id} className="space-y-4 rounded-panel border border-outline p-4"><legend className="px-2 font-bold">Lesson {index + 1}</legend>
-        {[[ 'chapter', 'Chapter name', { hint: 'Use the same name for lessons that belong together.' } ], ['title', 'Lesson title', {}], ['url', 'YouTube link', { type: 'url', hint: 'Copy the video link from YouTube. Use a watch or youtu.be link.' }], ['minutes', 'Duration in minutes', { type: 'number', min: 0.01, max: 1440, step: 'any', hint: 'For 1 minute 30 seconds, enter 1.5.' }]].map(([name, label, props]) => <FormField key={name} label={label} value={lesson[name]} onChange={event => changeLesson(index, name, event.target.value)} error={errors[`${index}.${name}`]} required {...props} />)}
-        <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={index === 0} onClick={() => change('lessons', moveLesson(draft.lessons, index, -1))} aria-label={`Move lesson ${index + 1} up`}>Move up</Button><Button variant="secondary" disabled={index === draft.lessons.length - 1} onClick={() => change('lessons', moveLesson(draft.lessons, index, 1))} aria-label={`Move lesson ${index + 1} down`}>Move down</Button><Button variant="danger" onClick={() => setRemoveIndex(index)} aria-label={`Remove lesson ${index + 1}`}>Remove</Button></div>
-      </fieldset>)}
-      <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={draft.lessons.length >= 50} onClick={() => change('lessons', [...draft.lessons, newLesson()])}>Add lesson</Button><Button type="submit">Preview course</Button></div>
-    </form>}
-    <ConfirmDialog open={removeIndex !== null} title="Remove lesson?" description="This removes this lesson from your draft." confirmLabel="Remove lesson" cancelLabel="Keep lesson" confirmVariant="danger" onCancel={() => setRemoveIndex(null)} onConfirm={() => { change('lessons', draft.lessons.filter((_, i) => i !== removeIndex)); setRemoveIndex(null); }} />
-    <ConfirmDialog open={leave.blocked} title="Leave your course draft?" description="Your unsaved entries will be lost." confirmLabel="Leave draft" cancelLabel="Keep editing" onCancel={leave.stay} onConfirm={leave.leave} />
-  </section>;
+  return <Stack gap="xl"><Stepper active={step} size="sm" allowNextStepsSelect={false} aria-label="Course creation steps"><Stepper.Step label="Details" component="div" allowStepClick={false} /><Stepper.Step label="Lessons" component="div" allowStepClick={false} /><Stepper.Step label="Preview" component="div" allowStepClick={false} /></Stepper><Paper><Title ref={heading} tabIndex={-1} order={2} mb="lg">{['Course details', 'Build your lesson plan', 'Review before publishing'][step]}</Title>
+    {step < 2 ? <Stack component="form" ref={form} noValidate onSubmit={next} gap="lg">{step === 0 ? <>{field('title', 'Course title', { maxLength: 120, required: true })}{field('description', 'Description', { as: 'textarea', rows: 4, maxLength: 3000, required: true, hint: 'Explain what a learner will practise.' })}<SimpleGrid cols={{ base: 1, sm: 2 }}>{field('category', 'Category', { maxLength: 60, required: true })}{field('level', 'Level', { as: 'select', children: ['Beginner', 'Intermediate', 'Advanced'].map(level => <option key={level}>{level}</option>) })}</SimpleGrid>{field('image', 'Image link', { type: 'url', required: true, hint: 'Paste an image link starting with https://. Use an image you have permission to share.' })}</> : <><Text size="sm" c="dimmed">Lessons play in this order. Consecutive lessons with the same chapter name appear together.</Text>{errors.lessons && <Text role="alert" c="red.8">{errors.lessons}</Text>}{draft.lessons.map((lesson, index) => <Stack key={lesson.id} component="fieldset" gap="md" p={0} py="lg" style={{ minWidth: 0, border: 0, borderBottom: '1px solid var(--le-border)' }}><Text component="legend" fw={600}>Lesson {index + 1}</Text><Group justify="flex-end"><Menu position="bottom-end"><Menu.Target><Button variant="subtle" aria-label={`Lesson ${index + 1} options`} leftSection={<MoreHorizontal size={18} aria-hidden="true" />}>Options</Button></Menu.Target><Menu.Dropdown><Menu.Item leftSection={<ArrowUp size={16} aria-hidden="true" />} disabled={index === 0} onClick={() => change('lessons', moveLesson(draft.lessons, index, -1))} style={{ minHeight: 44 }}>Move up</Menu.Item><Menu.Item leftSection={<ArrowDown size={16} aria-hidden="true" />} disabled={index === draft.lessons.length - 1} onClick={() => change('lessons', moveLesson(draft.lessons, index, 1))} style={{ minHeight: 44 }}>Move down</Menu.Item><Menu.Item color="red.8" leftSection={<Trash2 size={16} aria-hidden="true" />} onClick={() => setRemoveIndex(index)} style={{ minHeight: 44 }}>Remove lesson</Menu.Item></Menu.Dropdown></Menu></Group><SimpleGrid cols={{ base: 1, sm: 2 }}><FormField label="Chapter name" value={lesson.chapter} onChange={event => changeLesson(index, 'chapter', event.target.value)} error={errors[`${index}.chapter`]} hint="Use the same name for lessons that belong together." required maxLength={120} /><FormField label="Lesson title" value={lesson.title} onChange={event => changeLesson(index, 'title', event.target.value)} error={errors[`${index}.title`]} required maxLength={120} /></SimpleGrid><FormField label="YouTube link" type="url" value={lesson.url} onChange={event => changeLesson(index, 'url', event.target.value)} error={errors[`${index}.url`]} hint="Copy the video’s watch or youtu.be link." required /><FormField label="Duration in minutes" type="number" min={0.01} max={1440} step="any" value={lesson.minutes} onChange={event => changeLesson(index, 'minutes', event.target.value)} error={errors[`${index}.minutes`]} hint="For 1 minute 30 seconds, enter 1.5." required maw={320} /></Stack>)}<div><Button variant="secondary" disabled={draft.lessons.length >= 50} leftSection={<Plus size={18} aria-hidden="true" />} onClick={() => change('lessons', [...draft.lessons, newLesson()])}>Add lesson</Button></div></>}<Divider /><Group justify="space-between">{step > 0 ? <Button variant="secondary" onClick={() => { setStep(step - 1); setErrors({}); }}>Back</Button> : <span />}<Button type="submit">{step === 0 ? 'Continue to lessons' : 'Preview course'}</Button></Group></Stack> : <Stack gap="lg">{preview && <><Group align="flex-start" wrap="nowrap">{!imageFailed && <Image src={preview.img} alt={`${preview.courseTitle} course`} w={64} h={64} radius="sm" onError={() => setImageFailed(true)} />}<Box style={{ minWidth: 0 }}><Title order={3}>{preview.courseTitle}</Title><Text size="sm" c="dimmed">{preview.category} · {preview.level} · {draft.lessons.length} lessons</Text></Box></Group>{imageFailed && <Text role="status" size="sm">The image could not be loaded. Go back to check its link.</Text>}<Text style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{preview.courseDescription}</Text><SyllabusList course={preview} /></>}{error && <Text role="alert" c="red.8">{error}</Text>}<Divider /><Group justify="space-between"><Button variant="secondary" disabled={busy} onClick={() => setStep(1)}>Back to editing</Button><Button disabled={busy} onClick={publish}>{busy ? 'Publishing…' : 'Publish course'}</Button></Group></Stack>}
+    </Paper><ConfirmDialog open={removeIndex !== null} title="Remove lesson?" description="This removes the lesson from your draft." confirmLabel="Remove lesson" cancelLabel="Keep lesson" confirmVariant="danger" onCancel={() => setRemoveIndex(null)} onConfirm={() => { change('lessons', draft.lessons.filter((_, index) => index !== removeIndex)); setRemoveIndex(null); }} /><ConfirmDialog open={leave.blocked} title="Leave your course draft?" description="Your unsaved entries will be lost." confirmLabel="Leave draft" cancelLabel="Keep editing" onCancel={leave.stay} onConfirm={leave.leave} /></Stack>;
 }

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Box, Group, Paper, Stack, Text, Title } from "@mantine/core";
 import { toast } from "react-toastify";
 import { getRecommendations } from "../../../services/recommendation.service.js";
 import { getUserRecommendations, deleteUserRecommendation } from "../../../services/userRecommendation.service.js";
@@ -16,11 +17,8 @@ export default function Recommendations({ currentUserId, version }) {
   const { retry } = list;
   useEffect(() => { if (version) retry(); }, [version, retry]);
   const remove = async (id) => {
-    try { await deleteUserRecommendation(id, currentUserId); list.setData((previous) => previous.filter((item) => item.key !== `user-${id}`)); toast.success("Recommendation deleted."); return true; }
-    catch (error) { toast.error(requestError(error, "Recommendation could not be deleted. Try again.")); return false; }
+    try { await deleteUserRecommendation(id, currentUserId); list.setData((previous) => previous.filter((item) => item.key !== `user-${id}`)); toast.success("Study tip deleted."); return true; }
+    catch (error) { toast.error(requestError(error, "Your study tip could not be deleted. Try again.")); return false; }
   };
-  return <ListFeedback {...list} empty={!list.data.length} title="No recommendations yet" description="Add a study tip to share what helps you learn."><div className="mx-auto max-w-2xl space-y-4">{list.data.map((item) => <section key={item.key} className="flex min-w-0 flex-wrap items-start gap-4 rounded-panel bg-white p-5 text-slate-900 shadow">
-    <div className="min-w-0 flex-1"><h2 className="text-xl font-bold text-blue-800 [overflow-wrap:anywhere]">{item.subject}</h2><p className="mt-2 whitespace-pre-line text-slate-700 [overflow-wrap:anywhere]">{item.comment}</p></div>
-    {item.isDeletable && <DeleteAction name={item.subject} actionLabel="Delete recommendation" onDelete={() => remove(item._id)} />}
-  </section>)}</div></ListFeedback>;
+  return <ListFeedback {...list} empty={!list.data.length} title="No study tips yet" description="Share a tip about what helps you learn."><Paper py={0}><Stack gap={0}>{list.data.map(item => <Box component="article" key={item.key} py="lg" style={{ borderBottom: '1px solid var(--le-border)' }}><Group justify="space-between" align="flex-start" gap="md"><Stack gap="sm" style={{ minWidth: 0, flex: 1 }}><Title order={2} style={{ overflowWrap: 'anywhere' }}>{item.subject}</Title><Text c="dimmed" style={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{item.comment}</Text>{item.isDeletable && <Text size="xs" c="dimmed">Your tip</Text>}</Stack>{item.isDeletable && <DeleteAction name={item.subject} actionLabel="Delete study tip" onDelete={() => remove(item._id)} />}</Group></Box>)}</Stack></Paper></ListFeedback>;
 }

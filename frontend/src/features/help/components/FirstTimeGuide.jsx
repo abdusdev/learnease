@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Progress, Stack, Text } from '@mantine/core';
 import { useUser } from '@clerk/clerk-react';
 import { useLocation } from 'react-router-dom';
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx';
@@ -8,7 +9,7 @@ const shownThisVisit = new Set();
 const steps = [
   ['Find a course', 'Open Courses, choose a course and select Enrol. Sign in to save your learning.'],
   ['Learn and check your progress', 'Open My Learning to continue a lesson. Mark lessons complete, pass the course quiz and view your certificate. Some teacher courses do not have a quiz.'],
-  ['Plan your study time', 'Use My Planner for study slots, deadlines, notes and files. Activity shows your study days. You can turn on study reminders in Timetable.'],
+  ['Plan your study time', 'Use the Planner links in the sidebar for study slots, deadlines and files. Activity records your study days. On a phone, open Navigation to find these links.'],
 ];
 function Guide({ userId }) {
   const { pathname } = useLocation();
@@ -28,12 +29,7 @@ function Guide({ userId }) {
     try { localStorage.setItem(key, 'yes'); } catch { setNotice('Your browser could not save this choice. The guide may return on your next visit.'); }
     setOpen(true);
   }, [pathname, userId]);
-  return <ConfirmDialog open={open} title={`Quick guide · ${step + 1} of 3: ${steps[step][0]}`} description={steps[step][1]} cancelLabel="Skip guide" confirmLabel={step === 2 ? 'Done' : 'Next'} confirmVariant="primary" onCancel={() => setOpen(false)} onConfirm={() => step === 2 ? setOpen(false) : setStep(step + 1)}>
-    <p role="status" className="sr-only">Step {step + 1} of 3. {steps[step][0]}. {steps[step][1]}</p>
-    <p className="mb-4 text-muted">Reopen this guide from your account menu. About has more help.</p>
-    {notice && <p role="status" className="mb-4">{notice}</p>}
-    {step > 0 && <Button variant="secondary" className="mb-4" onClick={() => setStep(step - 1)}>Back</Button>}
-  </ConfirmDialog>;
+  return <ConfirmDialog open={open} title={`Quick guide · ${step + 1} of 3: ${steps[step][0]}`} description={steps[step][1]} cancelLabel="Skip guide" confirmLabel={step === 2 ? 'Done' : 'Next'} confirmVariant="primary" onCancel={() => setOpen(false)} onConfirm={() => step === 2 ? setOpen(false) : setStep(step + 1)}><Stack gap="md"><Progress value={(step + 1) / 3 * 100} aria-label={`Guide step ${step + 1} of 3`} /><Text role="status" className="sr-only">Step {step + 1} of 3. {steps[step][0]}. {steps[step][1]}</Text><Text size="sm" c="dimmed">Reopen Quick guide near the bottom of the sidebar. About has more help.</Text>{notice && <Text role="status" size="sm">{notice}</Text>}{step > 0 && <div><Button variant="secondary" onClick={() => setStep(step - 1)}>Back</Button></div>}</Stack></ConfirmDialog>;
 }
 export default function FirstTimeGuide() {
   const { user } = useUser();

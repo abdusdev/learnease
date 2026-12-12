@@ -1,29 +1,15 @@
-import { useUser } from "@clerk/clerk-react";
-import { Link, Navigate, useLocation } from "react-router-dom";
+import { useUser } from '@clerk/clerk-react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { Text } from '@mantine/core';
 import { userRole } from '../../lib/userRole.js';
-
-const ProtectedRoute = ({ children, role }) => {
-  const { isLoaded, isSignedIn, user } = useUser();
-  const location = useLocation();
-
-  if (!isLoaded) {
-    return (
-      <main id="main-content" tabIndex={-1} className="min-h-screen bg-canvas px-4 pb-12 pt-28 text-center text-ink" aria-busy="true">
-        <p role="status">Checking your sign-in…</p>
-        <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded px-3 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          Back to home
-        </Link>
-      </main>
-    );
-  }
-
-  if (!isSignedIn) {
-    const returnTo = `${location.pathname}${location.search}${location.hash}`;
-    return <Navigate to={`/signin?reason=signin-required&redirect_url=${encodeURIComponent(returnTo)}`} replace />;
-  }
-
-  if (role && userRole(user) !== role) return <main id="main-content" tabIndex={-1} className="min-h-screen px-4 pb-12 pt-28"><h1 className="text-page-title font-bold">Choose your role</h1><p className="my-4">Choose Teacher to use this workspace.</p><Link to="/role" className="inline-flex min-h-11 items-center rounded px-3 underline">Choose role</Link><Link to="/" className="inline-flex min-h-11 items-center rounded px-3 underline">Back to home</Link></main>;
+import Page from '../ui/Page.jsx';
+import PageHeader from '../ui/PageHeader.jsx';
+import Skeleton from '../ui/Skeleton.jsx';
+import Button from '../ui/Button.jsx';
+export default function ProtectedRoute({ children, role }) {
+  const { isLoaded, isSignedIn, user } = useUser(); const location = useLocation();
+  if (!isLoaded) return <Page><Text role="status">Checking your sign-in…</Text><Skeleton h={120} mt="lg" /></Page>;
+  if (!isSignedIn) return <Navigate to={`/signin?reason=signin-required&redirect_url=${encodeURIComponent(`${location.pathname}${location.search}${location.hash}`)}`} replace />;
+  if (role && userRole(user) !== role) return <Page size="sm"><PageHeader title="Choose your role" description="Choose Teacher to open the teaching workspace. You can keep using all learning tools." /><Button to="/role">Choose role</Button></Page>;
   return children;
-};
- 
-export default ProtectedRoute;
+}

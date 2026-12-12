@@ -1,14 +1,6 @@
-import { useLocation } from "react-router-dom";
-import PageHeader from "../components/ui/PageHeader.jsx";
-import Button from "../components/ui/Button.jsx";
-import Breadcrumbs from "../components/layout/Breadcrumbs.jsx";
-
-export default function NotFoundPage() {
-  const { pathname } = useLocation();
-  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-5xl px-4 pb-12 pt-28 sm:px-6">
-    <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Page not found" }]} />
-    <PageHeader title="Page not found" description="This address may have changed. Choose where you want to go next." />
-    <p className="mb-6 break-all text-muted">{pathname}</p>
-    <div className="flex flex-wrap gap-3"><Button to="/">Go to Home</Button><Button to="/courselist" variant="secondary">Browse courses</Button></div>
-  </main>;
-}
+import { Stack, Text } from '@mantine/core';
+import { MapPinOff } from 'lucide-react';
+import Page from '../components/ui/Page.jsx';
+import PageHeader from '../components/ui/PageHeader.jsx';
+import Button from '../components/ui/Button.jsx';
+export default function NotFoundPage() { return <Page size="sm"><Stack gap="lg" py="xl"><MapPinOff size={32} color="var(--le-muted)" aria-hidden="true" /><PageHeader title="Page not found" description="This address may have changed. Return to your starting point and try again." /><div><Button to="/">Back to start</Button></div><Text size="sm" c="dimmed">Your saved learning has not changed.</Text></Stack></Page>; }
