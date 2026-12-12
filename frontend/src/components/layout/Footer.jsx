@@ -34,13 +34,13 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <Link to="/recommendations" className="hover:text-amber-400 transition-colors">
-                Recommendations
+              <Link to="/courselist" className="hover:text-amber-400 transition-colors">
+                Courses
               </Link>
             </li>
             <li>
               <Link to="/uploads" className="hover:text-amber-400 transition-colors">
-                Uploads
+                Files
               </Link>
             </li>
           </ul>

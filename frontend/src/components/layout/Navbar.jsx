@@ -1,128 +1,49 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { getSafeReturnTo } from "../../lib/authRedirect.js";
 import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { getSafeReturnTo } from "../../lib/authRedirect.js";
 
-const Navbar = () => {
+const links = [{ title: "Home", path: "/" }, { title: "Courses", path: "/courselist" }];
+const plannerLinks = [
+  { title: "Timetable", path: "/timetable" },
+  { title: "Assignments", path: "/assignments" },
+  { title: "Files", path: "/uploads" },
+  { title: "Reminders", path: "/quizzes" },
+  { title: "Activity", path: "/attendance" },
+];
+const linkClass = ({ isActive }) => `inline-flex min-h-11 items-center rounded px-3 ${isActive ? "font-bold underline decoration-2 underline-offset-8 text-blue-800" : "text-slate-700 hover:text-blue-800"}`;
+
+export default function Navbar() {
   const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
   const returnTo = getSafeReturnTo(`${location.pathname}${location.search}${location.hash}`);
   const signInUrl = `/signin?redirect_url=${encodeURIComponent(returnTo)}`;
-  const [isOpen, setIsOpen] = useState(false);
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const navLinks = [
-    { title: "Home", path: "/" },
-    { title: "Recommendations", path: "/recommendations" },
-    { title: "TimeTable", path: "/timetable" },
-    { title: "Uploads", path: "/uploads" },
-    { title: "Assignments", path: "/assignments" },
-    { title: "Quizzes", path: "/quizzes" },
-    { title: "Attendance", path: "/attendance" },
-    {title:"Courses",path:"/courselist"},
-    { title: "About", path: "/about" }
-    
-  ];
-
-  const navLinkClass = ({ isActive }) =>
-    `transition ${
-      isActive
-        ? "text-green-600 font-semibold border-b-2 border-green-600 pb-1"
-        : "text-gray-700 hover:text-blue-600"
-    }`;
-
-  return (
-    <nav className="bg-white shadow-md fixed top-0 left-0 w-full z-20">
-      <div className="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center">
-        
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-xl font-semibold text-gray-800"
-        >
-          <img
-            src="/design-education-learning-svgrepo-com.svg"
-            alt="LearnEase Logo"
-            className="w-9 h-7 object-contain"
-          />
-          <span>LearnEase</span>
-        </Link>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex space-x-6 justify-center flex-1">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.title}
-              to={link.path}
-              className={navLinkClass}
-            >
-              {link.title}
-            </NavLink>
-          ))}
-        </div>
-
-        {/* Right Side */}
-        <div className="flex items-center space-x-4">
-          {/* Desktop Auth */}
-          <div className="hidden md:flex">
-            <SignedOut>
-              <Link
-                to={signInUrl}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-              >
-                Sign In
-              </Link>
-            </SignedOut>
-            <SignedIn>
-              <UserButton afterSignOutUrl="/" />
-            </SignedIn>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button onClick={toggleMenu}>
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
+  const plannerActive = plannerLinks.some((link) => location.pathname === link.path);
+  const closeOnChoice = (event) => {
+    setIsOpen(false);
+    event.currentTarget.closest("details")?.removeAttribute("open");
+  };
+  const navigationLinks = () => <>
+    {links.map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
+    <details className="relative">
+      <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded px-3 text-slate-700 ${plannerActive ? "font-bold underline decoration-2 underline-offset-8" : ""}`}>My Planner <ChevronDown size={16} aria-hidden="true" /></summary>
+      <div className="z-30 flex min-w-48 flex-col rounded-control border border-slate-200 bg-white p-2 shadow-lg md:absolute md:left-0 md:top-full">
+        {plannerLinks.map((link) => <NavLink key={link.path} to={link.path} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
       </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white shadow-lg border-t border-gray-200">
-          <div className="flex flex-col px-6 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.title}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                className={navLinkClass}
-              >
-                {link.title}
-              </NavLink>
-            ))}
-
-            <div className="pt-2 border-t border-gray-200 flex items-center">
-              <SignedOut>
-                <Link
-                  to={signInUrl}
-                  onClick={() => setIsOpen(false)}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-                >
-                  Sign In
-                </Link>
-              </SignedOut>
-              <SignedIn>
-                <div className="ml-2">
-                  <UserButton afterSignOutUrl="/" />
-                </div>
-              </SignedIn>
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
-  );
-};
-
-export default Navbar;
+    </details>
+    <NavLink to="/about" onClick={closeOnChoice} className={linkClass}>About</NavLink>
+  </>;
+  const authControls = () => <>
+    <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white hover:bg-blue-700">Sign in</Link></SignedOut>
+    <SignedIn><UserButton afterSignOutUrl="/" /></SignedIn>
+  </>;
+  return <nav aria-label="Main navigation" className="fixed left-0 top-0 z-20 w-full bg-white shadow-md">
+    <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <Link to="/" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-xl font-semibold text-slate-800"><img src="/design-education-learning-svgrepo-com.svg" alt="" className="h-7 w-9" />LearnEase</Link>
+      <div className="hidden items-center gap-2 md:flex">{navigationLinks()}{authControls()}</div>
+      <button onClick={() => setIsOpen(!isOpen)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-slate-800 md:hidden">{isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+    </div>
+    {isOpen && <div className="flex flex-col gap-2 border-t border-slate-200 bg-white p-4 md:hidden">{navigationLinks()}{authControls()}</div>}
+  </nav>;
+}
