@@ -22,16 +22,16 @@ export default function LessonPlayerPage() {
   const coursePath = `/course-page/${encodeURIComponent(courseId)}`;
   const layout = "mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6";
 
-  if (loading || !learning.isLoaded) return <main className={layout}><p role="status">Loading lesson…</p><Skeleton className="mt-4 aspect-video w-full" /></main>;
-  if (!course) return <main className={layout}><PageHeader title="Course unavailable" /><ErrorState message={error || "This course could not be found. Choose another course or retry."} onRetry={retry} /><Button to="/my-learning" variant="secondary">Back to My Learning</Button></main>;
-  if (learning.error) return <main className={layout}><PageHeader title="Learning data unavailable" /><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to={coursePath} variant="secondary">Back to course</Button></main>;
+  if (loading || !learning.isLoaded) return <main id="main-content" tabIndex={-1} className={layout}><p role="status">Loading lesson…</p><Skeleton className="mt-4 aspect-video w-full" /></main>;
+  if (!course) return <main id="main-content" tabIndex={-1} className={layout}><PageHeader title="Course unavailable" /><ErrorState message={error || "This course could not be found. Choose another course or retry."} onRetry={retry} /><Button to="/my-learning" variant="secondary">Back to My Learning</Button></main>;
+  if (learning.error) return <main id="main-content" tabIndex={-1} className={layout}><PageHeader title="Learning data unavailable" /><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to={coursePath} variant="secondary">Back to course</Button></main>;
   if (!learning.state[courseId]) return <Navigate to={coursePath} state={{ ...location.state, learningNotice: "enrol-required" }} replace />;
   const lessons = courseLessons(course);
   const index = lessons.findIndex((lesson) => lesson.lectureId === lectureId);
   const lesson = lessons[index];
-  if (!lesson) return <main className={layout}><EmptyState title={lessons.length ? "Lesson not found" : "No lessons available"} description="Choose a lesson from this course's chapter list." action={<Button to={`${coursePath}#course-chapters`}>Back to course chapters</Button>} /></main>;
+  if (!lesson) return <main id="main-content" tabIndex={-1} className={layout}><EmptyState title={lessons.length ? "Lesson not found" : "No lessons available"} description="Choose a lesson from this course's chapter list." action={<Button to={`${coursePath}#course-chapters`}>Back to course chapters</Button>} /></main>;
 
-  return <main className={layout}>
+  return <main id="main-content" tabIndex={-1} className={layout}>
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: lesson.lectureTitle }]} />
     <PageHeader title={lesson.lectureTitle} description={`${course.courseTitle} · Lesson ${index + 1} of ${lessons.length} · ${formatDuration(lessonSeconds(lesson))}`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}

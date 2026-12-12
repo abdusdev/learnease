@@ -13,7 +13,7 @@ import CourseProgress from "../components/CourseProgress.jsx";
 export default function MyLearningPage() {
   const learning = useLearning();
   const enrolments = Object.entries(learning.state).sort((a, b) => Date.parse(b[1].enrolledAt) - Date.parse(a[1].enrolledAt));
-  return <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6">
+  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6">
     <PageHeader title="My Learning" description="Your enrolled courses. Progress is saved in this browser for your account." />
     {!learning.isLoaded ? <><p role="status">Loading your learning…</p><Skeleton className="mt-4 h-64 w-full" /></>
       : learning.error ? <><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to="/courselist" variant="secondary">Browse courses</Button></>

@@ -37,11 +37,11 @@ export default function CoursePageComponent() {
     });
     return () => cancelAnimationFrame(frame);
   }, [courseId, highlightedLessonId, location.hash]);
-  if (loading) return <main className="mx-auto min-h-screen max-w-7xl px-4 pb-12 pt-28 sm:px-6"><p role="status">Loading course…</p><Skeleton className="mt-6 h-10 w-2/3" /><Skeleton className="mt-4 h-60 w-full" /></main>;
-  if (!course) return <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6"><PageHeader title={error === "Course not found." ? "Course not found" : "Course unavailable"} /><ErrorState message={error || "This course is unavailable. Choose another course or try again."} onRetry={retry} /><Button to="/courselist" variant="secondary">Back to courses</Button></main>;
+  if (loading) return <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-7xl px-4 pb-12 pt-28 sm:px-6"><p role="status">Loading course…</p><Skeleton className="mt-6 h-10 w-2/3" /><Skeleton className="mt-4 h-60 w-full" /></main>;
+  if (!course) return <main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6"><PageHeader title={error === "Course not found." ? "Course not found" : "Course unavailable"} /><ErrorState message={error || "This course is unavailable. Choose another course or try again."} onRetry={retry} /><Button to="/courselist" variant="secondary">Back to courses</Button></main>;
   const lessons = courseLessons(course);
   const outcomes = Array.isArray(course.whatYouWillLearn) ? course.whatYouWillLearn.filter((item) => typeof item === "string" && item.trim()) : [];
-  return <main className="mx-auto min-h-screen max-w-7xl px-4 pb-12 pt-28 sm:px-6">
+  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-7xl px-4 pb-12 pt-28 sm:px-6">
     <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Courses", to: `/courselist${catalogueSearch}` }, { label: course.courseTitle }]} />
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <header className="min-w-0"><PageHeader title={course.courseTitle} description={course.shortDescription} /><div className="flex flex-wrap gap-3"><Badge icon={GraduationCap}>{course.level}</Badge><Badge icon={BookOpen}>{lessons.length} {lessons.length === 1 ? "lesson" : "lessons"}</Badge><Badge icon={Clock}>{courseDuration(course)}</Badge></div></header>

@@ -8,7 +8,7 @@ const SignUpPage = () => {
   const returnTo = getSafeReturnTo(searchParams.get('redirect_url'));
 
   return (
-    <main className="flex flex-col gap-4 justify-center items-center min-h-screen bg-[#070229] px-4 pb-12 pt-24">
+    <main id="main-content" tabIndex={-1} className="flex flex-col gap-4 justify-center items-center min-h-screen bg-[#070229] px-4 pb-12 pt-24">
       <ClerkLoading>
         <p role="status" className="text-white">Loading sign-up…</p>
       </ClerkLoading>

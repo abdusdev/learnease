@@ -26,7 +26,7 @@ function AssignmentContent({ user }) {
     try { await deleteAssignment(id); list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); toast.success("Assignment deleted."); return true; }
     catch (error) { toast.error(requestError(error, "Assignment could not be deleted. Try again.")); return false; }
   };
-  return <main className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
+  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
     <PageHeader title="Your Assignments" />
     <AssignmentForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
     <ListFeedback {...list} empty={!list.data.length} title="No assignments yet" description="Add an assignment with a future deadline.">{list.data.length > 0 && <AssignmentsTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>

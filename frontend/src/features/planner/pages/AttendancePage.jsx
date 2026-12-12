@@ -29,7 +29,7 @@ function AttendanceContent({ user }) {
     } catch (error) { toast.error(requestError(error, "Attendance could not be saved. Try again.")); }
     finally { pending.current = false; setSaving(false); }
   };
-  return <main className="mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6">
+  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6">
     <PageHeader title="Your Activity" description="Today's classes and attendance." />
     {saving && <p role="status">Saving attendance…</p>}
     <ListFeedback {...list} empty={!list.data.length} title="No classes today" description="Plan a weekly study slot to see it here on the scheduled day." action={<Button to="/timetable">Open timetable</Button>}>

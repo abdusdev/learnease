@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
 
   if (!isLoaded) {
     return (
-      <main className="min-h-screen bg-[#070229] px-4 pb-12 pt-28 text-center text-white" aria-busy="true">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#070229] px-4 pb-12 pt-28 text-center text-white" aria-busy="true">
         <p role="status">Checking your sign-in…</p>
         <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded px-3 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           Back to home
