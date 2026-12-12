@@ -52,6 +52,9 @@ test("completion, undo, last-lesson and activity helpers validate lessons and ca
   markComplete("student", course.id, lessons[0].lectureId, options);
   markComplete("student", course.id, lessons[0].lectureId, options);
   setLast("student", course.id, lessons[1].lectureId, options);
+  const savedCursor = getLearningSnapshot("student", storage);
+  assert.equal(setLast("student", course.id, lessons[1].lectureId, options).ok, true);
+  assert.equal(getLearningSnapshot("student", storage), savedCursor);
   let record = getState("student", storage)[course.id];
   assert.deepEqual(record.completedLectureIds, [lessons[0].lectureId]);
   assert.equal(record.lastLectureId, lessons[1].lectureId);
