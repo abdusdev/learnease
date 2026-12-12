@@ -294,3 +294,6 @@ Once eligible, the course sidebar, the My Learning card and the quiz results all
 
 ## Usability study kit (#55)
 `docs/usability-testing/` contains the five-person plan, participant tasks, observations, original ten-item SUS and scoring, blank results/severity/fix/retest tables, and a self-contained printable HTML/PDF packet. `docs/screenshots-checklist.md` links eight baseline-v0/after pairs and new learning-flow states. Baseline came from an untouched archive, not a second working branch; fixture substitutions and exact source commits are recorded. The study has not been conducted and results remain blank.
+
+## Design references (#54)
+`docs/wireframes.md` sketches eight main student screens and identifies reused learning screens and the new Planner wrapper. `docs/user-flows.md` supplies GitHub Mermaid student/planner flows and a separately labelled proposed teacher flow. `docs/personas-scenarios.md` records two fictional design personas and scenarios, with explicit implementation boundaries and links to the test kit. No authoring or role-selection code is introduced.
