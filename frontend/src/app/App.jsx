@@ -21,6 +21,7 @@ import Navbar from '../components/layout/Navbar.jsx';
 import ProtectedRoute from '../components/layout/ProtectedRoute.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import UndoDeleteProvider from '../components/ui/UndoDeleteProvider.jsx';
+import ClassNotification from '../features/planner/components/Notification.jsx';
 import Courselist from '../features/courses/components/CourseList.jsx';
 const CoursePage = lazy(() => import('../features/courses/pages/CoursePage.jsx'));
 const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningPage.jsx'));
@@ -33,6 +34,7 @@ const TeachPage = lazy(() => import('../features/teaching/pages/TeachPage.jsx'))
 function AppLayout() {
   return (
     <UndoDeleteProvider>
+      <ClassNotification>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <RouteEffects />
       <Navbar />
@@ -54,6 +56,7 @@ function AppLayout() {
         theme="light"
         transition={Slide}
       />
+      </ClassNotification>
     </UndoDeleteProvider>
   );
 }

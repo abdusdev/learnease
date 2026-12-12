@@ -8,6 +8,7 @@ import PageHeader from "../../../components/ui/PageHeader.jsx";
 import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import SubjectForm from "../components/SubjectForm.jsx";
 import TimeTable from "../components/TimeTable.jsx";
+import ReminderControl from '../components/ReminderControl.jsx';
 const FIELDS = ["_id", "subject", "day", "time"];
 function TimetableContent({ user, embedded }) {
   const Container = embedded ? "section" : "main";
@@ -32,6 +33,7 @@ function TimetableContent({ user, embedded }) {
   };
   return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6"}>
     <PageHeader level={embedded ? 2 : 1} title="Your Timetable" />
+    <ReminderControl />
     <SubjectForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
     <ListFeedback {...list} empty={!list.data.length} title="No study slots yet" description="Add a subject, weekday and time to plan your week.">{list.data.length > 0 && <TimeTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>
   </Container>;
