@@ -1,6 +1,7 @@
 import { getRecommendations } from "../../../services/recommendation.service.js";
 import { getUserRecommendations, deleteUserRecommendation } from "../../../services/userRecommendation.service.js";
 import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const Recommendations = ({ currentUserId }) => {
   const [data, setData] = useState([]);
@@ -31,10 +32,15 @@ const Recommendations = ({ currentUserId }) => {
 
   const handleDelete = async (id) => {
     try {
-      await deleteUserRecommendation(id, currentUserId);
+      const res = await deleteUserRecommendation(id, currentUserId);
+      if (!res.ok) throw new Error("Delete failed");
       setData(prev => prev.filter(item => item._id !== id));
+      toast.success("Recommendation deleted.");
+      return true;
     } catch (error) {
       console.error(error);
+      toast.error("Recommendation could not be deleted. Try again.");
+      return false;
     }
   };
 

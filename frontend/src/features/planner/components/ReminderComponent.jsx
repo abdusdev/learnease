@@ -1,6 +1,7 @@
 import { getQuizReminders } from "../../../services/quiz.service.js";
 import { getAssignments } from "../../../services/assignment.service.js";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { toast } from "react-toastify";
 import { useUser } from "@clerk/clerk-react";
 
 const parseDateTime = (date, time) => {
@@ -11,7 +12,6 @@ const parseDateTime = (date, time) => {
 
 const UpcomingAlerts = () => {
   const { user } = useUser();
-  const [alerts, setAlerts] = useState([]);
   const shownIds = useRef(new Set());
 
   useEffect(() => {
@@ -46,7 +46,7 @@ const UpcomingAlerts = () => {
         }
       });
 
-      if (newAlerts.length) setAlerts(newAlerts);
+      newAlerts.forEach((item) => toast.info(item.text, { toastId: `planner-reminder-${user.id}-${item.id}` }));
     };
 
     fetchAll();
@@ -54,20 +54,7 @@ const UpcomingAlerts = () => {
     return () => clearInterval(interval);
   }, [user]);
 
-  if (!alerts.length) return null;
-
-  return (
-    <div className="fixed top-20 right-5 z-50 md:right-5 md:w-80 sm:top-16 sm:right-2 sm:w-64 w-[90%] mx-auto">
-      {alerts.map(a => (
-        <div
-          key={a.id}
-          className="bg-red-600 text-white px-4 py-2 mt-3 rounded-lg shadow-lg animate-bounce text-sm md:text-base"
-        >
-          {a.text}
-        </div>
-      ))}
-    </div>
-  );
+  return null;
 };
 
 export default UpcomingAlerts;

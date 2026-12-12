@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import Recommendations from "../components/Recommendations.jsx";
 import { Lightbulb, BookOpen, Sparkles, Plus, X } from "lucide-react";
+import { toast } from "react-toastify";
 
 const RecommendationsPage = () => {
   const { user, isLoaded } = useUser();
@@ -36,8 +37,10 @@ const RecommendationsPage = () => {
       if (!res.ok) throw new Error("Failed to add");
       setNewRecommendation({ subject: "", comment: "" });
       setShowPopup(false);
+      toast.success("Recommendation added.");
     } catch (err) {
       console.error(err);
+      toast.error("Recommendation could not be saved. Try again.");
     }
   };
 

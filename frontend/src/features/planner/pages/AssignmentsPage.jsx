@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import AssignmentForm from "../components/AssignmentForm.jsx";
 import AssignmentsTable from "../components/AssignmentsTable.jsx";
 import { useUser } from "@clerk/clerk-react";
+import { toast } from "react-toastify";
 
 
 const AssignmentsPage = () => {
@@ -21,6 +22,7 @@ const AssignmentsPage = () => {
   }, [user]);
 
   const addAssignment = async (entry) => {
+    try {
     if (editIndex !== null) {
       const id = assignments[editIndex]._id;
 
@@ -31,6 +33,7 @@ const AssignmentsPage = () => {
           userId: user.id,
         });
 
+      if (!res.ok) throw new Error("Save failed");
       const updated = await res.json();
       const updatedList = [...assignments];
       updatedList[editIndex] = updated;
@@ -44,15 +47,30 @@ const AssignmentsPage = () => {
           userId: user.id,
         });
 
+      if (!res.ok) throw new Error("Save failed");
       const newAssignment = await res.json();
       setAssignments(prev => [...prev, newAssignment]);
+    }
+    toast.success(editIndex !== null ? "Assignment updated." : "Assignment added.");
+    return true;
+    } catch {
+      toast.error("Assignment could not be saved. Try again.");
+      return false;
     }
   };
 
   const handleDelete = async (index) => {
     const id = assignments[index]._id;
-    await deleteAssignment(id);
-    setAssignments(prev => prev.filter((_, i) => i !== index));
+    try {
+      const res = await deleteAssignment(id);
+      if (!res.ok) throw new Error("Delete failed");
+      setAssignments(prev => prev.filter((_, i) => i !== index));
+      toast.success("Assignment deleted.");
+      return true;
+    } catch {
+      toast.error("Assignment could not be deleted. Try again.");
+      return false;
+    }
   };
 
   const handleEdit = (index) => setEditIndex(index);
