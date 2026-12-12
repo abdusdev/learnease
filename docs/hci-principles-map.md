@@ -108,3 +108,5 @@ Teacher course drafts (#50): Errors and familiarity use labelled standard fields
 Publishing (#51): Task conformance and synthesizability are visible in validated preview -> Publish -> immediate own-course/catalogue update, with retryable failures retaining the draft.
 
 Text size (#41): Customizability is shown by the footer's persisted A−/A/A+ group, blocked-storage feedback and system reduced-motion support.
+
+Clerk/footer (#42): Consistency and memorability use the same primary/surface/field tokens in account UI and auth pages, with matching navbar/footer wording and destinations.

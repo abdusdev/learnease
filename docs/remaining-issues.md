@@ -33,3 +33,11 @@ The footer has one three-choice text-size group (A−/A/A+), saved per browser a
 How to test: use each footer choice by keyboard, refresh, open another tab and check the size persists/syncs. Block localStorage writes and check the visit-only message. At 360px and 1280px choose A+ and inspect navigation, forms and cards. Enable the system reduced-motion preference and check skeletons, buttons and toast transitions do not animate. Closes #41.
 
 #41 validation: frontend lint/build and 61 frontend tests passed. Backend unchanged since the passing #51 suite.
+
+## #42 — Shared Clerk/footer appearance
+
+One ClerkProvider appearance uses existing CSS tokens for sign-in, sign-up, account menus and modals. Auth pages keep their Clerk routes/return URLs and responsive width. Footer wording/colors use shared styles and links only to navbar destinations, with Teach visible only to the teacher preference. No spelling variants of Testimonials remain in rendered source; historical docs/route names are preserved. Reference: Clerk appearance variables documentation https://clerk.com/docs/react/guides/customizing-clerk/appearance-prop/variables (the installed v5 SDK supports the compatibility color variable names).
+
+How to test: compare sign-in/sign-up forms and account menu; check blue primary buttons, dark surfaces, readable labels/errors and visible focus. Follow the sign-up/sign-in switch and verify the original return destination. Check footer destinations match the navbar for student, teacher and signed-out states. Test 360px/A+ without horizontal scrolling. Closes #42.
+
+#42 validation: frontend lint/build and 61 frontend tests passed. Backend unchanged.

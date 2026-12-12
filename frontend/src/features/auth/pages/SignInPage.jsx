@@ -17,29 +17,15 @@ const SignInPage = () => {
       <ClerkLoading>
         <p role="status" className="text-white">Loading sign-in…</p>
       </ClerkLoading>
-      <ClerkLoaded>
+      <ClerkLoaded><div className="w-full max-w-sm [&_.cl-rootBox]:w-full [&_.cl-cardBox]:w-full">
       <SignIn
         path="/signin"
         routing="path"
         signUpUrl={`/signup?redirect_url=${encodeURIComponent(returnTo)}`}
         forceRedirectUrl={returnTo}
         signUpForceRedirectUrl={returnTo}
-        appearance={{
-          variables: {
-            colorBackground:"#f5f5f5", 
-            colorText: "#000000",        // text color
-            colorPrimary: "#4f46e5",     // button primary color
-            colorPrimaryText: "#ffffff", // button text
-          },
-          elements: {
-            rootBox: "w-full max-w-sm",
-            cardBox: "w-full",
-            card: "w-full",
-            formButtonPrimary: "bg-indigo-600 hover:bg-indigo-700",
-          },
-        }}
       />
-      </ClerkLoaded>
+      </div></ClerkLoaded>
       <Link to="/" className="inline-flex min-h-11 items-center rounded px-3 text-white underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         Back to home
       </Link>

@@ -327,3 +327,5 @@ Teacher form (#50): features/teaching/components/CourseForm.jsx uses FormField, 
 Publishing (#51): course.routes/controller/service add POST /courses; utils/courseInput.js whitelists and validates without altering legacy GET contracts. Frontend publishCourse in the existing course service updates its shared catalogue immediately; CourseForm retains failed entries. Render/backend and frontend redeploy required; role metadata is not secure authorization.
 
 Text preferences (#41): lib/textSize.js reads/applies bounded relative sizes, initialized in main.jsx. Footer TextSizeControl saves and syncs the setting; index.css respects system reduced motion and keeps 44px control targets.
+
+Clerk/footer theme (#42): lib/clerkAppearance.js is provided once by main.jsx; local appearance overrides are removed. Auth page wrappers retain responsive widths. Footer reuses tokens and the navbar's destinations/teacher preference.
