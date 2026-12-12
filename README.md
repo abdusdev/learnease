@@ -60,6 +60,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/courselist` | Course catalogue |
 | `/course-page/:id` | Course details |
 | `/my-learning` | Enrolled courses and saved lesson progress (sign-in required) |
+| `/learn/:courseId/:lectureId` | Lesson video, chapter list, completion/undo and Previous/Next (sign-in and enrolment required) |
 | `/timetable` | Weekly timetable |
 | `/assignments` | Assignment deadlines |
 | `/quizzes` | Quiz reminders |
@@ -68,7 +69,7 @@ Vite exposes `VITE_` variables to the browser. Keep private credentials in the b
 | `/recommendations` | Shared study recommendations |
 | `/about` | About LearnEase |
 
-See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment is saved per account in this browser; My Learning displays progress from the [learning store](docs/learning-store.md). Continue currently opens the course chapter list and highlights the next unfinished lesson. The lesson player/completion controls, course quizzes, and certificates are planned work.
+See [the module map](docs/module-map.md) for existing modules and [the issue list](ISSUE_LIST.md) for planned learning features. Enrolment, lesson progress and your last visited lesson are saved per account in this browser using the [learning store](docs/learning-store.md). Continue resumes the saved lesson in the player, falling back to the first unfinished lesson. The final lesson returns to My Learning; course quizzes and certificates remain planned work.
 
 ## Check and build
 

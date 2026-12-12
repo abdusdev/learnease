@@ -173,6 +173,7 @@ function updateLesson(userId, courseId, lectureId, action, options = {}) {
     } else if (action === "unmark") {
       next.completedLectureIds = record.completedLectureIds.filter((id) => id !== lectureId);
     } else {
+      if (record.lastLectureId === lectureId) return { state };
       next.lastLectureId = lectureId;
     }
     return { state: { ...state, [courseId]: next } };

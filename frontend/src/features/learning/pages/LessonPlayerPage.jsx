@@ -11,6 +11,8 @@ import EmptyState from "../../../components/ui/EmptyState.jsx";
 import LessonVideo from "../components/LessonVideo.jsx";
 import PlayerSyllabus from "../components/PlayerSyllabus.jsx";
 import LessonCompletion from "../components/LessonCompletion.jsx";
+import LessonResume from "../components/LessonResume.jsx";
+import LessonNavigation from "../components/LessonNavigation.jsx";
 
 export default function LessonPlayerPage() {
   const { courseId, lectureId } = useParams();
@@ -33,11 +35,13 @@ export default function LessonPlayerPage() {
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: lesson.lectureTitle }]} />
     <PageHeader title={lesson.lectureTitle} description={`${course.courseTitle} · Lesson ${index + 1} of ${lessons.length} · ${formatDuration(lessonSeconds(lesson))}`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
+    <LessonResume key={`${learning.userId}:${courseId}:${lectureId}`} courseId={courseId} lectureId={lectureId} setLast={learning.setLast} />
     <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
         <LessonVideo key={`${courseId}:${lectureId}`} lesson={lesson} courseTitle={course.courseTitle} />
         <LessonCompletion key={`${learning.userId}:${courseId}:${lectureId}`} course={course} lesson={lesson} learning={learning} />
-        <div className="mt-6 flex flex-wrap gap-3"><Button to={coursePath} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
+        <LessonNavigation course={course} lectureId={lectureId} />
+        <div className="mt-6"><Button to={coursePath} variant="secondary">Back to course</Button></div>
       </div>
       <PlayerSyllabus key={courseId} course={course} lectureId={lectureId} completedLectureIds={learning.state[courseId].completedLectureIds} />
     </div>
