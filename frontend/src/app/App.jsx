@@ -27,6 +27,7 @@ const CoursePage = lazy(() => import('../features/courses/pages/CoursePage.jsx')
 const MyLearningPage = lazy(() => import('../features/learning/pages/MyLearningPage.jsx'));
 const LessonPlayerPage = lazy(() => import('../features/learning/pages/LessonPlayerPage.jsx'));
 const CourseQuizPage = lazy(() => import('../features/learning/pages/CourseQuizPage.jsx'));
+const CertificatePage = lazy(() => import('../features/learning/pages/CertificatePage.jsx'));
 
 function AppLayout() {
   return (
@@ -71,6 +72,7 @@ const router = createBrowserRouter(createRoutesFromElements(
         <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
         <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
         <Route path="/quiz/:courseId" element={<ProtectedRoute><RouteContent><CourseQuizPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/certificate/:courseId" element={<ProtectedRoute><RouteContent><CertificatePage /></RouteContent></ProtectedRoute>} />
         <Route path="/timetable" element={<ProtectedRoute><TimeTablePage /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
         <Route path="/assignments" element={<ProtectedRoute><AssignmentsPage /></ProtectedRoute>} />

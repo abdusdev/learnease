@@ -5,7 +5,7 @@ import Card from "../../../components/ui/Card.jsx";
 import ErrorState from "../../../components/ui/ErrorState.jsx";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import useUnsavedChanges from "../../../hooks/useUnsavedChanges.js";
-import { progressSummary } from "../../../lib/learningStore.js";
+import { certificateStatus } from "../../../lib/learningStore.js";
 import { QUIZ_PASS_PERCENT } from "../lib/quizScore.js";
 
 export default function QuizResults({ course, questions, result, saved, saveError, record, onSave, onRetry }) {
@@ -13,8 +13,7 @@ export default function QuizResults({ course, questions, result, saved, saveErro
   const [retryRequested, setRetryRequested] = useState(false);
   const guard = useUnsavedChanges(!saved);
   useEffect(() => { heading.current?.focus(); heading.current?.scrollIntoView({ block: "start" }); }, []);
-  const { completed, total } = progressSummary(course, record);
-  const eligible = total > 0 && completed === total && record.quizBest !== null && record.quizBest >= QUIZ_PASS_PERCENT;
+  const { eligible } = certificateStatus(course, record);
   const StatusIcon = result.passed ? CheckCircle2 : CircleX;
 
   return <section aria-labelledby="quiz-results-title" className="space-y-6">
@@ -26,7 +25,7 @@ export default function QuizResults({ course, questions, result, saved, saveErro
       <p className="font-semibold">{record.quizBest === null ? "No saved score yet." : `Best saved score: ${record.quizBest}%`}</p>
       {saved ? <p role="status" className="text-sm text-muted">Your best score is saved for this account in this browser.</p> : <ErrorState message={`This result has not been saved. ${saveError}`} onRetry={onSave} retryLabel="Retry saving result" />}
       <p className="text-sm text-muted">{eligible ? "Certificate requirements met: all lessons complete and a saved quiz score of at least 60%." : "To meet the certificate requirements, complete all lessons and save a quiz score of at least 60%."}</p>
-      <div className="flex flex-wrap gap-3"><Button onClick={() => saved ? onRetry() : setRetryRequested(true)}>Retry quiz</Button><Button to={`/course-page/${encodeURIComponent(course.id)}`} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
+      <div className="flex flex-wrap gap-3"><Button onClick={() => saved ? onRetry() : setRetryRequested(true)}>Retry quiz</Button>{!eligible && <Button to={`/certificate/${encodeURIComponent(course.id)}`} variant="secondary">Certificate requirements</Button>}<Button to={`/course-page/${encodeURIComponent(course.id)}`} variant="secondary">Back to course</Button><Button to="/my-learning" variant="secondary">My Learning</Button></div>
     </Card>
     <h2 className="text-2xl font-bold">Answer review</h2>
     <ol className="space-y-6">{questions.map((question, index) => {
