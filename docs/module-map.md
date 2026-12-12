@@ -3,7 +3,7 @@
 ## Data flow
 - Clerk (main.jsx) gives the user id to every module.
 - Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
-- Planned lib/learningStore.js (browser): enrolment, progress, quiz best, certificate date, activity dates.
+- Initial lib/learningStore.js stores per-user recent course history for #13. Enrolment, progress, quiz best, certificate date and activity dates remain planned for #18 onward.
 - Player writes progress and activity; My Learning, Certificate, Activity and Home read them.
 - Planner (timetable, assignments, files, reminders) keeps using the existing Express routes; it reads enrolled courses from the store.
 
@@ -252,3 +252,7 @@ The template dataset, testimonials, empty contact page and unused assignment/qui
 
 ## Navigation and Home (#9–#12)
 Shared navigation is components/layout/Navbar.jsx; it groups the five existing planner routes and withholds My Learning until implemented. components/layout/Breadcrumbs.jsx supplies deep-page navigation. app/RouteEffects.jsx owns browser titles and scroll restoration, and app/NotFoundPage.jsx handles unknown URLs. Home uses features/home/components/HeroComponent.jsx, HowItWorks.jsx and the existing featured-course section. Planner/reminder modules are retained for later issues but no longer stacked on Home.
+
+## Home and catalogue (#13–#16)
+features/home/components/UpcomingCard.jsx combines the recent course, next future deadline and next weekly study slot. features/home/lib/upcoming.js contains date selection; hooks/useRecentCourse.js and lib/learningStore.js supply only the per-user course-history cursor, ready for #18 to extend. Enrolment and progress are not implemented here.
+features/courses/components/CourseCard.jsx is now the single card. FeaturedCourses.jsx owns Home's featured section, while CourseList.jsx owns catalogue filters/results. features/courses/lib/filterCourses.js combines text/category/level filters. Filters live in URL parameters and are passed back through course breadcrumbs. components/ui/Skeleton.jsx, EmptyState.jsx and ErrorState.jsx supply reusable feedback. Existing requests still live only in services/.
