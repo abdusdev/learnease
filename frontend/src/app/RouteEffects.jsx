@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { getCourseSnapshot, subscribeCourses } from "../services/course.service.js";
 
 const titles = {
-  "/": "Home", "/courselist": "Courses", "/about": "About",
+  "/": "Home", "/courselist": "Courses", "/my-learning": "My Learning", "/about": "About",
   "/timetable": "Timetable", "/assignments": "Assignments", "/uploads": "Files",
   "/quizzes": "Reminders", "/attendance": "Activity", "/recommendations": "Study recommendations",
 };
