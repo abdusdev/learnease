@@ -15,3 +15,13 @@ How to test: sign in; open the account menu → Your role; choose Student and sa
 How to test: select Teacher, open Teach. Preview an empty draft and check focused inline errors. Fill the title, description, category, level and HTTPS image. Add two lessons with chapter names, YouTube watch/short links and durations; move them both ways; cancel then confirm removal. Reject missing/invalid links, zero/negative durations and zero lessons. Preview the resulting chapter order, return to editing and check entries remain. Try leaving a dirty draft, then choose Keep editing. At 360px, all fields and controls should remain within the page.
 
 Validation so far: #49 lint/build and 58 frontend tests passed; #50 lint/build and 60 frontend tests passed. No backend changes. Closes #49. Closes #50.
+
+## #51 — Publish to backend
+
+POST /courses validates/whitelists authored fields and 1–50 valid lessons, stores createdBy, and returns the saved record with status 201. Existing GET URLs/payloads are unchanged. The shared service inserts the returned course into the catalogue immediately. Publish is guarded against duplicate clicks; failures keep the draft/preview. No silent local-only fallback: a failure is shown truthfully and can be retried. Teacher preferences and createdBy remain prototype attribution, not verified server authorization, matching the existing app's auth boundary. No new environment variables, migration or dependencies.
+
+**Redeploy backend on Render for POST /courses, then redeploy frontend.** Existing MongoDB configuration is reused. Production deployment is not performed by this PR.
+
+How to test: set Teacher; fill and preview a valid course; Publish once. Check it appears in Your courses and Courses, refresh and open its detail/player. Switch to a student and enrol in it. Stop/fail the API during Publish; verify the preview is retained and no success is shown. POST malformed fields/invalid lessons and check 400 {message}; simulate database failure and check safe 500 {message}, with the original logged only on the server. Existing GET /courses and /courses/:id must continue working. Closes #51.
+
+#51 validation: frontend lint/build passed, 60 frontend tests and 10 backend tests passed (isolated storage, real Express routes; no production writes).

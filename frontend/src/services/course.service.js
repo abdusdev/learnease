@@ -1,4 +1,4 @@
-import { apiFetch, readJson } from "../lib/api.js";
+import { apiFetch, readJson, readRecord } from "../lib/api.js";
 import { courses as localCourses } from "../data/courses.js";
 import { sanitizeDescription } from "../lib/courseDescription.js";
 import { isTeacherCourse, mergeTeacherCourses } from "../lib/courseCatalog.js";
@@ -20,6 +20,14 @@ export const subscribeCourses = (listener) => {
 export const getCourseSnapshot = () => state;
 export const getCourses = () => state.courses;
 export const getCourse = (id) => state.courses.find((course) => course.id === id);
+
+export async function publishCourse(course) {
+  const raw = await readRecord(await apiFetch('/courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(course) }), ['_id', 'createdBy', 'courseTitle']);
+  const saved = normalizeCourse(raw);
+  if (saved.createdBy !== course.createdBy) throw new Error('Unexpected course owner.');
+  publish({ courses: mergeCourses([saved]) });
+  return saved;
+}
 
 export function normalizeCourse(raw) {
   if (!raw || typeof raw !== "object" || !(raw.id || raw._id)) return null;
