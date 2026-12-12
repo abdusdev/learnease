@@ -10,6 +10,8 @@ test("six courses have unique lessons, usable metadata and existing images", () 
   const lessonIds = new Set();
   for (const course of courses) {
     assert.ok(course.title && course.shortDescription && course.category && course.level);
+    assert.notEqual(course.courseDescription, course.shortDescription);
+    assert.ok(course.courseDescription.length > course.shortDescription.length);
     assert.equal(course.instructor, "LearnEase Team");
     assert.ok(existsSync(new URL(`../../public${course.img}`, import.meta.url)));
     assert.ok(course.whatYouWillLearn.length >= 3);
