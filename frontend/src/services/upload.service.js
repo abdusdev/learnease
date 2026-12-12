@@ -5,7 +5,7 @@ export function getUploads(userId, options) {
 }
 
 export function uploadFile(formData) {
-  return apiFetch(`/uploads/upload`, { method: "POST", body: formData, timeoutMs: 30000 });
+  return apiFetch(`/uploads/upload`, { method: "POST", body: formData, timeoutMs: 90000 });
 }
 
 export function deleteUpload(id) {

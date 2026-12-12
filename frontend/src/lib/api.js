@@ -8,7 +8,7 @@ const statusMessage = (status) => status === 401 || status === 403 ? "You do not
     : status === 400 || status === 422 ? "This request could not be saved. Check the form and try again."
       : "The server could not complete this request. Please try again.";
 
-export async function apiFetch(path, { timeoutMs = 12000, signal, ...options } = {}, request = globalThis.fetch) {
+export async function apiFetch(path, { timeoutMs = 75000, signal, ...options } = {}, request = globalThis.fetch) {
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal?.aborted) abort();
