@@ -1,4 +1,4 @@
-export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const nameError = (value, label, max = 160) => !value?.trim() ? `Enter ${label}.` : value.trim().length > max ? `Use ${max} characters or fewer.` : "";
 const validTime = (value) => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);

@@ -74,3 +74,7 @@ For a viva demonstration, pick a row, open the named screen, perform the describ
 ## Shared Planner evidence (#43)
 
 Memorability and multi-threading: `frontend/src/features/planner/pages/PlannerPage.jsx` groups Timetable, Assignments, Files, Reminders and Activity in the same URL-backed navigation. Old tool URLs still reach the matching section. Switching tools keeps typed drafts, selected files and edit state within the current Planner visit, and a pending save can finish while another tool remains usable. Hidden fetch/modal effects are cleaned up and re-established on return; account changes reset the tool tree. Shared fields, buttons, dialogs, loading/empty/error states and services are reused rather than replaced. Keyboard users use native navigation links and the existing skip link.
+
+## Course-aware study slots (#44)
+
+Substitutivity and task migratability: Timetable now shows enrolled-course choices as well as an explicit Other/custom-subject path, through `frontend/src/features/planner/components/SubjectForm.jsx` and `EnrolledCourseField.jsx`. `lib/studySlots.js` within that feature calculates the Monday–Sunday/time order, so the learner does not sort rows manually. Existing custom subjects remain editable, Saturday/Sunday are supported, and Cancel restores the saved record. Empty, loading, storage/course-error and unavailable-course feedback support recovery; the existing backend subject field stores the title.
