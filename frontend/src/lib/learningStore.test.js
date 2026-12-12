@@ -3,11 +3,27 @@ import test from "node:test";
 import { readRecentCourse, rememberCourse } from "./learningStore.js";
 import { enrol, getLearningSnapshot, getState, learningKey, markComplete, nextLecture, progressPercent, progressSummary, saveQuiz, setLast, unmark } from "./learningStore.js";
 import { courses } from "../data/courses.js";
+import { unenrol } from './learningStore.js';
 
 function memoryStorage() {
   const values = new Map();
   return { values, getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)) };
 }
+
+test('unenrol removes only the chosen course and failed saves retain exact progress', () => {
+  const storage = memoryStorage(); const options = { storage };
+  enrol('leave-owner', courses[0].id, options); enrol('leave-owner', courses[1].id, options);
+  markComplete('leave-owner', courses[0].id, courses[0].courseContent[0].chapterContent[0].lectureId, options);
+  saveQuiz('leave-owner', courses[0].id, 80, options);
+  const before = getState('leave-owner', storage);
+  const blocked = { getItem: storage.getItem, setItem: () => { throw Error(); } };
+  assert.equal(unenrol('leave-owner', courses[0].id, { storage: blocked }).ok, false);
+  assert.deepEqual(getState('leave-owner', storage), before);
+  assert.equal(unenrol('leave-owner', courses[0].id, options).ok, true);
+  assert.equal(getState('leave-owner', storage)[courses[0].id], undefined);
+  assert.deepEqual(getState('leave-owner', storage)[courses[1].id], before[courses[1].id]);
+  assert.equal(unenrol('leave-owner', '__proto__', options).ok, false);
+});
 
 test("recent course history is isolated by user and preserves existing record fields", () => {
   const data = new Map([["learnease.learning.v1.student", JSON.stringify({ existingField: true })]]);

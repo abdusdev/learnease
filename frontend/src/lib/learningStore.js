@@ -163,6 +163,15 @@ export function enrol(userId, courseId, options = {}) {
   } }, options);
 }
 
+export function unenrol(userId, courseId, options = {}) {
+  if (!safeId(courseId)) return { ok: false, error: 'Choose a valid course to leave.' };
+  return changeLearning(userId, state => {
+    if (!state[courseId]) return { state };
+    const next = { ...state }; delete next[courseId];
+    return { state: next };
+  }, options);
+}
+
 function updateLesson(userId, courseId, lectureId, action, options = {}) {
   const course = resolveCourse(courseId, options);
   if (!course || !learningLessons(course).some((lesson) => lesson.lectureId === lectureId)) return { ok: false, error: "Choose a valid lesson from this course." };

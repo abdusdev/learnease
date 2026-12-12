@@ -57,3 +57,11 @@ The shared dialog shows a three-step guide once per signed-in user/browser on Ho
 How to test: use a fresh browser account on Home; complete all three steps using keyboard and Back. Reload and check the guide stays closed. Reopen Quick guide from the account menu and use Skip/Escape; verify focus returns. Start from a lesson deep link with a fresh guide key and verify it waits for Home. Switch accounts; each gets its own guide. Block storage and check the note. Read About and follow Browse courses. Closes #52.
 
 #52 validation: frontend lint/build and 63 frontend tests passed. Backend unchanged.
+
+## #22 — Leave course with Undo
+
+Each My Learning card has one native Course options disclosure with Leave course outside the card link (no nested buttons/links). Confirmation explains exactly what is removed and what stays. Reuses the existing account-scoped deletion queue and five-second toast. Learning hooks hide the pending enrolment immediately, including totals/eligibility; the full saved record is untouched until expiry. Undo restores the exact score, resume lesson, activity, enrolment and certificate dates. Storage failures restore visibility without losing the saved record. Reload/account change before expiry cancels unsent removal. After expiry, re-enrolling starts fresh. Pending removals on other tabs are not broadcast until the actual saved removal; ordinary saved-state updates still synchronize. Unavailable course cards can also be left. Planner records/files are untouched.
+
+How to test: enrol, complete a lesson and save a quiz score; note dates/progress. Open Course options → Leave course; cancel, then confirm. Check the card and totals update; press Undo within five seconds and check every value is unchanged. Repeat and let five seconds expire; refresh, re-enrol and check a fresh record. Leave two different courses and undo only one. Navigate during the window and undo from the toast. Reload/switch account before expiry and verify cancellation. Block storage writes at expiry and verify the failure/retained record. Closes #22.
+
+#22 validation: frontend lint/build and 65 frontend tests passed. Backend unchanged.
