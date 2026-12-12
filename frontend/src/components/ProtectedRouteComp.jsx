@@ -1,22 +1,27 @@
-import { useRef } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { toast } from "react-toastify";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 
 const ProtectedRoute = ({ children }) => {
-  const { isSignedIn} = useUser(); 
-  const toastShown = useRef(false);
+  const { isLoaded, isSignedIn } = useUser();
+  const location = useLocation();
 
-  if (!isSignedIn) { // if not signed in
+  if (!isLoaded) {
+    return (
+      <main className="min-h-screen bg-[#070229] px-4 pb-12 pt-28 text-center text-white" aria-busy="true">
+        <p role="status">Checking your sign-in…</p>
+        <Link to="/" className="mt-4 inline-flex min-h-11 items-center rounded px-3 underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          Back to home
+        </Link>
+      </main>
+    );
+  }
 
-    if (!toastShown.current) {
-      toast.error("Please login first!");
-      toastShown.current = true;
-    }
-    return <Navigate to="/" replace />;
-  } 
+  if (!isSignedIn) {
+    const returnTo = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to={`/signin?reason=signin-required&redirect_url=${encodeURIComponent(returnTo)}`} replace />;
+  }
 
-  return children;  // if signed-in show the page
+  return children;
 };
  
 export default ProtectedRoute;

@@ -13,7 +13,7 @@ const RecommendationsPage = () => {
     comment: "",
   });
   
-  if (!isLoaded) return null;
+  if (!isLoaded || !user) return null;
   const currentUserId = user.id;
 
   const handleChange = (e) => {
