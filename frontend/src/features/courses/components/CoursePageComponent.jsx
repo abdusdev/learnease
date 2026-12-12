@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useCourse } from "../../../hooks/useCourses.js";
 import Sidecard from "./SideCard.jsx";
 import Breadcrumbs from "../../../components/layout/Breadcrumbs.jsx";
@@ -8,6 +8,8 @@ import { rememberCourse } from "../../../lib/learningStore.js";
 
 function CoursePageComponent() {
   const { id } = useParams();
+  const location = useLocation();
+  const catalogueSearch = typeof location.state?.catalogueSearch === "string" && location.state.catalogueSearch.startsWith("?") ? location.state.catalogueSearch : "";
   const { course: data, loading, error, retry } = useCourse(id);
   const { user } = useUser();
   const courseId = data?.id;
@@ -17,7 +19,7 @@ function CoursePageComponent() {
   if (!data) return <main className="mx-auto min-h-screen max-w-7xl px-4 pt-28 text-white"><h1 className="text-3xl font-bold">Course unavailable</h1><p role="alert" className="my-4">{error}</p><button onClick={retry} className="min-h-11 rounded bg-blue-600 px-4">Try again</button><Link to="/courselist" className="ml-4 inline-flex min-h-11 items-center underline">Back to courses</Link></main>;
   return (
     <div className="min-h-screen py-10 px-4 bg-gradient-to-b fr mt-16 overflow-x-hidden text-white">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Courses", to: "/courselist" }, { label: data.courseTitle }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Courses", to: `/courselist${catalogueSearch}` }, { label: data.courseTitle }]} />
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10">
         
         {/* Left Content */}
