@@ -1,10 +1,12 @@
 import UploadComponent from "../components/Uploads.jsx";
-const UploadPage = () => {
+const UploadPage = ({ embedded = false }) => {
+  const Container = embedded ? "section" : "main";
+  const Heading = embedded ? "h2" : "h1";
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-gray-950 text-white px-4 pb-10 pt-28 sm:px-6">
-      <h1 className="text-4xl font-bold mb-6 text-center">Your Files</h1>
+    <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 text-white px-4 pb-10 pt-28 sm:px-6"}>
+      <Heading className="text-4xl font-bold mb-6 text-center">Your Files</Heading>
       <UploadComponent />
-    </main>
+    </Container>
   );
 };
 export default UploadPage;

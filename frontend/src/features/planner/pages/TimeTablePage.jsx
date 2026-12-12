@@ -9,7 +9,8 @@ import ListFeedback from "../../../components/ui/ListFeedback.jsx";
 import SubjectForm from "../components/SubjectForm.jsx";
 import TimeTable from "../components/TimeTable.jsx";
 const FIELDS = ["_id", "subject", "day", "time"];
-function TimetableContent({ user }) {
+function TimetableContent({ user, embedded }) {
+  const Container = embedded ? "section" : "main";
   const list = useRemoteList(getTimetable, user?.id, FIELDS);
   const [editId, setEditId] = useState(null);
   const save = async (values) => {
@@ -26,10 +27,10 @@ function TimetableContent({ user }) {
     try { await deleteTimetableEntry(id); list.setData((previous) => previous.filter((item) => item._id !== id)); if (editId === id) setEditId(null); toast.success("Study slot deleted."); return true; }
     catch (error) { toast.error(requestError(error, "Study slot could not be deleted. Try again.")); return false; }
   };
-  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6">
-    <PageHeader title="Your Timetable" />
+  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "min-h-screen bg-gray-950 px-4 pb-10 pt-28 text-white sm:px-6"}>
+    <PageHeader level={embedded ? 2 : 1} title="Your Timetable" />
     <SubjectForm key={editId || "new"} editData={list.data.find((item) => item._id === editId) || null} onAdd={save} onCancel={() => setEditId(null)} />
     <ListFeedback {...list} empty={!list.data.length} title="No study slots yet" description="Add a subject, weekday and time to plan your week.">{list.data.length > 0 && <TimeTable data={list.data} onEdit={setEditId} onDelete={remove} />}</ListFeedback>
-  </main>;
+  </Container>;
 }
-export default function TimeTablePage() { const { user } = useUser(); return <TimetableContent key={user?.id} user={user} />; }
+export default function TimeTablePage({ embedded = false }) { const { user } = useUser(); return <TimetableContent key={user?.id} user={user} embedded={embedded} />; }

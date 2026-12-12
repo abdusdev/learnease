@@ -12,7 +12,9 @@ import StatusText from "../../../components/ui/StatusText.jsx";
 import AttendanceSummary from "../components/AttendanceSummary.jsx";
 import { formatTime12h } from "../lib/display.js";
 const FIELDS = ["_id", "subject", "time"];
-function AttendanceContent({ user }) {
+function AttendanceContent({ user, embedded }) {
+  const Container = embedded ? "section" : "main";
+  const Heading = embedded ? "h3" : "h2";
   const list = useRemoteList(getTodayAttendance, user?.id, FIELDS);
   const [saving, setSaving] = useState(false);
   const [version, setVersion] = useState(0);
@@ -29,13 +31,13 @@ function AttendanceContent({ user }) {
     } catch (error) { toast.error(requestError(error, "Attendance could not be saved. Try again.")); }
     finally { pending.current = false; setSaving(false); }
   };
-  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6">
-    <PageHeader title="Your Activity" description="Today's classes and attendance." />
+  return <Container id={embedded ? undefined : "main-content"} tabIndex={embedded ? undefined : -1} className={embedded ? "min-w-0" : "mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6"}>
+    <PageHeader level={embedded ? 2 : 1} title="Your Activity" description="Today's classes and attendance." />
     {saving && <p role="status">Saving attendance…</p>}
     <ListFeedback {...list} empty={!list.data.length} title="No classes today" description="Plan a weekly study slot to see it here on the scheduled day." action={<Button to="/timetable">Open timetable</Button>}>
-      <div className="grid gap-4 md:grid-cols-3">{list.data.map((item) => <Card key={item._id} className="space-y-3"><h2 className="text-xl font-semibold">{item.subject}</h2><p className="text-muted">{formatTime12h(item.time)}</p><StatusText className="text-muted" state={item.attendanceStatus === "present" ? "complete" : item.attendanceStatus === "absent" ? "absent" : "incomplete"}>Status: {item.attendanceStatus === "present" ? "Present" : item.attendanceStatus === "absent" ? "Absent" : "Not recorded"}</StatusText><div className="flex flex-wrap gap-3"><Button disabled={saving || item.attendanceStatus === "present"} onClick={() => mark(item._id, "present")}>Present</Button><Button variant="secondary" disabled={saving || item.attendanceStatus === "absent"} onClick={() => mark(item._id, "absent")}>Absent</Button></div></Card>)}</div>
+      <div className="grid gap-4 md:grid-cols-3">{list.data.map((item) => <Card key={item._id} className="space-y-3"><Heading className="text-xl font-semibold">{item.subject}</Heading><p className="text-muted">{formatTime12h(item.time)}</p><StatusText className="text-muted" state={item.attendanceStatus === "present" ? "complete" : item.attendanceStatus === "absent" ? "absent" : "incomplete"}>Status: {item.attendanceStatus === "present" ? "Present" : item.attendanceStatus === "absent" ? "Absent" : "Not recorded"}</StatusText><div className="flex flex-wrap gap-3"><Button disabled={saving || item.attendanceStatus === "present"} onClick={() => mark(item._id, "present")}>Present</Button><Button variant="secondary" disabled={saving || item.attendanceStatus === "absent"} onClick={() => mark(item._id, "absent")}>Absent</Button></div></Card>)}</div>
     </ListFeedback>
-    <AttendanceSummary version={version} />
-  </main>;
+    <AttendanceSummary embedded={embedded} version={version} />
+  </Container>;
 }
-export default function AttendancePage() { const { user } = useUser(); return <AttendanceContent key={user?.id} user={user} />; }
+export default function AttendancePage({ embedded = false }) { const { user } = useUser(); return <AttendanceContent key={user?.id} user={user} embedded={embedded} />; }
