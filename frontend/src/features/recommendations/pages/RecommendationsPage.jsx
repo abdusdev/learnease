@@ -30,7 +30,7 @@ function RecommendationContent({ user }) {
     }
   };
   const form = useValidatedForm({ subject: "", comment: "" }, validateRecommendation, save);
-  return <main className="mx-auto min-h-screen max-w-5xl px-4 pb-10 pt-28 sm:px-6">
+  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-screen max-w-5xl px-4 pb-10 pt-28 sm:px-6">
     <PageHeader title="Study recommendations" description="Share practical study tips with other learners." />
     <Button onClick={() => setShowPopup(true)}><Plus size={18} aria-hidden="true" />Add recommendation</Button>
     <ConfirmDialog open={showPopup} title="Add recommendation" description="Share a subject and a helpful study tip." confirmLabel="Add recommendation" cancelLabel="Cancel" confirmVariant="primary" confirmForm={formId} busy={form.busy} busyLabel="Saving recommendation…" error={form.saveError} onCancel={() => { setShowPopup(false); form.reset(); }}>

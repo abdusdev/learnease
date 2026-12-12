@@ -32,6 +32,7 @@ const CertificatePage = lazy(() => import('../features/learning/pages/Certificat
 function AppLayout() {
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <RouteEffects />
       <Navbar />
    

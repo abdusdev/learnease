@@ -8,7 +8,7 @@ const Footer = () => {
         
         {/* Logo / Branding */}
         <div className="flex flex-col items-start">
-          <h1 className="text-xl font-bold mb-1">LearnEase</h1>
+          <p className="text-xl font-bold mb-1">LearnEase</p>
           <p className="text-gray-400 text-xs">
             Organize your student life, study smarter, and never miss an assignment.
           </p>
@@ -19,27 +19,27 @@ const Footer = () => {
           <h2 className="font-semibold mb-2 text-sm">Quick Links</h2>
           <ul className="space-y-1 text-gray-300 text-sm">
             <li>
-              <Link to="/" className="hover:text-amber-400 transition-colors">
+              <Link to="/" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/about" className="hover:text-amber-400 transition-colors">
+              <Link to="/about" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 About
               </Link>
             </li>
             <li>
-              <Link to="/timetable" className="hover:text-amber-400 transition-colors">
+              <Link to="/timetable" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Timetable
               </Link>
             </li>
             <li>
-              <Link to="/courselist" className="hover:text-amber-400 transition-colors">
+              <Link to="/courselist" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Courses
               </Link>
             </li>
             <li>
-              <Link to="/uploads" className="hover:text-amber-400 transition-colors">
+              <Link to="/uploads" className="inline-flex min-h-11 min-w-11 items-center rounded px-2 hover:text-amber-400 transition-colors">
                 Files
               </Link>
             </li>

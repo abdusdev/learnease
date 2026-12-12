@@ -15,8 +15,8 @@ class PageBoundary extends Component {
   }
 
   render() {
-    if (this.state.failed) return <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6"><h1 className="mb-6 text-3xl font-bold">Page unavailable</h1><ErrorState message="This page could not be loaded. Check your connection and reload to try again." onRetry={() => window.location.reload()} retryLabel="Reload page" /><Button to="/courselist" variant="secondary">Browse courses</Button></main>;
-    return <Suspense fallback={<main className="mx-auto min-h-[70vh] max-w-7xl px-4 pt-28 sm:px-6"><p role="status">Loading page…</p></main>}>{this.props.children}</Suspense>;
+    if (this.state.failed) return <main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-12 pt-28 sm:px-6"><h1 className="mb-6 text-3xl font-bold">Page unavailable</h1><ErrorState message="This page could not be loaded. Check your connection and reload to try again." onRetry={() => window.location.reload()} retryLabel="Reload page" /><Button to="/courselist" variant="secondary">Browse courses</Button></main>;
+    return <Suspense fallback={<main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-7xl px-4 pt-28 sm:px-6"><p role="status">Loading page…</p></main>}>{this.props.children}</Suspense>;
   }
 }
 

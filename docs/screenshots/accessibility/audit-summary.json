@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-12T13:47:31.804Z",
+  "environment": "Local Vite development app, Edge headless; Clerk, backend and YouTube isolated with deterministic fixtures. These are rendered-page snapshot accessibility scores, not performance/navigation audits or live Clerk/YouTube audits.",
+  "screens": [
+    {
+      "screen": "home",
+      "path": "/",
+      "score": 100,
+      "lighthouseVersion": "12.8.2",
+      "mode": "snapshot",
+      "width": 1280,
+      "failedAudits": []
+    },
+    {
+      "screen": "courses",
+      "path": "/courselist",
+      "score": 100,
+      "lighthouseVersion": "12.8.2",
+      "mode": "snapshot",
+      "width": 1280,
+      "failedAudits": []
+    },
+    {
+      "screen": "lesson",
+      "path": "/learn/java-basics/java-basics-lesson-1",
+      "score": 100,
+      "lighthouseVersion": "12.8.2",
+      "mode": "snapshot",
+      "width": 1280,
+      "failedAudits": []
+    },
+    {
+      "screen": "quiz",
+      "path": "/quiz/java-basics",
+      "score": 100,
+      "lighthouseVersion": "12.8.2",
+      "mode": "snapshot",
+      "width": 1280,
+      "failedAudits": []
+    }
+  ],
+  "axeRoutes": 14,
+  "widths": [
+    360,
+    1280
+  ]
+}

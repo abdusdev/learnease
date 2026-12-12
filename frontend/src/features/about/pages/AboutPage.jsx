@@ -3,14 +3,14 @@ import { Lightbulb, BookOpen, Sparkles, Users } from "lucide-react";
 
 const AboutPage = () => {
   return (
-    <div className="min-h-screen py-20 px-6 text-amber-50">
+    <main id="main-content" tabIndex={-1} className="min-h-screen py-20 px-6 text-amber-50">
       
       {/* Hero Section */}
       <div className="max-w-3xl mx-auto text-center mb-16">
         <div className="mt-10 flex items-center justify-center gap-3 mb-4 text-blue-500">
-          <Lightbulb size={30} />
-          <BookOpen size={30} />
-          <Sparkles size={30} />
+          <Lightbulb aria-hidden="true" size={30} />
+          <BookOpen aria-hidden="true" size={30} />
+          <Sparkles aria-hidden="true" size={30} />
         </div>
         <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
           About Learnease
@@ -31,10 +31,11 @@ const AboutPage = () => {
       </div>
 
       {/* Features Section */}
+      <h2 className="sr-only">Learning support</h2>
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
         
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <Lightbulb size={32} className="text-yellow-400" />
+          <Lightbulb aria-hidden="true" size={32} className="text-yellow-400" />
           <div>
             <h3 className="text-xl font-semibold mb-2 text-amber-50">Smart Tips</h3>
             <p className="text-amber-50/80">
@@ -44,7 +45,7 @@ const AboutPage = () => {
         </div>
 
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <BookOpen size={32} className="text-blue-400" />
+          <BookOpen aria-hidden="true" size={32} className="text-blue-400" />
           <div>
             <h3 className="text-xl font-semibold mb-2 text-amber-50">Curated Resources</h3>
             <p className="text-amber-50/80">
@@ -54,7 +55,7 @@ const AboutPage = () => {
         </div>
 
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <Sparkles size={32} className="text-pink-400" />
+          <Sparkles aria-hidden="true" size={32} className="text-pink-400" />
           <div>
             <h3 className="text-xl font-semibold mb-2 text-amber-50">Motivation</h3>
             <p className="text-amber-50/80">
@@ -64,7 +65,7 @@ const AboutPage = () => {
         </div>
 
         <div className="flex items-start gap-4 bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <Users size={32} className="text-green-400" />
+          <Users aria-hidden="true" size={32} className="text-green-400" />
           <div>
             <h3 className="text-xl font-semibold mb-2 text-amber-50">Community</h3>
             <p className="text-amber-50/80">
@@ -90,7 +91,7 @@ const AboutPage = () => {
         </a>
       </div>
 
-    </div>
+    </main>
   );
 };
 

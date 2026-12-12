@@ -7,7 +7,7 @@ export default function Breadcrumbs({ items }) {
       {items.map((item, index) => <li key={`${item.label}-${index}`} className="flex min-h-11 items-center gap-2">
         {index > 0 && <ChevronRight size={16} aria-hidden="true" />}
         {item.to && index < items.length - 1
-          ? <Link to={item.to} className="inline-flex min-h-11 items-center rounded px-1 underline underline-offset-4">{item.label}</Link>
+          ? <Link to={item.to} className="inline-flex min-h-11 min-w-11 items-center rounded px-1 underline underline-offset-4">{item.label}</Link>
           : <span aria-current={index === items.length - 1 ? "page" : undefined}>{item.label}</span>}
       </li>)}
     </ol>

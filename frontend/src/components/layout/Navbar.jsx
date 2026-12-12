@@ -55,7 +55,7 @@ export default function Navbar() {
   </>;
   const authControls = () => <>
     <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white hover:bg-blue-700">Sign in</Link></SignedOut>
-    <SignedIn><UserButton afterSignOutUrl="/" /></SignedIn>
+    <SignedIn><UserButton afterSignOutUrl="/" appearance={{ elements: { userButtonTrigger: "min-h-11 min-w-11" } }} /></SignedIn>
   </>;
   const handleEscape = (event) => {
     if (event.key !== "Escape") return;
