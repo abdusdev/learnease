@@ -65,3 +65,11 @@ Each My Learning card has one native Course options disclosure with Leave course
 How to test: enrol, complete a lesson and save a quiz score; note dates/progress. Open Course options → Leave course; cancel, then confirm. Check the card and totals update; press Undo within five seconds and check every value is unchanged. Repeat and let five seconds expire; refresh, re-enrol and check a fresh record. Leave two different courses and undo only one. Navigate during the window and undo from the toast. Reload/switch account before expiry and verify cancellation. Block storage writes at expiry and verify the failure/retained record. Closes #22.
 
 #22 validation: frontend lint/build and 65 frontend tests passed. Backend unchanged.
+
+## #27 — Player shortcuts
+
+The player alone supports N next, P previous and C mark complete. It uses existing lesson navigation and the exact completion button handler, including safe failure feedback. C is deliberately idempotent; it never unmarks a completed lesson. Keys are ignored while typing, focusing controls, composing, holding modifiers, repeating a key, or while a menu/dialog is open. Browser/YouTube shortcuts inside the cross-origin video are untouched. Shortcuts help lists the keys and a per-user/browser saved enable checkbox, allowing single-character shortcuts to be turned off. First/last boundaries match the existing buttons; N never invents a quiz transition.
+
+How to test: enrol and open the first lesson, focus the main content outside controls. P does nothing; N opens the next lesson; P returns; C marks it complete and C again does not undo it. Check My Learning progress. Open Shortcuts, read the keys, turn them off and check no action, refresh and verify the choice. Re-enable. Verify typing in an input/content-editable area, focusing buttons, holding Ctrl/Alt/Shift, opening help/other dialogs and holding a key do not act. At the last lesson N does nothing; Take the quiz still works. Shortcuts are absent on other pages. Closes #27.
+
+#27 validation: frontend lint/build and 66 frontend tests passed. Backend unchanged.

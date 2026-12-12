@@ -1,4 +1,5 @@
 import { Navigate, useLocation, useParams } from "react-router-dom";
+import { useRef } from 'react';
 import { useCourse } from "../../../hooks/useCourses.js";
 import useLearning from "../../../hooks/useLearning.js";
 import { courseLessons, formatDuration, lessonSeconds } from "../../courses/lib/courseOverview.js";
@@ -13,10 +14,12 @@ import PlayerSyllabus from "../components/PlayerSyllabus.jsx";
 import LessonCompletion from "../components/LessonCompletion.jsx";
 import LessonResume from "../components/LessonResume.jsx";
 import LessonNavigation from "../components/LessonNavigation.jsx";
+import LessonShortcuts from '../components/LessonShortcuts.jsx';
 
 export default function LessonPlayerPage() {
   const { courseId, lectureId } = useParams();
   const location = useLocation();
+  const completionRef = useRef(null);
   const { course, loading, error, retry } = useCourse(courseId);
   const learning = useLearning();
   const coursePath = `/course-page/${encodeURIComponent(courseId)}`;
@@ -39,8 +42,9 @@ export default function LessonPlayerPage() {
     <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
         <LessonVideo key={`${courseId}:${lectureId}`} lesson={lesson} courseTitle={course.courseTitle} />
-        <LessonCompletion key={`${learning.userId}:${courseId}:${lectureId}`} course={course} lesson={lesson} learning={learning} />
+        <LessonCompletion key={`${learning.userId}:${courseId}:${lectureId}`} course={course} lesson={lesson} learning={learning} completionRef={completionRef} />
         <LessonNavigation course={course} lectureId={lectureId} />
+        <LessonShortcuts key={learning.userId} userId={learning.userId} course={course} lectureId={lectureId} completed={learning.state[courseId].completedLectureIds.includes(lectureId)} completionRef={completionRef} />
         <div className="mt-6"><Button to={coursePath} variant="secondary">Back to course</Button></div>
       </div>
       <PlayerSyllabus key={courseId} course={course} lectureId={lectureId} completedLectureIds={learning.state[courseId].completedLectureIds} />

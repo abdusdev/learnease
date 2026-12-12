@@ -335,3 +335,5 @@ Study reminders (#47): the retained Notification.jsx now wraps AppLayout once un
 Help (#52): features/help/components/FirstTimeGuide.jsx uses the shared dialog once outside route boundaries; Navbar dispatches its reopen event. Guide visibility is per account/browser; About explains implemented flows and limits. Complex teacher lesson fields reuse FormField hints.
 
 Unenrolment (#22): CourseMenu in My Learning reuses ConfirmDialog and the existing learning resource in UndoDeleteProvider/deletionQueue. useLearning filters only pending removals; learningStore.unenrol commits after five seconds with existing checked storage writes. Undo therefore retains the entire original record, including legacy/unavailable course progress.
+
+Player shortcuts (#27): LessonShortcuts.jsx adds the scoped listener/help dialog and saved enable preference; lessonShortcuts.js filters events. It reuses adjacentLessons/lessonPlayerPath and the existing completion button ref/handler, with C marking only. ConfirmDialog accepts null cancelLabel for a single Done control.
