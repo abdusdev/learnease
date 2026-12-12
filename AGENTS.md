@@ -42,3 +42,12 @@ Acceptance criteria met, lint and build pass, works at 360px and 1280px widths, 
 - Read docs/module-map.md before starting an issue. Extend existing modules; do not rewrite them unless the issue says so.
 - Closely related issues may share one branch and pull request, listing Closes #n for each.
 - Commit with the repository owner's git identity only. No co-author or tool attribution lines.
+
+## Folder structure (from issue #57)
+- Follow `docs/module-map.md` for current file locations; GitHub issues written before #57 name the original files. Extend the moved modules.
+- Backend: `server.js` starts the server; `app.js` configures Express. Use `config/` for environment, database and Cloudinary setup; `routes/` for URL/controller mappings; `controllers/` for request/response handling; `services/` for business logic and database queries; `models/` for Mongoose schemas; `middleware/` for errors, uploads and validation; `utils/` for small shared helpers.
+- Backend module files use singular camelCase names plus a layer suffix, e.g. `userRecommendation.routes.js`, `userRecommendation.controller.js`, `userRecommendation.service.js`, `userRecommendation.model.js`. Preserve model/collection names and existing endpoint contracts. Services must not depend on Express request/response objects.
+- Return all API failures through `middleware/errorHandler.js` as `{ "message": "..." }` with the existing HTTP status. Use authored safe messages, log internal errors server-side, and never expose raw database, upload or configuration details.
+- Frontend: `app/` owns App and routing; `components/layout/` owns shared navigation, footer and route protection; `features/<name>/pages/` and `features/<name>/components/` own feature UI. Use PascalCase names for React component files, matching import case exactly.
+- Frontend API requests belong only in `services/<module>.service.js`, using `config.js`. Pages/components call those services rather than `fetch` directly. Preserve existing URL paths, request bodies and response handling.
+- Use `components/ui/` for reusable controls/dialogs, `hooks/` for reusable hooks, `lib/` for small helpers and the learning store, and `data/` for datasets. Add a folder only when there is a file to put in it. Keep feature-specific logic within its feature.
