@@ -1,20 +1,9 @@
-import { getCourses } from "../../../services/course.service.js";
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { useCourses } from "../../../hooks/useCourses.js";
+import CourseSyncStatus from "./CourseSyncStatus.jsx";
 
 function Courselist() {
-  const [data, setdata] = useState([]);
-
-  useEffect(() => {
-    async function getData() {
-      const response = await getCourses({
-        method: "GET"
-      });
-      const data = await response.json();
-      setdata(data);
-    }
-    getData();
-  }, []);
+  const { courses: data, loading, error, retry } = useCourses();
 
   return (
     <>
@@ -23,12 +12,13 @@ function Courselist() {
       </div>
 
       <div className="p-6 max-w-7xl mx-auto mt-[20px] md:mt-[30px] lg:mt-[40px] mb-[15px] lg:mb-[30px]">
-        {/* Courses Grid */}
+        <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
+      {/* Courses Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
           {data.map((item, index) => (
             <Link 
               key={index} 
-              to={`/course-page/${item._id}`} // yahan slug ya id use karo
+              to={`/course-page/${item.id}`} // yahan slug ya id use karo
               className="border border-gray-300 rounded-xl w-[300px] shadow-md bg-white hover:shadow-lg transition-shadow duration-300"
             >
               {/* Image Section */}

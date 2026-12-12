@@ -1,45 +1,21 @@
-import { getCourses } from "../../../services/course.service.js";
-import React from 'react';
-import { useState,useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { useCourses } from "../../../hooks/useCourses.js";
+import CourseSyncStatus from "./CourseSyncStatus.jsx";
 
 function Coursecard() {
-   const [data,setdata]=useState([]);
-
-   useEffect(()=>{
-
-async function getData() {
-  try {
-    const response = await getCourses();
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch courses");
-    }
-
-    const result = await response.json();
-
-    // ✅ Ensure array
-    setdata(Array.isArray(result) ? result : result.courses || []);
-  } catch (error) {
-    console.error(error);
-    setdata([]);
-  }
-}
-
-   getData();
-
-   },[])
+  const { courses: data, loading, error, retry } = useCourses();
 
   return (
     <div className="p-6 max-w-7xl mx-auto mt-[20px] md:mt-[30px] lg:mt-[40px] mb-[15px] lg:mb-[30px]">
         <p className='font-bold text-white text-center text-4xl mb-14 underline '>Course Section</p>
+      <CourseSyncStatus loading={loading} error={error} onRetry={retry} />
       {/* Courses Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
       
         {data.slice(-4).map((item, index) => (
           <Link
             key={index} 
-              to={`/course-page/${item._id}`} // yahan slug ya id use karo
+              to={`/course-page/${item.id}`} // yahan slug ya id use karo
               className="border border-gray-300 rounded-xl w-[300px] shadow-md bg-white hover:shadow-lg transition-shadow duration-300"
           >
             {/* Image Section */}

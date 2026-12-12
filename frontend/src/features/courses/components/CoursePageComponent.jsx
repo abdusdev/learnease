@@ -1,21 +1,12 @@
-import { getCourse } from "../../../services/course.service.js";
-import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { useCourse } from "../../../hooks/useCourses.js";
 import Sidecard from "./SideCard.jsx";
 
 function CoursePageComponent() {
   const { id } = useParams();
-  const [data, setData] = useState({});
-
-  useEffect(() => {
-    async function fetchCourse() {
-      const res = await getCourse(id);
-      const response = await res.json();
-      setData(response);
-    }
-    fetchCourse();
-  }, [id]);
-
+  const { course: data, loading, error, retry } = useCourse(id);
+  if (loading) return <main className="mx-auto min-h-screen max-w-7xl px-4 pt-28"><p role="status" className="text-white">Loading course…</p></main>;
+  if (!data) return <main className="mx-auto min-h-screen max-w-7xl px-4 pt-28 text-white"><h1 className="text-3xl font-bold">Course unavailable</h1><p role="alert" className="my-4">{error}</p><button onClick={retry} className="min-h-11 rounded bg-blue-600 px-4">Try again</button><Link to="/courselist" className="ml-4 inline-flex min-h-11 items-center underline">Back to courses</Link></main>;
   return (
     <div className="min-h-screen py-10 px-4 bg-gradient-to-b fr mt-16 overflow-x-hidden text-white">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10">
@@ -28,13 +19,7 @@ function CoursePageComponent() {
           </h1>
 
           {/* Short Description */}
-          <div
-            className="text-lg text-white/80"
-            dangerouslySetInnerHTML={{
-              __html:
-                (data?.courseDescription?.substring(0, 200) || "") + "...",
-            }}
-          />
+          <p className="text-lg text-white/80">{data.shortDescription}</p>
 
           {/* Course Structure */}
           <div>
