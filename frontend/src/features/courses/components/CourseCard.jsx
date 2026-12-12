@@ -1,7 +1,6 @@
 import { getCourses } from "../../../services/course.service.js";
 import React from 'react';
 import { useState,useEffect } from 'react';
-import { Rating } from 'react-simple-star-rating';
 import { Link } from 'react-router-dom';
 
 function Coursecard() {
@@ -55,17 +54,7 @@ async function getData() {
             {/* Content Section */}
             <div className="flex flex-col gap-3 p-4">
               <p className="font-semibold text-lg text-gray-800 h-[50px]">{item.courseTitle}</p>
-              <p className="text-sm text-gray-500">GreatStack</p>
-              <div className="flex items-center">
-                <Rating
-                  initialValue={4}
-                  readonly
-                  size={22}
-                  fillColor="gold"
-                  SVGstyle={{ display: "inline-block" }}
-                />
-              </div>
-              <p className="font-bold text-lg">${item.coursePrice}</p>
+              <p className="font-bold text-lg">Free</p>
             </div>
           </Link>
         ))}
