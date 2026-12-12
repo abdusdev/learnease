@@ -22,7 +22,7 @@ export default function MyLearningPage() {
     {!learning.isLoaded ? <><p role="status">Loading your learning…</p><Skeleton className="mt-4 h-64 w-full" /></>
       : learning.error ? <><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to="/courselist" variant="secondary">Browse courses</Button></>
         : <>
-          {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-amber-100">{learning.warning}</p>}
+          {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-warning">{learning.warning}</p>}
           <LearningSummary summary={learningSummary(learning.state, learning.courses)} loading={learning.coursesLoading} />
           {enrolments.length === 0 ? <EmptyState title="No enrolled courses yet" description="Choose a course and select Enrol in course to keep it here." action={<Button to="/courselist">Browse courses</Button>} />
             : <section aria-labelledby="enrolled-courses"><h2 id="enrolled-courses" className="sr-only">Enrolled courses</h2><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{enrolments.map(([courseId, record]) => {

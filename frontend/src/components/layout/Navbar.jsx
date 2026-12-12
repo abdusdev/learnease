@@ -32,7 +32,7 @@ export default function Navbar() {
     <NavLink to="/about" onClick={closeOnChoice} className={linkClass}>About</NavLink>
   </>;
   const authControls = () => <>
-    <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-white hover:bg-blue-700">Sign in</Link></SignedOut>
+    <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-ink hover:bg-blue-700">Sign in</Link></SignedOut>
     <SignedIn><UserButton afterSignOutUrl="/"><UserButton.MenuItems><UserButton.Action label="Your role" labelIcon={<Users size={18} />} onClick={() => { closeOnChoice(); navigate('/role'); }} /><UserButton.Action label="Quick guide" labelIcon={<CircleHelp size={18} />} onClick={() => { closeOnChoice(); window.dispatchEvent(new Event("learnease:open-guide")); }} /></UserButton.MenuItems></UserButton></SignedIn>
   </>;
   const handleEscape = (event) => {

@@ -100,21 +100,21 @@ useEffect(() => {
   if (upcoming.length === 0) return null;
 
   return (
-    <div className="mt-10 mx-5 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl">
+    <div className="mt-10 mx-5 p-6 bg-surface border border-outline rounded-2xl shadow-xl">
       <h2 className="text-3xl font-bold text-yellow-400 mb-6 text-center">Upcoming Assignments</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
         {upcoming.map(item => (
           <div
             key={item._id}
-            className="p-5 bg-gray-800 rounded-xl border border-gray-700 shadow-lg hover:shadow-yellow-500/20 transition"
+            className="p-5 bg-surface rounded-xl border border-outline shadow-lg hover:shadow-yellow-500/20 transition"
           >
             <h3 className="text-xl font-bold text-pink-400">{item.assignmentName}</h3>
-            <p className="text-gray-300 mt-2">
+            <p className="text-muted mt-2">
    {formatReadableDate(item.deadlineDate)}
 </p>
 
-            <p className="text-gray-300">{format12Hour(item.deadlineTime)}</p>
+            <p className="text-muted">{format12Hour(item.deadlineTime)}</p>
             <p className="text-lg font-semibold mt-4">
                <span className="text-green-400">{timers[item._id]}</span>
             </p>

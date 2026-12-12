@@ -46,13 +46,13 @@ const QuizzesTable = ({ data, onEdit, onDelete }) => {
   return (
     <Card as="div" className="mt-6 overflow-x-auto">
       <table className="w-full min-w-[500px] border-collapse">
-        <thead className="bg-gray-800 text-gray-400 text-sm uppercase tracking-wider">
+        <thead className="bg-surface text-muted text-sm uppercase tracking-wider">
           {table.getHeaderGroups().map((hg) => (
             <tr key={hg.id}>
               {hg.headers.map((header) => (
                 <th
                   key={header.id}
-                  className="py-4 px-4 border-b border-gray-700"
+                  className="py-4 px-4 border-b border-outline"
                 >
                   {flexRender(header.column.columnDef.header)}
                 </th>
@@ -64,12 +64,12 @@ const QuizzesTable = ({ data, onEdit, onDelete }) => {
           {table.getRowModel().rows.map((row, i) => (
             <tr
               key={row.id}
-              className={i % 2 === 0 ? "bg-gray-900" : "bg-gray-800 hover:bg-gray-700"}
+              className={i % 2 === 0 ? "bg-surface" : "bg-surface hover:bg-gray-700"}
             >
               {row.getVisibleCells().map((cell) => (
                 <td
                   key={cell.id}
-                  className="py-4 px-4 border-b border-gray-700 text-gray-200"
+                  className="py-4 px-4 border-b border-outline text-ink"
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </td>

@@ -12,7 +12,7 @@ export default function HowItWorks() {
     <h2 id="how-it-works" className="mb-6 text-2xl font-bold">Your learning path</h2>
     <ol className="grid gap-4 md:grid-cols-3">{steps.map((step, index) => {
       const Icon = step.icon;
-      return <li key={step.title}><Card className="h-full"><Icon className="mb-4 text-blue-300" aria-hidden="true" /><h3 className="mb-2 text-lg font-semibold">{index + 1}. {step.title}</h3><p className="text-muted">{step.description}</p></Card></li>;
+      return <li key={step.title}><Card className="h-full"><Icon className="mb-4 text-primary" aria-hidden="true" /><h3 className="mb-2 text-lg font-semibold">{index + 1}. {step.title}</h3><p className="text-muted">{step.description}</p></Card></li>;
     })}</ol>
   </section>;
 }

@@ -65,9 +65,9 @@ const HomeDashboard = () => {
           onClick={() => navigate(card.route)}
           className={`cursor-pointer ${card.bg} ${card.hover} rounded-2xl p-6 flex flex-col items-start gap-4 shadow-lg hover:shadow-xl transition-all duration-300`}
         >
-          <div className="p-4 bg-gray-900 rounded-full">{card.icon}</div>
-          <h3 className="text-xl font-semibold text-amber-50">{card.title}</h3>
-          <p className="text-gray-300">{card.description}</p>
+          <div className="p-4 bg-surface rounded-full">{card.icon}</div>
+          <h3 className="text-xl font-semibold text-ink">{card.title}</h3>
+          <p className="text-muted">{card.description}</p>
         </div>
       ))}
     </section>

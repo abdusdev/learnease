@@ -1,37 +1,41 @@
+@layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
 
 @theme {
-  --color-canvas: #070229;
-  --color-surface: #111827;
-  --color-primary: #2563eb;
-  --color-danger: #b91c1c;
-  --color-muted: #cbd5e1;
-  --color-field: #1e293b;
-  --color-outline: #64748b;
-  --radius-control: 0.625rem;
-  --radius-panel: 1rem;
-  --spacing-page: 1.5rem;
-  --text-page-title: 2rem;
+  --color-canvas: var(--le-canvas);
+  --color-surface: var(--le-surface);
+  --color-ink: var(--le-ink);
+  --color-muted: var(--le-muted);
+  --color-primary: var(--le-accent);
+  --color-accent-soft: var(--le-accentSoft);
+  --color-danger: var(--le-danger);
+  --color-warning: var(--le-warning);
+  --color-field: var(--le-surface);
+  --color-outline: var(--le-border);
+  --radius-control: var(--mantine-radius-sm);
+  --radius-panel: var(--mantine-radius-md);
+  --spacing-page: var(--mantine-spacing-lg);
+  --text-page-title: 1.75rem;
 }
 
-body { margin: 0; background: var(--color-canvas); color: #f8fafc; }
-/* Targets stay usable even at the smaller reading size. */
-:where(button, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea, summary, a) { min-height: 44px; }
-button { min-width: 44px; }
+@layer components {
+  body { margin: 0; }
+  a, button, summary, input, select, textarea, [tabindex] { scroll-margin-block: 5rem; }
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--le-accent); outline-offset: 3px; }
+  .skip-link { position: fixed; top: .5rem; left: 1rem; z-index: 1000; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; background: var(--le-surface); color: var(--le-accent); border: 2px solid currentColor; border-radius: var(--mantine-radius-sm); transform: translateY(-200%); }
+  .skip-link:focus { transform: translateY(0); }
+  .file-control { width: 100%; min-height: 44px; border: 1px solid var(--le-border); border-radius: var(--mantine-radius-sm); padding: .25rem; background: var(--le-surface); }
+  .file-control::file-selector-button { min-height: 44px; padding: .5rem .75rem; margin-right: .5rem; border: 0; border-radius: var(--mantine-radius-sm); background: var(--le-accentSoft); color: var(--le-accent); cursor: pointer; }
+  .app-page { width: 100%; min-width: 0; }
+  .app-page:focus { outline: none; }
+  .section-heading { margin: 0; }
+  .Toastify__toast-container { pointer-events: none; }
+  .Toastify__toast { pointer-events: auto; background: var(--le-surface); color: var(--le-ink); border: 1px solid var(--le-border); border-radius: var(--mantine-radius-md); font-family: var(--le-font); box-shadow: 0 4px 16px rgb(17 24 39 / 8%); }
+  .Toastify__close-button { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--le-muted); }
+  .Toastify__progress-bar { background: var(--le-accent); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-/* Two contrasting bands stay visible on the white navigation and dark content. */
-:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
-:where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin-block: 6rem; }
-@media (forced-colors: active) {
-  :focus-visible { outline-color: Highlight; box-shadow: none; }
-}
-.form-control { width: 100%; min-height: 44px; border: 1px solid var(--color-outline); border-radius: var(--radius-control); background: var(--color-field); color: #f8fafc; padding: .625rem .75rem; }
-.form-control::placeholder { color: var(--color-muted); }
-.skip-link { position: fixed; top: .5rem; left: 1rem; z-index: 100; display: inline-flex; min-height: 44px; align-items: center; padding: .5rem 1rem; border-radius: var(--radius-control); background: #fff; color: #1e3a8a; font-weight: 700; transform: translateY(-200%); }
-.skip-link:focus { transform: translateY(0); }
-input[type="file"]::file-selector-button { min-height: 44px; cursor: pointer; }
-.Toastify__close-button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
-.Toastify__toast-container { pointer-events: none; }
-.Toastify__toast { pointer-events: auto; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
