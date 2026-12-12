@@ -1,98 +1,31 @@
-import { useRef, useState } from "react";
-import { useUser } from "@clerk/clerk-react";
-import { File, FileText, UploadCloud } from "lucide-react";
-import { toast } from "react-toastify";
-import { getUploads, uploadFile } from "../../../services/upload.service.js";
-import Card from "../../../components/ui/Card.jsx";
-import FormField from "../../../components/ui/FormField.jsx";
-import { fileSizeLabel, fileTypeLabel } from "../lib/fileDetails.js";
-import SubmitButton from "../../../components/ui/SubmitButton.jsx";
-import DeleteAction from "../../../components/ui/DeleteAction.jsx";
-import { FILE_ACCEPT, FILE_HINT, validateFile } from "../lib/fileValidation.js";
-import useUndoableList from "../../../hooks/useUndoableList.js";
-import ListFeedback from "../../../components/ui/ListFeedback.jsx";
-import { readRecord, requestError } from "../../../lib/api.js";
-
-const FIELDS = ["_id", "name", "url"];
-function safeFileUrl(value) {
-  try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? url.href : null; } catch { return null; }
-}
-
+import { useRef, useState } from 'react';
+import { useUser } from '@clerk/clerk-react';
+import { Anchor, Box, Group, Loader, Paper, Progress, Stack, Text } from '@mantine/core';
+import { File, UploadCloud } from 'lucide-react';
+import { toast } from 'react-toastify';
+import { getUploads, uploadFile } from '../../../services/upload.service.js';
+import FileField from '../../../components/ui/FileField.jsx';
+import DataTable from '../../../components/ui/DataTable.jsx';
+import SubmitButton from '../../../components/ui/SubmitButton.jsx';
+import DeleteAction from '../../../components/ui/DeleteAction.jsx';
+import { fileSizeLabel, fileTypeLabel } from '../lib/fileDetails.js';
+import { FILE_ACCEPT, FILE_HINT, validateFile } from '../lib/fileValidation.js';
+import useUndoableList from '../../../hooks/useUndoableList.js';
+import ListFeedback from '../../../components/ui/ListFeedback.jsx';
+import { readRecord, requestError } from '../../../lib/api.js';
+const FIELDS = ['_id', 'name', 'url'];
+function safeFileUrl(value) { try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) ? url.href : null; } catch { return null; } }
 function UploadContent({ user }) {
-  const list = useUndoableList(getUploads, user?.id, FIELDS, "files");
-  const files = list.data;
-  const setFiles = list.setData;
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [error, setError] = useState("");
-  const [saveError, setSaveError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(null);
-  const [dragging, setDragging] = useState(false);
-  const pending = useRef(false);
-  const fileInput = useRef(null);
-  const chooseFile = (files, dropped = false) => {
-    if (pending.current) return;
-    setSaveError("");
-    if (files.length > 1) { setError("Choose one file at a time."); return; }
-    const file = files[0] || null;
-    setSelectedFile(file);
-    setError(file ? validateFile(file) : "");
-    if (dropped && fileInput.current) {
-      try { const transfer = new DataTransfer(); if (file) transfer.items.add(file); fileInput.current.files = transfer.files; }
-      catch { fileInput.current.value = ""; }
-    }
-  };
-  const handleUpload = async (event) => {
-    event.preventDefault();
-    if (pending.current || !user) return;
-    const message = validateFile(selectedFile);
-    setError(message);
-    if (message) { fileInput.current?.focus(); return; }
-    pending.current = true;
-    setLoading(true);
-    setProgress({ percent: null, phase: "uploading" });
-    setSaveError("");
-    const body = new FormData();
-    body.append("file", selectedFile);
-    body.append("userId", user.id);
-    try {
-      const response = await uploadFile(body, { onProgress: setProgress });
-      const newFile = await readRecord(response, FIELDS);
-      setFiles((previous) => [newFile, ...previous]);
-      setSelectedFile(null);
-      if (fileInput.current) fileInput.current.value = "";
-      toast.success("File uploaded.");
-    } catch (error) {
-      const message = `${requestError(error, "File could not be uploaded. Try again.")} Your file is still selected.`;
-      setSaveError(message);
-      toast.error(message);
-    } finally { pending.current = false; setLoading(false); setProgress(null); }
-  };
-  const handleDelete = (id) => {
-    const record = files.find((file) => file._id === id);
-    return record ? list.queueDelete(record, `File: ${record.name}`, `Delete file: ${record.name}`) : false;
-  };
-  return <div className="space-y-8">
-    <Card as="form" noValidate onSubmit={handleUpload} className="mx-auto flex max-w-md flex-col gap-4">
-      <div role="group" aria-label="File upload area" aria-disabled={loading} onDragOver={(event) => { event.preventDefault(); if (!pending.current) setDragging(true); }} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }} onDrop={(event) => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files.length) chooseFile([...event.dataTransfer.files], true); else if (!pending.current) setError("Drop a supported file from your device."); }} className={`space-y-4 rounded-control border-2 border-dashed p-4 ${dragging ? "border-outline bg-accent-soft" : "border-outline bg-field"}`}>
-        <p className="flex items-center gap-2 font-semibold"><UploadCloud size={22} aria-hidden="true" />Choose or drop a file</p>
-        <p className="text-sm text-muted">Drag one file into this box, or select it with the file field below.</p>
-        <FormField label="Study file" name="file" type="file" inputRef={fileInput} accept={FILE_ACCEPT} hint={FILE_HINT} error={error} disabled={loading} onChange={(event) => chooseFile([...event.target.files])} required />
-      </div>
-      {selectedFile && <p className="text-sm text-muted [overflow-wrap:anywhere]">Selected: {selectedFile.name} · {fileTypeLabel(selectedFile)} · {fileSizeLabel(selectedFile.size)}</p>}
-      {progress && <div className="space-y-2"><p role="status">{progress.phase === "processing" || progress.percent === 100 ? "Almost done. Saving your file…" : progress.percent === null ? "Uploading…" : `Uploading: ${progress.percent}%`}</p><progress aria-label="Upload progress" max={100} value={progress.percent ?? undefined} className="h-3 w-full" /></div>}
-      {saveError && <p role="alert" className="text-danger">{saveError}</p>}
-      <SubmitButton busy={loading} busyLabel={progress?.phase === "processing" ? "Saving file…" : "Uploading file…"}>Upload file</SubmitButton>
-    </Card>
-    <ListFeedback {...list} empty={!files.length} title="No notes or files yet" description="Choose a supported file above to upload it."><div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">{files.map((file) => <Card key={file._id} className="flex min-w-0 flex-col items-center gap-4">
-      <div className="flex h-32 w-full items-center justify-center">{safeFileUrl(file.url) && /\.(jpg|jpeg|png|gif|webp)$/i.test(file.url) ? <img src={safeFileUrl(file.url)} alt={file.name} className="h-full w-full rounded-control object-contain" /> : /\.pdf$/i.test(file.url) ? <FileText size={48} aria-hidden="true" /> : <File size={48} aria-hidden="true" />}</div>
-      <p className="w-full text-center text-sm text-muted [overflow-wrap:anywhere]">{file.name}</p>
-      <p className="w-full text-center text-sm text-muted [overflow-wrap:anywhere]">{fileTypeLabel(file)}</p>
-      <div className="flex flex-wrap gap-2">{safeFileUrl(file.url) ? <a aria-label={`Preview ${file.name} (new tab)`} href={/\.pdf$/i.test(file.url) ? safeFileUrl(file.url) : `https://docs.google.com/viewer?url=${encodeURIComponent(safeFileUrl(file.url))}&embedded=true`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-ink">Preview</a> : <p className="text-sm text-muted">File preview unavailable.</p>}<DeleteAction undoable name={file.name} actionLabel="Delete file" onDelete={() => handleDelete(file._id)} /></div>
-    </Card>)}</div></ListFeedback>
-  </div>;
+  const list = useUndoableList(getUploads, user?.id, FIELDS, 'files'); const [selected, setSelected] = useState(null), [error, setError] = useState(''), [saveError, setSaveError] = useState(''), [busy, setBusy] = useState(false), [progress, setProgress] = useState(null), [dragging, setDragging] = useState(false); const pending = useRef(false), input = useRef(null);
+  function choose(files) { if (pending.current) return; setSaveError(''); if (files.length > 1) { setError('Choose one file at a time.'); return; } const file = files[0] || null; setSelected(file); setError(file ? validateFile(file) : ''); }
+  async function upload(event) {
+    event.preventDefault(); if (pending.current || !user) return; const message = validateFile(selected); setError(message); if (message) { input.current?.focus(); return; }
+    pending.current = true; setBusy(true); setProgress({ percent: null, phase: 'uploading' }); setSaveError(''); const body = new FormData(); body.append('file', selected); body.append('userId', user.id);
+    try { const saved = await readRecord(await uploadFile(body, { onProgress: setProgress }), FIELDS); list.setData(previous => [saved, ...previous]); setSelected(null); toast.success('File uploaded.'); }
+    catch (error) { const message = `${requestError(error, 'File could not be uploaded. Try again.')} Your file is still selected.`; setSaveError(message); toast.error(message); }
+    finally { pending.current = false; setBusy(false); setProgress(null); }
+  }
+  function remove(id) { const record = list.data.find(item => item._id === id); return record ? list.queueDelete(record, `File: ${record.name}`, `Delete file: ${record.name}`) : false; }
+  return <Stack gap="xl"><Paper component="form" noValidate onSubmit={upload} aria-busy={busy}><Stack gap="md"><Box role="group" aria-label="File upload area" aria-disabled={busy} onDragOver={event => { event.preventDefault(); if (!pending.current) setDragging(true); }} onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }} onDrop={event => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files.length) choose([...event.dataTransfer.files]); else if (!pending.current) setError('Drop a supported file from your device.'); }} p="md" style={{ border: `1px dashed ${dragging ? 'var(--le-accent)' : 'var(--le-border)'}`, borderRadius: 'var(--mantine-radius-sm)', background: dragging ? 'var(--le-accentSoft)' : undefined }}><Group gap="sm" mb="md"><UploadCloud size={22} aria-hidden="true" /><Text fw={550}>Choose or drop one file</Text></Group><FileField label="Study file" inputRef={input} value={selected} onChange={file => choose(file ? [file] : [])} accept={FILE_ACCEPT} hint={FILE_HINT} error={error} disabled={busy} required /></Box>{selected && <Text size="sm" c="dimmed" style={{ overflowWrap: 'anywhere' }}>{selected.name} · {fileTypeLabel(selected)} · {fileSizeLabel(selected.size)}</Text>}{progress && <Stack gap="xs"><Group gap="sm">{progress.percent === null && <Loader size="sm" />}<Text role="status" size="sm">{progress.phase === 'processing' || progress.percent === 100 ? 'Almost done. Saving your file…' : progress.percent === null ? 'Uploading…' : `Uploading: ${progress.percent}%`}</Text></Group>{progress.percent !== null && <Progress value={progress.percent} aria-label="Upload progress" />}</Stack>}{saveError && <Text role="alert" c="red.8">{saveError}</Text>}<div><SubmitButton busy={busy} busyLabel={progress?.phase === 'processing' ? 'Saving file…' : 'Uploading file…'}>Upload file</SubmitButton></div></Stack></Paper><Paper p={0}><ListFeedback inset {...list} empty={!list.data.length} title="No files yet" description="Choose a supported file above to upload it.">{list.data.length > 0 && <DataTable label="Your saved study files" rows={list.data} minWidth={600} columns={[{ key: 'name', label: 'File', render: file => <Group gap="sm" wrap="nowrap"><File size={20} aria-hidden="true" /><Text size="sm" style={{ overflowWrap: 'anywhere' }}>{file.name}</Text></Group> }, { key: 'type', label: 'Type', render: file => fileTypeLabel(file) }, { key: 'actions', label: 'Actions', render: file => <Group gap="sm" wrap="nowrap">{safeFileUrl(file.url) ? <Anchor aria-label={`Preview ${file.name} (new tab)`} href={/\.pdf$/i.test(file.url) ? safeFileUrl(file.url) : `https://docs.google.com/viewer?url=${encodeURIComponent(safeFileUrl(file.url))}&embedded=true`} target="_blank" rel="noopener noreferrer" size="sm" style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>Preview</Anchor> : <Text size="sm">Preview unavailable</Text>}<DeleteAction undoable name={file.name} actionLabel="Delete file" onDelete={() => remove(file._id)} /></Group> }]} />}</ListFeedback></Paper></Stack>;
 }
-export default function UploadComponent() {
-  const { user } = useUser();
-  return <UploadContent key={user?.id} user={user} />;
-}
+export default function UploadComponent() { const { user } = useUser(); return <UploadContent key={user?.id} user={user} />; }
