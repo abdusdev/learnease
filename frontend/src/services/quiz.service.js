@@ -1,11 +1,11 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getQuizReminders(userId) {
-  return fetch(`${API_URL}/quizzes/getall/${userId}`);
+export function getQuizReminders(userId, options) {
+  return apiFetch(`/quizzes/getall/${userId}`, options);
 }
 
 export function addQuizReminder(data) {
-  return fetch(`${API_URL}/quizzes/addnew`, {
+  return apiFetch(`/quizzes/addnew`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -13,7 +13,7 @@ export function addQuizReminder(data) {
 }
 
 export function updateQuizReminder(id, data) {
-  return fetch(`${API_URL}/quizzes/update/${id}`, {
+  return apiFetch(`/quizzes/update/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -21,5 +21,5 @@ export function updateQuizReminder(id, data) {
 }
 
 export function deleteQuizReminder(id) {
-  return fetch(`${API_URL}/quizzes/delete/${id}`, { method: "DELETE" });
+  return apiFetch(`/quizzes/delete/${id}`, { method: "DELETE" });
 }

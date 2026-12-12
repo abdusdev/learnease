@@ -10,6 +10,7 @@ import FormField from "../../../components/ui/FormField.jsx";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog.jsx";
 import useValidatedForm from "../../../hooks/useValidatedForm.js";
 import { validateRecommendation } from "../../planner/lib/validation.js";
+import { readRecord, requestError } from "../../../lib/api.js";
 
 function RecommendationContent({ user }) {
   const [showPopup, setShowPopup] = useState(false);
@@ -18,13 +19,13 @@ function RecommendationContent({ user }) {
   const save = async (values) => {
     try {
       const response = await addUserRecommendation({ ...values, userId: user.id });
-      if (!response.ok) throw new Error("Save failed");
+      await readRecord(response, ["_id", "subject", "comment"]);
       setVersion((current) => current + 1);
       setShowPopup(false);
       toast.success("Recommendation added.");
       return true;
-    } catch {
-      toast.error("Recommendation could not be saved. Try again.");
+    } catch (error) {
+      toast.error(requestError(error, "Recommendation could not be saved. Try again."));
       return false;
     }
   };

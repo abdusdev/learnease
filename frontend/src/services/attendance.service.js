@@ -1,15 +1,15 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getTodayAttendance(userId) {
-  return fetch(`${API_URL}/attendance/today/${userId}`);
+export function getTodayAttendance(userId, options) {
+  return apiFetch(`/attendance/today/${userId}`, options);
 }
 
-export function getAttendanceSummary(userId) {
-  return fetch(`${API_URL}/attendance/summary/${userId}`);
+export function getAttendanceSummary(userId, options) {
+  return apiFetch(`/attendance/summary/${userId}`, options);
 }
 
 export function markAttendance(data) {
-  return fetch(`${API_URL}/attendance/mark`, {
+  return apiFetch(`/attendance/mark`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),

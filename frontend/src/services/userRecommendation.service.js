@@ -1,11 +1,11 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getUserRecommendations() {
-  return fetch(`${API_URL}/userRecommendations/getAll`);
+export function getUserRecommendations(options) {
+  return apiFetch(`/userRecommendations/getAll`, options);
 }
 
 export function addUserRecommendation(data) {
-  return fetch(`${API_URL}/userRecommendations/add`, {
+  return apiFetch(`/userRecommendations/add`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -13,5 +13,5 @@ export function addUserRecommendation(data) {
 }
 
 export function deleteUserRecommendation(id, userId) {
-  return fetch(`${API_URL}/userRecommendations/delete/${id}/${userId}`, { method: "DELETE" });
+  return apiFetch(`/userRecommendations/delete/${id}/${userId}`, { method: "DELETE" });
 }

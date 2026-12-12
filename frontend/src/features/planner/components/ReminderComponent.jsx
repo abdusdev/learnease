@@ -1,7 +1,9 @@
 import { getQuizReminders } from "../../../services/quiz.service.js";
 import { getAssignments } from "../../../services/assignment.service.js";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { readList, requestError } from "../../../lib/api.js";
+import ErrorState from "../../../components/ui/ErrorState.jsx";
 import { useUser } from "@clerk/clerk-react";
 
 const parseDateTime = (date, time) => {
@@ -13,18 +15,22 @@ const parseDateTime = (date, time) => {
 const UpcomingAlerts = () => {
   const { user } = useUser();
   const shownIds = useRef(new Set());
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!user) return;
-
+    let active = true;
+    const controller = new AbortController();
+    setError("");
     shownIds.current = new Set();
 
     const fetchAll = async () => {
       const [quizzes, assignments] = await Promise.all([
-        getQuizReminders(user.id).then(r => r.json()),
-        getAssignments(user.id).then(r => r.json()),
+        getQuizReminders(user.id, { signal: controller.signal }).then((response) => readList(response, ["_id", "quizName", "quizDate", "quizTime"])),
+        getAssignments(user.id, { signal: controller.signal }).then((response) => readList(response, ["_id", "assignmentName", "deadlineDate", "deadlineTime"])),
       ]);
-
+      if (!active) return;
       const now = new Date();
       const newAlerts = [];
 
@@ -49,12 +55,13 @@ const UpcomingAlerts = () => {
       newAlerts.forEach((item) => toast.info(item.text, { toastId: `planner-reminder-${user.id}-${item.id}` }));
     };
 
-    fetchAll();
-    const interval = setInterval(fetchAll, 60000);
-    return () => clearInterval(interval);
-  }, [user]);
+    const refresh = () => fetchAll().catch((error) => { if (active) setError(requestError(error)); });
+    refresh();
+    const interval = setInterval(refresh, 60000);
+    return () => { active = false; controller.abort(); clearInterval(interval); };
+  }, [user, attempt]);
 
-  return null;
+  return error ? <ErrorState message={error} onRetry={() => setAttempt((value) => value + 1)} /> : null;
 };
 
 export default UpcomingAlerts;

@@ -1,33 +1,39 @@
+import { formatTime12h as format12Hour } from "../lib/display.js";
 import { getTimetable } from "../../../services/timetable.service.js";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
+import { readList, requestError } from "../../../lib/api.js";
+import ErrorState from "../../../components/ui/ErrorState.jsx";
 
 
 const NextClassReminder = () => {
   const { user } = useUser();
   const [upcoming, setUpcoming] = useState([]);
   const [timers, setTimers] = useState({});
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
 
 
   // Convert 24-hour string ("22:00") to 12-hour with AM/PM
-  function format12Hour(timeStr) {
-    let [hour, minute] = timeStr.split(":").map(Number);
-    const ampm = hour >= 12 ? "PM" : "AM";
-    hour = hour % 12 || 12; // Convert 0 → 12
-    return `${hour}:${minute.toString().padStart(2, "0")} ${ampm}`;
-  }
+
 
   // Fetch timetable
   useEffect(() => {
     if (!user) return;
-
-    getTimetable(user.id)
-      .then(res => res.json())
+    let active = true;
+    const controller = new AbortController();
+    setLoading(true);
+    setError("");
+    getTimetable(user.id, { signal: controller.signal })
+      .then((response) => readList(response, ["_id", "subject", "day", "time"]))
       .then(data => {
+        if (!active) return;
         const sorted = getUpcomingClasses(data);
         setUpcoming(sorted.slice(0, 3)); // Only 3 classes
-      });
-  }, [user]);
+      }).catch((error) => { if (active) setError(requestError(error)); }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; controller.abort(); };
+  }, [user, attempt]);
 
   // Countdown for all 3 classes
   useEffect(() => {
@@ -102,6 +108,8 @@ const NextClassReminder = () => {
   return result;
 }
 
+  if (loading) return <p role="status">Loading upcoming classes…</p>;
+  if (error) return <ErrorState message={error} onRetry={() => setAttempt((value) => value + 1)} />;
   if (upcoming.length === 0) return null;
 
   return (

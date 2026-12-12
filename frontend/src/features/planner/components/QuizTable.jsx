@@ -4,34 +4,18 @@ import DeleteAction from "../../../components/ui/DeleteAction.jsx";
 import { deleteQuizReminder } from "../../../services/quiz.service.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { toast } from "react-toastify";
-
-//  Helper to convert 24h -> 12h
-const formatTime12h = (time24) => {
-  if (!time24) return "";
-  const [hour, min] = time24.split(":").map(Number);
-  const ampm = hour >= 12 ? "PM" : "AM";
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${hour12}:${min.toString().padStart(2, "0")} ${ampm}`;
-};
-
-//  Helper to format date as "Dec 13, 2025"
-const formatDateReadable = (dateStr) => {
-  if (!dateStr) return "";
-  const d = new Date(dateStr);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-};
+import { requestError } from "../../../lib/api.js";
+import { formatDateReadable, formatTime12h } from "../lib/display.js";
 
 const QuizzesTable = ({ data, onEdit, onDeleteSuccess }) => {
   const handleDelete = async (id) => {
     try {
-      const res = await deleteQuizReminder(id);
-      if (!res.ok) throw new Error("Delete failed");
+      await deleteQuizReminder(id);
       onDeleteSuccess(id);
       toast.success("Quiz reminder deleted.");
       return true;
     } catch (err) {
-      console.error("Error deleting quiz:", err);
-      toast.error("Quiz reminder could not be deleted. Try again.");
+      toast.error(requestError(err, "Quiz reminder could not be deleted. Try again."));
       return false;
     }
   };

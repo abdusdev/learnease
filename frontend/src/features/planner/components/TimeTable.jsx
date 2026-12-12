@@ -1,6 +1,7 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
+import { formatTime12h } from "../lib/display.js";
 import {
   flexRender,
   getCoreRowModel,
@@ -8,14 +9,6 @@ import {
 } from "@tanstack/react-table";
 
 const TimeTable = ({ data, onDelete, onEdit }) => {
-
-  //  Helper function to convert 24h -> 12h
-  const formatTime12h = (time24) => {
-    const [hour, min] = time24.split(":").map(Number);
-    const ampm = hour >= 12 ? "PM" : "AM";
-    const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-    return `${hour12}:${min.toString().padStart(2, "0")} ${ampm}`;
-  };
 
   const columns = [
     { accessorKey: "subject", header: "Subject" },

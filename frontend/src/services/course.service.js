@@ -1,4 +1,4 @@
-import { API_URL } from "../config.js";
+import { apiFetch, readJson } from "../lib/api.js";
 import { courses as localCourses } from "../data/courses.js";
 import { sanitizeDescription } from "../lib/courseDescription.js";
 import { isTeacherCourse, mergeTeacherCourses } from "../lib/courseCatalog.js";
@@ -42,15 +42,7 @@ export function normalizeCourse(raw) {
 }
 
 async function request(path) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch(`${API_URL}${path}`, { signal: controller.signal });
-    if (!response.ok) throw new Error(response.status === 404 ? "Course not found." : "Server courses could not be loaded.");
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
+  return readJson(await apiFetch(path, { timeoutMs: 8000 }));
 }
 
 function mergeCourses(incoming) {
@@ -86,7 +78,7 @@ export function loadCourse(id, force = false) {
       if (!course) throw new Error("Invalid course response");
       publish({ courses: mergeCourses([course]) });
     })
-    .catch((error) => publish({ courseErrors: { ...state.courseErrors, [id]: error.message === "Course not found." ? error.message : "This course could not be loaded. Try again or choose a built-in course." } }))
+    .catch((error) => publish({ courseErrors: { ...state.courseErrors, [id]: error.status === 404 || error.message === "Course not found." ? "Course not found." : "This course could not be loaded. Try again or choose a built-in course." } }))
     .finally(() => detailRequests.delete(id));
   detailRequests.set(id, task);
   return task;

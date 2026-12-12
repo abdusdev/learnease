@@ -1,44 +1,15 @@
-import { getAttendanceSummary } from "../../../services/attendance.service.js";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
-
-
-const AttendanceSummary = () => {
+import { getAttendanceSummary } from "../../../services/attendance.service.js";
+import useRemoteList from "../../../hooks/useRemoteList.js";
+import ListFeedback from "../../../components/ui/ListFeedback.jsx";
+import Card from "../../../components/ui/Card.jsx";
+const FIELDS = ["subject"];
+const count = (value) => Number.isFinite(value) ? value : "Not available";
+export default function AttendanceSummary({ version = 0 }) {
   const { user } = useUser();
-  const [summary, setSummary] = useState([]);
-
-
-  useEffect(() => {
-    if (!user) return;
-
-    getAttendanceSummary(user.id)
-      .then(res => res.json())
-      .then(data => setSummary(data))
-      .catch(err => console.log(err));
-  }, [user]);
-
-  if (summary.length === 0) return null;
-
-  return (
-    <div className="mt-16 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl mx-5">
-      <h2 className="text-3xl font-bold text-purple-400 mb-6 text-center">Attendance Summary (Course-wise)</h2>
-
-      <div className="grid md:grid-cols-3 gap-4">
-        {summary.map((course, i) => (
-          <div key={i} className="p-5 bg-gray-800 border border-gray-700 rounded-xl shadow-md">
-            <h3 className="text-xl font-bold text-yellow-400">{course.subject}</h3>
-
-            <p className="text-gray-300 mt-2">Present: {course.present}</p>
-            <p className="text-gray-300">Absent: {course.absent}</p>
-
-            <p className="mt-3 text-lg font-bold text-blue-400">
-              Attendance: {course.percentage}%
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default AttendanceSummary;
+  const list = useRemoteList(getAttendanceSummary, user?.id, FIELDS);
+  const { retry } = list;
+  useEffect(() => { if (version) retry(); }, [version, retry]);
+  return <section className="mt-10"><h2 className="text-2xl font-bold">Attendance summary</h2><ListFeedback {...list} empty={!list.data.length} title="No attendance summary yet" description="Your totals will appear after study slots and attendance are recorded."><div className="grid gap-4 md:grid-cols-3">{list.data.map((item, index) => <Card key={`${item.subject}-${index}`} className="space-y-2"><h3 className="text-xl font-semibold">{item.subject}</h3><p className="text-muted">Present: {count(item.present)}</p><p className="text-muted">Absent: {count(item.absent)}</p><p className="font-semibold">Attendance: {Number.isFinite(item.percentage) ? `${item.percentage}%` : "Not available"}</p></Card>)}</div></ListFeedback></section>;
+}

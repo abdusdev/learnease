@@ -1,11 +1,11 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getTimetable(userId) {
-  return fetch(`${API_URL}/timetable/getall/${userId}`);
+export function getTimetable(userId, options) {
+  return apiFetch(`/timetable/getall/${userId}`, options);
 }
 
 export function addTimetableEntry(data) {
-  return fetch(`${API_URL}/timetable/addnew`, {
+  return apiFetch(`/timetable/addnew`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -13,7 +13,7 @@ export function addTimetableEntry(data) {
 }
 
 export function updateTimetableEntry(id, data) {
-  return fetch(`${API_URL}/timetable/update/${id}`, {
+  return apiFetch(`/timetable/update/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -21,5 +21,5 @@ export function updateTimetableEntry(id, data) {
 }
 
 export function deleteTimetableEntry(id) {
-  return fetch(`${API_URL}/timetable/delete/${id}`, { method: "DELETE" });
+  return apiFetch(`/timetable/delete/${id}`, { method: "DELETE" });
 }

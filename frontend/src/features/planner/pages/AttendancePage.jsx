@@ -1,132 +1,39 @@
-import { getTodayAttendance, markAttendance as saveAttendance } from "../../../services/attendance.service.js";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useUser } from "@clerk/clerk-react";
-import AttendanceSummary from "../components/AttendanceSummary.jsx";
 import { toast } from "react-toastify";
-
-
-const Attendance = () => {
-  const { user } = useUser();
-  const [todayClasses, setTodayClasses] = useState([]);
-
-
-  // Fetch today's classes + attendance
-  useEffect(() => {
-    if (!user) return;
-
-    getTodayAttendance(user.id)
-      .then(res => res.json())
-      .then(data => setTodayClasses(data))
-      .catch(err => console.log(err));
-  }, [user]);
-
-  const markAttendance = async (classId, status) => {
+import { getTodayAttendance, markAttendance } from "../../../services/attendance.service.js";
+import { readRecord, requestError } from "../../../lib/api.js";
+import useRemoteList from "../../../hooks/useRemoteList.js";
+import PageHeader from "../../../components/ui/PageHeader.jsx";
+import Card from "../../../components/ui/Card.jsx";
+import Button from "../../../components/ui/Button.jsx";
+import ListFeedback from "../../../components/ui/ListFeedback.jsx";
+import AttendanceSummary from "../components/AttendanceSummary.jsx";
+const FIELDS = ["_id", "subject", "time"];
+function AttendanceContent({ user }) {
+  const list = useRemoteList(getTodayAttendance, user?.id, FIELDS);
+  const [saving, setSaving] = useState(false);
+  const [version, setVersion] = useState(0);
+  const pending = useRef(false);
+  const mark = async (classId, status) => {
+    if (pending.current) return;
+    pending.current = true;
+    setSaving(true);
     try {
-    const res = await saveAttendance({ userId: user.id, classId, status });
-    if (!res.ok) throw new Error("Save failed");
-    const updated = await res.json();
-
-    setTodayClasses(prev =>
-      prev.map(cls =>
-        cls._id === updated.classId ? { ...cls, attendanceStatus: status } : cls
-      )
-    );
-    toast.success("Attendance saved.");
-    } catch {
-      toast.error("Attendance could not be saved. Try again.");
-    }
+      const record = await readRecord(await markAttendance({ userId: user.id, classId, status }), ["classId", "status"]);
+      list.setData((previous) => previous.map((item) => item._id === record.classId ? { ...item, attendanceStatus: record.status } : item));
+      setVersion((value) => value + 1);
+      toast.success("Attendance saved.");
+    } catch (error) { toast.error(requestError(error, "Attendance could not be saved. Try again.")); }
+    finally { pending.current = false; setSaving(false); }
   };
-
-  if (todayClasses.length === 0)
-    return (
-      <div className="mt-[120px] text-center text-gray-300">
-        <h1 className="mb-4 text-4xl font-bold text-white">Your Activity</h1>
-        <h2 className="text-3xl font-bold text-blue-400">No Classes Today</h2>
-        <p className="mt-2">Your attendance will be displayed here once classes are scheduled.</p>
-        <AttendanceSummary />
-      </div>
-    );
-
-  return (
-    <div className="mt-[100px] mx-5 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl">
-
-      {/* HEADER SECTION */}
-      <div className="text-center mb-10">
-        <h1 className="text-4xl font-extrabold text-yellow-400 drop-shadow-lg">
-           Your Activity
-        </h1>
-
-        <p className="text-gray-300 mt-3 text-lg">
-          Here are today’s classes along with your attendance status.
-        </p>
-
-        <p className="text-blue-400 mt-1 font-medium">
-          Discipline is the key to success — make sure you mark your attendance today!
-        </p>
-
-        <div className="mt-6 w-1/2 mx-auto h-1 bg-blue-700 rounded-full opacity-60"></div>
-      </div>
-
-      {/* ATTENDANCE LIST */}
-      <h2 className="text-3xl font-bold text-green-400 mb-6 text-center">
-         Today's Classes
-      </h2>
-
-      <div className="grid md:grid-cols-3 gap-4">
-        {todayClasses.map(cls => (
-          <div
-            key={cls._id}
-            className={`p-5 rounded-xl border shadow-lg transition
-              ${
-                cls.attendanceStatus === "present"
-                  ? "bg-green-800 border-green-500"
-                  : cls.attendanceStatus === "absent"
-                  ? "bg-red-800 border-red-500"
-                  : "bg-gray-800 border-gray-700"
-              }`}
-          >
-            <h3 className="text-xl font-bold text-yellow-400">{cls.subject}</h3>
-            <p className="text-gray-300 mt-2"> {cls.time}</p>
-
-            {/* BUTTONS */}
-            <div className="mt-4 flex gap-2">
-
-              {/* Present */}
-              <button
-                disabled={cls.attendanceStatus === "present"}
-                onClick={() => markAttendance(cls._id, "present")}
-                className={`w-1/2 py-2 rounded text-white font-semibold
-                  ${
-                    cls.attendanceStatus === "present"
-                      ? "bg-green-600 cursor-not-allowed"
-                      : "bg-blue-600 hover:bg-blue-700"
-                  }`}
-              >
-                Present
-              </button>
-
-              {/* Absent */}
-              <button
-                disabled={cls.attendanceStatus === "absent"}
-                onClick={() => markAttendance(cls._id, "absent")}
-                className={`w-1/2 py-2 rounded text-white font-semibold
-                  ${
-                    cls.attendanceStatus === "absent"
-                      ? "bg-red-600 cursor-not-allowed"
-                      : "bg-red-500 hover:bg-red-600"
-                  }`}
-              >
-                Absent
-              </button>
-
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <AttendanceSummary />
-    </div>
-  );
-};
-
-export default Attendance;
+  return <main className="mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-28 sm:px-6">
+    <PageHeader title="Your Activity" description="Today's classes and attendance." />
+    {saving && <p role="status">Saving attendance…</p>}
+    <ListFeedback {...list} empty={!list.data.length} title="No classes today" description="Plan a weekly study slot to see it here on the scheduled day." action={<Button to="/timetable">Open timetable</Button>}>
+      <div className="grid gap-4 md:grid-cols-3">{list.data.map((item) => <Card key={item._id} className="space-y-3"><h2 className="text-xl font-semibold">{item.subject}</h2><p className="text-muted">{item.time}</p><p className="text-muted">Status: {item.attendanceStatus === "present" ? "Present" : item.attendanceStatus === "absent" ? "Absent" : "Not recorded"}</p><div className="flex flex-wrap gap-3"><Button disabled={saving || item.attendanceStatus === "present"} onClick={() => mark(item._id, "present")}>Present</Button><Button variant="secondary" disabled={saving || item.attendanceStatus === "absent"} onClick={() => mark(item._id, "absent")}>Absent</Button></div></Card>)}</div>
+    </ListFeedback>
+    <AttendanceSummary version={version} />
+  </main>;
+}
+export default function AttendancePage() { const { user } = useUser(); return <AttendanceContent key={user?.id} user={user} />; }

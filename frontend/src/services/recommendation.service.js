@@ -1,5 +1,5 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getRecommendations() {
-  return fetch(`${API_URL}/recommendations/getData`);
+export function getRecommendations(options) {
+  return apiFetch(`/recommendations/getData`, options);
 }

@@ -6,17 +6,17 @@ import FormField from "../../../components/ui/FormField.jsx";
 import SubmitButton from "../../../components/ui/SubmitButton.jsx";
 import useValidatedForm from "../../../hooks/useValidatedForm.js";
 import { localDateValue, validateQuizReminder } from "../lib/validation.js";
+import { readRecord, requestError } from "../../../lib/api.js";
 
 export default function QuizForm({ userId, editData, onSuccess, onCancel }) {
   const save = async (values) => {
     try {
       const response = editData ? await updateQuizReminder(editData._id, { ...values, userId }) : await addQuizReminder({ ...values, userId });
-      if (!response.ok) throw new Error("Save failed");
-      onSuccess(await response.json());
+      onSuccess(await readRecord(response, ["_id", "quizName", "quizDate", "quizTime"]));
       toast.success(editData ? "Quiz reminder updated." : "Quiz reminder added.");
       return true;
-    } catch {
-      toast.error("Quiz reminder could not be saved. Try again.");
+    } catch (error) {
+      toast.error(requestError(error, "Quiz reminder could not be saved. Try again."));
       return false;
     }
   };

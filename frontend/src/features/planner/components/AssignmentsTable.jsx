@@ -1,21 +1,8 @@
 import Button from "../../../components/ui/Button.jsx";
 import Card from "../../../components/ui/Card.jsx";
 import DeleteAction from "../../../components/ui/DeleteAction.jsx";
+import { formatDateReadable, formatTime12h } from "../lib/display.js";
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-
-//  Helper to convert 24h -> 12h
-const formatTime12h = (time24) => {
-  const [hour, min] = time24.split(":").map(Number);
-  const ampm = hour >= 12 ? "PM" : "AM";
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${hour12}:${min.toString().padStart(2, "0")} ${ampm}`;
-};
-
-//  Helper to format date as "Dec 13, 2025"
-const formatDateReadable = (dateStr) => {
-  const d = new Date(dateStr);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-};
 
 const AssignmentsTable = ({ data, onEdit, onDelete }) => {
   const columns = [

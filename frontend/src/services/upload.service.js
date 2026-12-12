@@ -1,13 +1,13 @@
-import { API_URL } from "../config.js";
+import { apiFetch } from "../lib/api.js";
 
-export function getUploads(userId) {
-  return fetch(`${API_URL}/uploads/user/${userId}`);
+export function getUploads(userId, options) {
+  return apiFetch(`/uploads/user/${userId}`, options);
 }
 
 export function uploadFile(formData) {
-  return fetch(`${API_URL}/uploads/upload`, { method: "POST", body: formData });
+  return apiFetch(`/uploads/upload`, { method: "POST", body: formData, timeoutMs: 30000 });
 }
 
 export function deleteUpload(id) {
-  return fetch(`${API_URL}/uploads/delete/${id}`, { method: "DELETE" });
+  return apiFetch(`/uploads/delete/${id}`, { method: "DELETE" });
 }
