@@ -16,7 +16,7 @@ const AboutPage = () => {
           About Learnease
         </h1>
         <p className="text-lg md:text-xl text-amber-50/90 leading-relaxed">
-          Learnease is your personalized learning companion. We provide tips, recommendations, and insights to help students study smarter, stay motivated, and excel in their courses.
+          Learnease is your personalized learning companion. Browse coding courses and organise your timetable, assignments, reminders and study files.
         </p>
       </div>
 
@@ -83,10 +83,10 @@ const AboutPage = () => {
           Start your journey today and unlock the potential of smarter, more effective learning.
         </p>
         <a
-          href="/recommendations"
+          href="/courselist"
           className="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition shadow-md hover:shadow-lg"
         >
-          Explore Recommendations
+          Browse courses
         </a>
       </div>
 
