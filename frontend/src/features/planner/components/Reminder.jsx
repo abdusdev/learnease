@@ -106,9 +106,7 @@ const NextClassReminder = () => {
 
   return (
     <div className="mt-20 mx-5 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl">
-      <h2 className="text-3xl font-bold text-blue-400 mb-6 text-center">
-         Your Next Classes
-      </h2>
+      <h2 className="text-3xl font-bold text-blue-400 mb-6 text-center">Your Next Classes</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
         {upcoming.map(cls => (

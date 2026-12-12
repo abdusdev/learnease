@@ -93,9 +93,7 @@ useEffect(() => {
 
   return (
     <div className="mt-10 mx-5 p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl">
-      <h2 className="text-3xl font-bold text-yellow-400 mb-6 text-center">
-         Upcoming Assignments
-      </h2>
+      <h2 className="text-3xl font-bold text-yellow-400 mb-6 text-center">Upcoming Assignments</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
         {upcoming.map(item => (
@@ -108,7 +106,7 @@ useEffect(() => {
    {formatReadableDate(item.deadlineDate)}
 </p>
 
-            <p className="text-gray-300"> {format12Hour(item.deadlineTime)}</p>
+            <p className="text-gray-300">{format12Hour(item.deadlineTime)}</p>
             <p className="text-lg font-semibold mt-4">
                <span className="text-green-400">{timers[item._id]}</span>
             </p>

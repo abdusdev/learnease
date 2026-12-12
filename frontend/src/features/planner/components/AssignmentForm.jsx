@@ -32,21 +32,18 @@ const AssignmentForm = ({ onAdd, editData }) => {
         value={assignmentName}
         onChange={(e) => setAssignmentName(e.target.value)}
         required
-        className="p-2 rounded bg-gray-800 text-white"
       />
       <FormField label="Deadline date"
         type="date"
         value={deadlineDate}
         onChange={(e) => setDeadlineDate(e.target.value)}
         required
-        className="p-2 rounded bg-gray-800 text-white"
       />
       <FormField label="Deadline time"
         type="time"
         value={deadlineTime}
         onChange={(e) => setDeadlineTime(e.target.value)}
         required
-        className="p-2 rounded bg-gray-800 text-white"
       />
       <Button type="submit">
         {editData ? "Update" : "Add"} Assignment
