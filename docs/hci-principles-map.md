@@ -102,3 +102,5 @@ Recoverability and generalizability: the same confirmed deletion/Undo pattern ap
 The combined scope, explicit counting/Undo choices and exact review steps for these four issues are in [learning-planner-recovery.md](learning-planner-recovery.md). Earlier screenshots/notes retain their historical meaning; the new captures supersede manual attendance and immediate deletion for the four Planner lists.
 
 Role choice (#49): Customizability and dialogue initiative are shown on /role and the account menu. Selection is optional and reversible; no forced popup. See docs/remaining-issues.md for exact checks.
+
+Teacher course drafts (#50): Errors and familiarity use labelled standard fields, inline link/duration validation, focus on the first error, a real outline preview and confirmed lesson removal. See docs/remaining-issues.md.

@@ -28,7 +28,7 @@ export default function Navbar() {
   const navigationLinks = () => <>
     {links.map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
     <NavLink to="/planner" onClick={closeOnChoice} className={linkClass}>My Planner</NavLink>
-    {userRole(user) === 'teacher' && <NavLink to="/teach" onClick={closeOnChoice} className={linkClass}>Teach</NavLink>}
+    {userRole(user) === 'teacher' && <NavLink to="/teacher" onClick={closeOnChoice} className={linkClass}>Teach</NavLink>}
     <NavLink to="/about" onClick={closeOnChoice} className={linkClass}>About</NavLink>
   </>;
   const authControls = () => <>
