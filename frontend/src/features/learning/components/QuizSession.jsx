@@ -1,3 +1,4 @@
+import { getCourseQuiz } from '../../../lib/courseQuiz.js';
 import { useState } from "react";
 import { Text } from "@mantine/core";
 import { toast } from "react-toastify";
@@ -6,7 +7,8 @@ import QuizResults from "./QuizResults.jsx";
 import { scoreQuiz } from "../lib/quizScore.js";
 import { clearQuizDraft } from "../lib/quizDraft.js";
 
-export default function QuizSession({ course, questions, learning }) {
+export default function QuizSession({ course, learning }) {
+  const questions = getCourseQuiz(course);
   const [attempt, setAttempt] = useState(null);
   const record = learning.state[course.id];
   const save = (result) => {

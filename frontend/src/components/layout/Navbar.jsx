@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/clerk-react";
-import { Menu, X, Users, CircleHelp } from "lucide-react";
+import { Menu, X, CircleHelp } from "lucide-react";
 import { getSafeReturnTo } from "../../lib/authRedirect.js";
 import { userRole } from '../../lib/userRole.js';
 
@@ -10,7 +10,6 @@ const linkClass = ({ isActive }) => `inline-flex min-h-11 items-center rounded p
 
 export default function Navbar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const { user } = useUser();
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef(null);
@@ -26,14 +25,14 @@ export default function Navbar() {
     setIsOpen(false);
   };
   const navigationLinks = () => <>
-    {links.map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
-    <NavLink to="/planner" onClick={closeOnChoice} className={linkClass}>My Planner</NavLink>
-    {userRole(user) === 'teacher' && <NavLink to="/teacher" onClick={closeOnChoice} className={linkClass}>Teach</NavLink>}
+    {links.filter(link => userRole(user) !== 'teacher' || link.path !== '/my-learning').map((link) => <NavLink key={link.path} to={link.path} end={link.path === "/"} onClick={closeOnChoice} className={linkClass}>{link.title}</NavLink>)}
+    {userRole(user) !== 'teacher' && <NavLink to="/planner" onClick={closeOnChoice} className={linkClass}>My Planner</NavLink>}
+    {userRole(user) === 'teacher' && <NavLink to="/teacher" onClick={closeOnChoice} className={linkClass}>Your courses</NavLink>}
     <NavLink to="/about" onClick={closeOnChoice} className={linkClass}>About</NavLink>
   </>;
   const authControls = () => <>
     <SignedOut><Link to={signInUrl} onClick={closeOnChoice} className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-ink hover:bg-blue-700">Sign in</Link></SignedOut>
-    <SignedIn><UserButton afterSignOutUrl="/"><UserButton.MenuItems><UserButton.Action label="Your role" labelIcon={<Users size={18} />} onClick={() => { closeOnChoice(); navigate('/role'); }} /><UserButton.Action label="Quick guide" labelIcon={<CircleHelp size={18} />} onClick={() => { closeOnChoice(); window.dispatchEvent(new Event("learnease:open-guide")); }} /></UserButton.MenuItems></UserButton></SignedIn>
+    <SignedIn><UserButton afterSignOutUrl="/"><UserButton.MenuItems><UserButton.Action label="Quick guide" labelIcon={<CircleHelp size={18} />} onClick={() => { closeOnChoice(); window.dispatchEvent(new Event("learnease:open-guide")); }} /></UserButton.MenuItems></UserButton></SignedIn>
   </>;
   const handleEscape = (event) => {
     if (event.key !== "Escape") return;

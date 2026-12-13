@@ -1,9 +1,9 @@
 # Module map: existing code and how new modules connect
 
 ## Data flow
-Teacher role preference (#49): `lib/userRole.js` validates/saves Clerk unsafeMetadata without losing other keys. `/role` and the account-menu action own optional selection; Navbar and ProtectedRoute use the same preference for `/teach`. This is interface customization, not backend authorization. `features/teaching/` owns teacher UI.
+Fixed roles: `lib/userRole.js` validates Clerk unsafeMetadata and refuses to overwrite an existing Student/Teacher role. `RoleGate` requires first-sign-in selection; `ProtectedRoute` enforces the student/teacher route split. `/role` confirms a permanent choice and returns to an allowed requested page. This is interface access control, not backend authorization. `features/teaching/` owns teacher UI.
 - Clerk (main.jsx) gives the user id to every module.
-- Course loader: local data/courses.js plus GET /courses. Used by catalogue, course page, player, quiz, certificate.
+- Course loader: teacher-published records from GET /courses and GET /courses/:id only. Used by catalogue, course page, player, quiz, certificate.
 - lib/learningStore.js stores per-user enrolment, completed lessons, resume cursor, quiz best, certificate date and per-course activity dates at `learnease:<userId>:learning`. The #13 recent-course history remains separate. hooks/useLearning.js connects Clerk, the shared course loader and same-tab/cross-tab store updates; see docs/learning-store.md for the schema and recovery contract.
 - The player saves completion/activity and the last visited lesson. Course quizzes save the best valid score. Certificates read those requirements and save a first-view issuance date. My Learning reads enrolment and calculates progress; later Activity screens will reuse the same records.
 - Planner (timetable, assignments, files, reminders) keeps using the existing Express routes; it reads enrolled courses from the store.
@@ -14,8 +14,8 @@ Use the locations below when an older GitHub issue mentions an original path. Ro
 
 - Backend: `server.js` starts the server; `app.js` configures middleware and mounts existing URLs. `config/` owns environment loading, MongoDB and Cloudinary setup. Each module has a `routes/<name>.routes.js`, `controllers/<name>.controller.js`, `services/<name>.service.js` and `models/<name>.model.js`. The modules are `course`, `timetable`, `assignment`, `quiz` (reminders), `attendance`, `upload`, `recommendation` and `userRecommendation`. The unused attendance summary model is retained too.
 - Backend middleware: `middleware/upload.js` owns multipart storage, `middleware/validate.js` contains the existing required-field/file checks, and `middleware/errorHandler.js` formats failures. `utils/httpError.js` supplies safe errors and controller error forwarding. No request or response objects belong in services.
-- Frontend: `main.jsx` mounts Clerk and `app/App.jsx` owns the same route definitions. Shared navigation, footer and guard live in `components/layout/`. Feature pages and components live under `features/<name>/pages/` and `features/<name>/components/`. API calls live only in `services/<module>.service.js` and return the original Response objects so consumers keep their existing parsing/error behaviour. `config.js` still owns the API origin; `lib/` holds small helpers; `data/courses.js` holds six curated coding paths.
-- Future files: create shared controls/dialogs in `components/ui/`, reusable hooks in `hooks/`, learning pages/components in `features/learning/`, the store in `lib/learningStore.js`, and course/quiz datasets in `data/courses.js` and `data/quizzes.js`. These folders/files are created only when implemented; this issue adds no future features.
+- Frontend: `main.jsx` mounts Clerk and `app/App.jsx` owns the same route definitions. Shared navigation, footer and guard live in `components/layout/`. Feature pages and components live under `features/<name>/pages/` and `features/<name>/components/`. API calls live only in `services/<module>.service.js` and return the original Response objects so consumers keep their existing parsing/error behaviour. `config.js` still owns the API origin; `lib/` holds small helpers; published course records, including quizzes, come from the existing course service.
+- Future files: create shared controls/dialogs in `components/ui/`, reusable hooks in `hooks/`, learning pages/components in `features/learning/`, the store in `lib/learningStore.js`, and test-only course fixtures in `testFixtures/courses.js`. Course quizzes belong on database course records. These folders/files are created only when implemented; this issue adds no future features.
 
 ### Original paths → current paths
 
@@ -339,3 +339,13 @@ Unenrolment (#22): CourseMenu in My Learning reuses ConfirmDialog and the existi
 Player shortcuts (#27): LessonShortcuts.jsx adds the scoped listener/help dialog and saved enable preference; lessonShortcuts.js filters events. It reuses adjacentLessons/lessonPlayerPath and the existing completion button ref/handler, with C marking only. ConfirmDialog accepts null cancelLabel for a single Done control.
 
 Final review (#56): docs/final-review.md records all 39 HCI row checks, automated/live scope, recovery tests, demo/viva notes and backend-first/frontend-second redeployment. Planner is lazy under existing RouteContent; shared dialog focus falls back to main when its trigger disappears. Existing APIs/routes remain.
+
+## Fixed roles and teacher-authored quizzes
+
+`components/layout/RoleGate.jsx` runs before all signed-in app content. The shell and retained navigation expose each role's destinations; direct student/teacher URLs are guarded too. Teachers browse courses without enrolment controls; the reminder scheduler runs for students only. Quick guide and About explain the permanent choice and role-specific flow.
+
+`features/teaching/components/QuizEditor.jsx` adds a required Quiz step to the existing course wizard. `lib/courseQuiz.js` owns client validation/normalization and the student quiz reader. Course previews and dirty tracking include questions, options, correct answers and explanations. `useUnsavedChanges` optionally includes hash changes so leaving the creation view also warns. `backend/utils/courseInput.js` validates/whitelists the same quiz shape before the existing POST /courses save.
+
+The former shipped courses/quizzes/source files are removed. `services/course.service.js` normalizes Mongo `_id` as the canonical course id and preserves a valid authored quiz. Catalogue loads use a 15-second timeout and retry; successful lists are authoritative, while failed refreshes retain already loaded courses. `lib/courseCatalog.js` projects available learning records without deleting saved orphan progress. The store requires the loaded course explicitly and certificate eligibility requires an available quiz, all actual lessons and at least 60% best score. `testFixtures/courses.js` is imported by tests only.
+
+See [verification and exact test steps](one-role-teacher-quizzes.md). Earlier issue sections below/above describe their original scope; this section supersedes references to optional roles and local course/quiz datasets.

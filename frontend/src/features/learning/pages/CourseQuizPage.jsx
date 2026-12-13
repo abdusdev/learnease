@@ -1,7 +1,7 @@
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import { useCourse } from "../../../hooks/useCourses.js";
 import useLearning from "../../../hooks/useLearning.js";
-import { quizzes } from "../../../data/quizzes.js";
+import { getCourseQuiz } from "../../../lib/courseQuiz.js";
 import Breadcrumbs from "../../../components/layout/Breadcrumbs.jsx";
 import PageHeader from "../../../components/ui/PageHeader.jsx";
 import Button from "../../../components/ui/Button.jsx";
@@ -21,13 +21,13 @@ export default function CourseQuizPage() {
   if (!course) return <Page size="sm"><PageHeader title="Course unavailable" /><ErrorState message={error || "This course could not be found. Choose another course or retry."} onRetry={retry} /><Button to="/my-learning" variant="secondary">Back to My Learning</Button></Page>;
   if (learning.error) return <Page size="sm"><PageHeader title="Learning data unavailable" /><ErrorState message={learning.error} onRetry={learning.retry} retryLabel="Check browser storage again" /><Button to={coursePath} variant="secondary">Back to course</Button></Page>;
   if (!learning.state[courseId]) return <Navigate to={coursePath} state={{ ...location.state, learningNotice: "quiz-enrol-required" }} replace />;
-  const questions = Object.hasOwn(quizzes, courseId) ? quizzes[courseId] : null;
+  const questions = getCourseQuiz(course);
   if (!questions?.length) return <Page size="sm"><EmptyState title="Quiz unavailable" description="No quiz has been published for this course. Your lesson progress is still saved." action={<Button to={coursePath}>Back to course</Button>} /><Button to="/my-learning" variant="secondary">My Learning</Button></Page>;
   return <Page size="sm">
     <Breadcrumbs items={[{ label: "My Learning", to: "/my-learning" }, { label: course.courseTitle, to: coursePath }, { label: "Course quiz" }]} />
     <PageHeader title={`${course.courseTitle} quiz`} description={`${questions.length} questions. Choose one answer for each. You can take the quiz any time after enrolling.`} />
     {learning.warning && <p role="status" className="mb-6 rounded-control border border-amber-200 p-4 text-warning">{learning.warning}</p>}
-    <QuizSession key={`${learning.userId}:${courseId}`} questions={questions} course={course} learning={learning} />
+    <QuizSession key={`${learning.userId}:${courseId}`} course={course} learning={learning} />
     <div className="mt-6"><Button to={coursePath} variant="secondary">Back to course</Button></div>
   </Page>;
 }

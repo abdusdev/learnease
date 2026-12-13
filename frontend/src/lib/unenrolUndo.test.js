@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDeletionQueue } from './deletionQueue.js';
-import { courses } from '../data/courses.js';
+import { courses } from '../testFixtures/courses.js';
 import { enrol, getState, markComplete, saveQuiz, unenrol } from './learningStore.js';
 
 test('leaving retains exact learning until expiry and Undo cancels its write', async () => {
   const data = new Map(); const storage = { getItem: key => data.get(key) || null, setItem: (key, value) => data.set(key, value) };
-  const course = courses[0]; const options = { storage };
+  const course = courses[0]; const options = { storage, course };
   enrol('undo-owner', course.id, options); markComplete('undo-owner', course.id, course.courseContent[0].chapterContent[0].lectureId, options); saveQuiz('undo-owner', course.id, 80, options);
   const before = getState('undo-owner', storage); let callback; let clock = 0;
   const queue = createDeletionQueue({ getOwner: () => 'undo-owner', now: () => clock, schedule: fn => { callback = fn; return 1; }, cancel: () => {}, remove: () => { assert.equal(unenrol('undo-owner', course.id, options).ok, true); } });

@@ -7,7 +7,7 @@ This is the current report/viva evidence map for issue #53. Each row describes a
 | Principle | Meaning in plain words | Screen and file | How applied | Screenshot name |
 | --- | --- | --- | --- | --- |
 | Learnability | A new user can see how to begin. | Home — `features/home/components/HeroComponent.jsx`, `features/home/components/HowItWorks.jsx` | Browse courses is the primary action; three labelled steps explain the learning path. | [home-1280.png](screenshots/accessibility/home-1280.png) |
-| Efficiency | Returning users take fewer steps. | My Learning — `features/learning/pages/MyLearningPage.jsx`; `lib/learningNavigation.js` | Continue resumes the saved lesson; a completed built-in course opens its quiz. Eligible courses link directly to the certificate. | [my-learning.png](screenshots/hci/my-learning.png) |
+| Efficiency | Returning users take fewer steps. | My Learning — `features/learning/pages/MyLearningPage.jsx`; `lib/learningNavigation.js` | Continue resumes the saved lesson; a completed published course opens its own quiz when available. Eligible courses link directly to the certificate. | [my-learning.png](screenshots/hci/my-learning.png) |
 | Memorability | Familiar positions and words help users return. | Navigation — `components/layout/Navbar.jsx`; planner — `features/planner/pages/AssignmentsPage.jsx` | The same navigation and My Planner group remain available across screens; planner forms and lists retain their placement. | [assignments.png](screenshots/hci/assignments.png) |
 | Errors | Prevent mistakes and explain corrections. | Assignments — `features/planner/components/AssignmentForm.jsx`, `features/planner/lib/validation.js` | Required fields and future dates are checked before sending; an invalid submit focuses the first field and keeps entries. | [assignment-validation.png](screenshots/hci/assignment-validation.png) |
 | Satisfaction | Clear, calm achievements feel rewarding. | Certificate — `features/learning/components/CertificateReady.jsx`, `features/learning/components/CertificateDocument.jsx` | A saved completion produces a named certificate and one congratulations toast; printing removes surrounding controls. This is a design intention, not a measured user-satisfaction result. | [certificate-earned.png](screenshots/hci/certificate-earned.png) |
@@ -120,3 +120,10 @@ Leave course (#22): Recoverability and dialogue initiative use a named card disc
 Player shortcuts (#27): Efficiency and customizability use N/P/C accelerators, a visible Shortcuts explanation and a saved off switch; typing, controls, dialogs and video keyboard use are preserved.
 
 Final check (#56): all 39 rows were checked against current source and observed fixture screens. Task conformance/consistency evidence and scope are recorded in [final-review.md](final-review.md), with new [audit results](screenshots/final-review/audit-summary.json). No participant research or production-service success is inferred from fixtures.
+
+## Fixed-role and authored-quiz follow-up
+
+- Error prevention: first sign-in requires an explicit role selection and a second confirmation stating that it is permanent. Existing roles cannot be overwritten by the application. Separate route guards explain unavailable pages and offer a dashboard return.
+- Recognition and feedback: course creation has labelled Details, Lessons, Quiz and Preview steps. Inline quiz errors retain entries; removing a question requires confirmation, and leaving an unpublished draft warns. Quiz previews identify the correct answer in text as well as an icon.
+- Consistency and recovery: the existing shared fields, radios, dialog, toast, retry and quiz result components remain in use. Courses without an authored quiz show Quiz unavailable; obsolete local progress stays stored without broken course rows.
+- Verification: see [scope and limitations](one-role-teacher-quizzes.md). These are implementation and automated-check notes, not participant testing results.

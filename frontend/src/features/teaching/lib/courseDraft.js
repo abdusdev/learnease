@@ -1,7 +1,9 @@
 import { youtubeLessonUrl } from '../../courses/lib/courseOverview.js';
+import { validateCourseQuiz, getCourseQuiz } from '../../../lib/courseQuiz.js';
 
 export const newLesson = () => ({ id: crypto.randomUUID(), chapter: '', title: '', url: '', minutes: '' });
-export const newCourseDraft = () => ({ title: '', description: '', category: 'Programming', level: 'Beginner', image: '', lessons: [newLesson()] });
+export const newQuestion = () => ({ id: crypto.randomUUID(), question: '', options: ['', ''], correctIndex: null, explanation: '' });
+export const newCourseDraft = () => ({ title: '', description: '', category: 'Programming', level: 'Beginner', image: '', lessons: [newLesson()], quiz: [newQuestion()] });
 export function imageUrl(value) {
   try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; } catch { return null; }
 }
@@ -20,7 +22,7 @@ export function validateCourseDraft(draft) {
     if (!youtubeLessonUrl(lesson.url)) errors[`${index}.url`] = 'Copy a full video link from YouTube, then try again.';
     if (!Number.isFinite(Number(lesson.minutes)) || Number(lesson.minutes) <= 0 || Number(lesson.minutes) > 1440) errors[`${index}.minutes`] = 'Enter a duration above 0 and up to 1440 minutes.';
   });
-  return errors;
+  return { ...errors, ...validateCourseQuiz(draft.quiz) };
 }
 export function draftToCourse(draft, user) {
   const courseContent = [];
@@ -32,7 +34,7 @@ export function draftToCourse(draft, user) {
     }
     chapter.chapterContent.push({ lectureId: lesson.id, lectureTitle: lesson.title.trim(), lectureUrl: youtubeLessonUrl(lesson.url), lectureDuration: Number(lesson.minutes), durationSeconds: Number(lesson.minutes) * 60 });
   });
-  return { courseTitle: draft.title.trim(), courseDescription: draft.description.trim(), shortDescription: draft.description.trim().slice(0, 180), category: draft.category.trim(), level: draft.level, img: imageUrl(draft.image), instructor: user.fullName || user.firstName || 'Course teacher', createdBy: user.id, courseContent };
+  return { courseTitle: draft.title.trim(), courseDescription: draft.description.trim(), shortDescription: draft.description.trim().slice(0, 180), category: draft.category.trim(), level: draft.level, img: imageUrl(draft.image), instructor: user.fullName || user.firstName || 'Course teacher', createdBy: user.id, courseContent, quiz: getCourseQuiz(draft) };
 }
 export function moveLesson(lessons, index, offset) {
   const target = index + offset;

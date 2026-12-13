@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { courses } from "../data/courses.js";
+import { courses } from "../testFixtures/courses.js";
 import { adjacentLessons, continueCoursePath, courseQuizPath, hasCourseQuiz, lessonPlayerPath } from "./learningNavigation.js";
 
 test("Continue targets the new player with a safe course-page fallback for empty courses", () => {
@@ -15,10 +15,10 @@ test("Continue targets the new player with a safe course-page fallback for empty
 test("quiz destinations exist only for authored courses and require actual lesson completion", () => {
   const course = courses[0];
   const lessons = course.courseContent.flatMap((chapter) => chapter.chapterContent);
-  assert.equal(hasCourseQuiz(course.id), true);
+  assert.equal(hasCourseQuiz(course), true);
   assert.equal(hasCourseQuiz("toString"), false);
   assert.equal(courseQuizPath("a/b"), "/quiz/a%2Fb");
-  const teacherCourse = { ...course, id: "teacher-course" };
+  const teacherCourse = { ...course, id: "teacher-course", quiz: [] };
   assert.equal(continueCoursePath(teacherCourse, { completedLectureIds: lessons.map((lesson) => lesson.lectureId) }), lessonPlayerPath(teacherCourse.id, lessons[0].lectureId));
   assert.equal(continueCoursePath(course, { completedLectureIds: ["not-a-real-lesson"] }), lessonPlayerPath(course.id, lessons[0].lectureId));
 });

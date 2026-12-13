@@ -1,3 +1,4 @@
+import { userRole } from '../../../lib/userRole.js';
 import { useEffect, useState } from 'react';
 import { Progress, Stack, Text } from '@mantine/core';
 import { useUser } from '@clerk/clerk-react';
@@ -6,12 +7,18 @@ import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx';
 import Button from '../../../components/ui/Button.jsx';
 
 const shownThisVisit = new Set();
-const steps = [
+const studentSteps = [
   ['Find a course', 'Open Courses, choose a course and select Enrol. Sign in to save your learning.'],
-  ['Learn and check your progress', 'Open My Learning to continue a lesson. Mark lessons complete, pass the course quiz and view your certificate. Some teacher courses do not have a quiz.'],
+  ['Learn and check your progress', 'Open My Learning to continue a lesson. Mark lessons complete, pass the course quiz and view your certificate. Older courses may have no quiz.'],
   ['Plan your study time', 'Use the Planner links in the sidebar for study slots, deadlines and files. Activity records your study days. On a phone, open Navigation to find these links.'],
 ];
-function Guide({ userId }) {
+const teacherSteps = [
+ ['Your teaching workspace', 'Dashboard lists your published courses. Open Your courses to create a course.'],
+ ['Build a course', 'Add details and YouTube lessons, then write 1–10 quiz questions with one correct answer each.'],
+ ['Check and publish', 'Preview your lessons and quiz before publishing. Published courses appear in Courses. Your Teacher role is permanent.'],
+];
+function Guide({ userId, role }) {
+  const steps = role === 'teacher' ? teacherSteps : studentSteps;
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
@@ -33,5 +40,5 @@ function Guide({ userId }) {
 }
 export default function FirstTimeGuide() {
   const { user } = useUser();
-  return user ? <Guide key={user.id} userId={user.id} /> : null;
+  return userRole(user) ? <Guide key={user.id} userId={user.id} role={userRole(user)} /> : null;
 }

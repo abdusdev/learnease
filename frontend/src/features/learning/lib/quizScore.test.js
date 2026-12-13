@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { quizzes } from "../../../data/quizzes.js";
+import { quizzes } from "../../../testFixtures/courses.js";
 import { scoreQuiz } from "./quizScore.js";
 
 test("all-right/all-wrong answers score 100/0 for every course with aligned reviews", () => {

@@ -19,6 +19,7 @@ import PlannerRedirect from '../features/planner/components/PlannerRedirect.jsx'
 // Components
 import ApplicationShell from '../components/layout/ApplicationShell.jsx';
 import ProtectedRoute from '../components/layout/ProtectedRoute.jsx';
+import RoleGate from '../components/layout/RoleGate.jsx';
 import UndoDeleteProvider from '../components/ui/UndoDeleteProvider.jsx';
 import ClassNotification from '../features/planner/components/Notification.jsx';
 import FirstTimeGuide from '../features/help/components/FirstTimeGuide.jsx';
@@ -37,11 +38,11 @@ function AppLayout() {
       <ClassNotification>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <RouteEffects />
-      <ApplicationShell>
+      <RoleGate><ApplicationShell>
       <FirstTimeGuide />
    
       <Outlet />
-      </ApplicationShell>
+      </ApplicationShell></RoleGate>
 
       <ToastContainer
         position="top-center"
@@ -75,20 +76,20 @@ const router = createBrowserRouter(createRoutesFromElements(
         <Route path="/course-page/:id" element={<RouteContent><CoursePage /></RouteContent>} />
 
         {/* Pages that need a signed-in user share the same loading and redirect behavior. */}
-        <Route path="/my-learning" element={<ProtectedRoute><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
-        <Route path="/role" element={<ProtectedRoute><RouteContent><RolePage /></RouteContent></ProtectedRoute>} />
+        <Route path="/my-learning" element={<ProtectedRoute role="student"><RouteContent><MyLearningPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/role" element={<ProtectedRoute allowUnassigned><RouteContent><RolePage /></RouteContent></ProtectedRoute>} />
         <Route path="/teach" element={<Navigate to="/teacher" replace />} />
         <Route path="/teacher" element={<ProtectedRoute role="teacher"><RouteContent><TeachPage /></RouteContent></ProtectedRoute>} />
-        <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
-        <Route path="/quiz/:courseId" element={<ProtectedRoute><RouteContent><CourseQuizPage /></RouteContent></ProtectedRoute>} />
-        <Route path="/certificate/:courseId" element={<ProtectedRoute><RouteContent><CertificatePage /></RouteContent></ProtectedRoute>} />
+        <Route path="/learn/:courseId/:lectureId" element={<ProtectedRoute role="student"><RouteContent><LessonPlayerPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/quiz/:courseId" element={<ProtectedRoute role="student"><RouteContent><CourseQuizPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/certificate/:courseId" element={<ProtectedRoute role="student"><RouteContent><CertificatePage /></RouteContent></ProtectedRoute>} />
         <Route path="/timetable" element={<PlannerRedirect tab="timetable" />} />
-        <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
+        <Route path="/recommendations" element={<ProtectedRoute role="student"><RecommendationsPage /></ProtectedRoute>} />
         <Route path="/assignments" element={<PlannerRedirect tab="assignments" />} />
         <Route path="/quizzes" element={<PlannerRedirect tab="reminders" />} />
         <Route path="/attendance" element={<PlannerRedirect tab="activity" />} />
         <Route path="/uploads" element={<PlannerRedirect tab="files" />} />
-        <Route path="/planner" element={<ProtectedRoute><RouteContent><PlannerPage /></RouteContent></ProtectedRoute>} />
+        <Route path="/planner" element={<ProtectedRoute role="student"><RouteContent><PlannerPage /></RouteContent></ProtectedRoute>} />
 
         {/* Catch-all redirect */}
         <Route path="*" element={<NotFoundPage />} />
