@@ -1,15 +1,17 @@
 export function isTeacherCourse(course) {
-  return typeof course?.createdBy === "string" && course.createdBy.trim().length > 0;
+  return typeof course?.createdBy === 'string' && course.createdBy.trim().length > 0;
 }
 
-// Inputs use canonical ids from the course service. Built-in paths always win.
-export function mergeTeacherCourses(localCourses, previousCourses, incomingCourses) {
-  const localIds = new Set(localCourses.map((course) => course.id));
-  const merged = new Map(localCourses.map((course) => [course.id, course]));
+// The list endpoint is authoritative. Detail/publish results can extend that list.
+export function mergeTeacherCourses(previousCourses, incomingCourses) {
+  const merged = new Map();
   for (const course of [...previousCourses, ...incomingCourses]) {
-    if (course?.id && isTeacherCourse(course) && !localIds.has(course.id)) {
-      merged.set(course.id, course);
-    }
+    if (course?.id && isTeacherCourse(course)) merged.set(course.id, course);
   }
   return [...merged.values()];
+}
+
+export function availableLearningState(state, courses) {
+  const available = new Set(courses.map(course => course.id));
+  return Object.fromEntries(Object.entries(state).filter(([id]) => available.has(id)));
 }

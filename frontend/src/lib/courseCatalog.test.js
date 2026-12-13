@@ -1,31 +1,18 @@
-import assert from "node:assert/strict";
-import test from "node:test";
-import { courses } from "../data/courses.js";
-import { isTeacherCourse, mergeTeacherCourses } from "./courseCatalog.js";
-
-test("eight legacy seed courses never enter the six-course catalogue", () => {
-  const seeds = Array.from({ length: 8 }, (_, index) => ({
-    id: `seed-${index}`,
-    courseTitle: `Legacy seed ${index}`,
-    lectureUrl: index < 2 ? "https://youtu.be/samplelink" : "legacy-video",
-  }));
-  assert.deepEqual(mergeTeacherCourses(courses, [], seeds), courses);
-  assert.deepEqual(mergeTeacherCourses(courses, seeds, seeds), courses);
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { courses } from '../testFixtures/courses.js';
+import { isTeacherCourse, mergeTeacherCourses, availableLearningState } from './courseCatalog.js';
+test('catalogue accepts only attributed teacher records and deduplicates updates', () => {
+ assert.deepEqual(mergeTeacherCourses([], [{id:'legacy',courseTitle:'Seed'}]), []);
+ const updated = { ...courses[0], courseTitle:'Updated' };
+ assert.deepEqual(mergeTeacherCourses(courses, [updated, updated]), [updated, courses[1]]);
+ assert.deepEqual(mergeTeacherCourses([], []), []);
+ for (const createdBy of [undefined, null, '', '  ', false, 42, {}]) assert.equal(isTeacherCourse({createdBy}),false);
+ assert.equal(isTeacherCourse(courses[0]), true);
 });
-
-test("attributed teacher courses merge, update and deduplicate without replacing built-ins", () => {
-  const teacher = { id: "teacher-course", createdBy: "teacher-user", courseTitle: "Published course" };
-  const updated = { ...teacher, courseTitle: "Updated course" };
-  const collision = { ...teacher, id: courses[0].id, courseTitle: "Replacement" };
-  const result = mergeTeacherCourses(courses, [teacher], [updated, collision, updated]);
-  assert.equal(result.length, 7);
-  assert.deepEqual(result.slice(0, 6), courses);
-  assert.deepEqual(result[6], updated);
-});
-
-test("missing, empty or malformed creator markers are rejected", () => {
-  for (const createdBy of [undefined, null, "", "  ", false, 42, {}]) {
-    assert.equal(isTeacherCourse({ createdBy }), false);
-  }
-  assert.equal(isTeacherCourse({ createdBy: "teacher-user" }), true);
+test('unavailable progress is omitted from the view without modifying saved records', () => {
+ const state = { [courses[0].id]: {quizBest:80}, removed: {quizBest:100} };
+ assert.deepEqual(availableLearningState(state,courses),{[courses[0].id]:state[courses[0].id]});
+ assert.deepEqual(state.removed,{quizBest:100});
+ assert.deepEqual(availableLearningState(state,[]),{});
 });

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { quizzes } from "../../../data/quizzes.js";
+import { quizzes } from "../../../testFixtures/courses.js";
 import { unansweredQuestions, validQuizAnswers } from "./quizAnswers.js";
 import { clearQuizDraft, quizDraftKey, readQuizDraft, saveQuizDraft } from "./quizDraft.js";
 
