@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readRecentCourse, rememberCourse } from "./learningStore.js";
 import { enrol, getLearningSnapshot, getState, learningKey, markComplete, nextLecture, progressPercent, progressSummary, saveQuiz, setLast, unmark } from "./learningStore.js";
-import { courses } from "../data/courses.js";
+import { courses } from "../testFixtures/courses.js";
 import { unenrol } from './learningStore.js';
 
 function memoryStorage() {
@@ -11,8 +11,8 @@ function memoryStorage() {
 }
 
 test('unenrol removes only the chosen course and failed saves retain exact progress', () => {
-  const storage = memoryStorage(); const options = { storage };
-  enrol('leave-owner', courses[0].id, options); enrol('leave-owner', courses[1].id, options);
+  const storage = memoryStorage(); const options = { storage, course: courses[0] };
+  enrol('leave-owner', courses[0].id, options); enrol('leave-owner', courses[1].id, { ...options, course: courses[1] });
   markComplete('leave-owner', courses[0].id, courses[0].courseContent[0].chapterContent[0].lectureId, options);
   saveQuiz('leave-owner', courses[0].id, 80, options);
   const before = getState('leave-owner', storage);
@@ -44,14 +44,14 @@ test("blocked storage and malformed history have recoverable outcomes", () => {
 test("enrolment uses the required per-user key, survives a new module load, and is idempotent", async () => {
   const storage = memoryStorage();
   const course = courses[0];
-  const options = { storage, now: "2026-12-12T10:00:00.000Z" };
+  const options = { storage, course, now: "2026-12-12T10:00:00.000Z" };
   assert.equal(enrol("student-a", course.id, options).ok, true);
   const record = getState("student-a", storage)[course.id];
   assert.deepEqual(record, { enrolledAt: options.now, completedLectureIds: [], lastLectureId: null, quizBest: null, certificateIssuedAt: null, activityDates: [] });
   assert.equal(learningKey("student-a"), "learnease:student-a:learning");
   assert.ok(storage.values.has(learningKey("student-a")));
   assert.deepEqual(getState("student-b", storage), {});
-  assert.equal(enrol("student-a", course.id, { storage, now: "2026-12-13T10:00:00.000Z" }).ok, true);
+  assert.equal(enrol("student-a", course.id, { storage, course, now: "2026-12-13T10:00:00.000Z" }).ok, true);
   assert.equal(getState("student-a", storage)[course.id].enrolledAt, options.now);
   const reloaded = await import("./learningStore.js?fresh-instance");
   assert.deepEqual(reloaded.getState("student-a", storage)[course.id], record);
@@ -61,7 +61,7 @@ test("completion, undo, last-lesson and activity helpers validate lessons and ca
   const storage = memoryStorage();
   const course = courses[0];
   const lessons = course.courseContent.flatMap((chapter) => chapter.chapterContent);
-  const options = { storage, now: new Date(2026, 11, 12, 12) };
+  const options = { storage, course, now: new Date(2026, 11, 12, 12) };
   assert.equal(markComplete("student", course.id, lessons[0].lectureId, options).ok, false);
   enrol("student", course.id, options);
   assert.equal(markComplete("student", course.id, "unknown-lesson", options).ok, false);
@@ -91,7 +91,7 @@ test("completion, undo, last-lesson and activity helpers validate lessons and ca
 test("quiz scores retain the best result and reject invalid or unenrolled writes", () => {
   const storage = memoryStorage();
   const course = courses[0];
-  const options = { storage };
+  const options = { storage, course: courses[0] };
   assert.equal(saveQuiz("student", course.id, 90, options).ok, false);
   enrol("student", course.id, options);
   for (const score of [0, 80, 30]) assert.equal(saveQuiz("student", course.id, score, options).ok, true);
@@ -106,7 +106,7 @@ test("corrupted state recovers valid records and backs up the original before a 
   assert.deepEqual(getState("student", storage), {});
   assert.ok(getLearningSnapshot("student", storage).warning);
   assert.equal(storage.getItem(key), "broken-json");
-  assert.equal(enrol("student", courses[0].id, { storage }).ok, true);
+  assert.equal(enrol("student", courses[0].id, { storage, course: courses[0] }).ok, true);
   assert.equal(storage.getItem(`${key}:recovery`), "broken-json");
   const record = getState("student", storage)[courses[0].id];
   storage.setItem(key, JSON.stringify({ [courses[0].id]: { ...record, completedLectureIds: ["one", "one", null], activityDates: ["2026-02-30", "2026-12-12"] }, broken: { enrolledAt: "invalid" } }));

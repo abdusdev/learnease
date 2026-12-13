@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { courses } from '../../../testFixtures/courses.js';
 import { draftToCourse, moveLesson, newCourseDraft, validateCourseDraft } from './courseDraft.js';
 
 test('course drafts reject broken lessons and unsafe images before preview', () => {
@@ -10,7 +11,7 @@ test('course drafts reject broken lessons and unsafe images before preview', () 
   assert.ok(validateCourseDraft(draft)['0.url']);
   assert.ok(validateCourseDraft(draft)['0.minutes']);
   assert.ok(validateCourseDraft(draft).image);
-  draft.image = 'https://example.com/course.jpg'; draft.lessons[0].url = 'https://youtu.be/PkZNo7MFNFg'; draft.lessons[0].minutes = '2.5';
+  draft.quiz = structuredClone(courses[0].quiz); draft.image = 'https://example.com/course.jpg'; draft.lessons[0].url = 'https://youtu.be/PkZNo7MFNFg'; draft.lessons[0].minutes = '2.5';
   assert.deepEqual(validateCourseDraft(draft), {});
   const course = draftToCourse(draft, { id: 'teacher-1', fullName: 'Teacher' });
   assert.equal(course.courseContent[0].chapterContent[0].durationSeconds, 150);

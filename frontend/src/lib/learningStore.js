@@ -1,6 +1,6 @@
-import { courses as builtInCourses } from "../data/courses.js";
 import { courseLessons } from "../features/courses/lib/courseOverview.js";
 import { QUIZ_PASS_PERCENT } from "./learningRules.js";
+import { getCourseQuiz } from './courseQuiz.js';
 
 // Keep Home's existing history key intact; course learning uses the key below.
 const keyFor = (userId) => `learnease.learning.v1.${userId}`;
@@ -140,7 +140,7 @@ function changeLearning(userId, update, options = {}) {
 }
 
 function resolveCourse(courseId, options = {}) {
-  const course = options.course || builtInCourses.find((item) => item.id === courseId);
+  const course = options.course;
   return safeId(courseId) && course?.id === courseId ? course : null;
 }
 
@@ -221,7 +221,7 @@ export const nextLecture = (course, record) => learningLessons(course).find((les
 export function certificateStatus(course, record) {
   const progress = progressSummary(course, record);
   const enrolled = Boolean(record && validTime(record.enrolledAt));
-  const quizPassed = Number.isFinite(record?.quizBest) && record.quizBest >= QUIZ_PASS_PERCENT && record.quizBest <= 100;
+  const quizPassed = getCourseQuiz(course).length > 0 && Number.isFinite(record?.quizBest) && record.quizBest >= QUIZ_PASS_PERCENT && record.quizBest <= 100;
   const lessonsComplete = progress.total > 0 && progress.completed === progress.total;
   return { ...progress, enrolled, remaining: progress.total - progress.completed, quizPassed, lessonsComplete, eligible: enrolled && lessonsComplete && quizPassed };
 }

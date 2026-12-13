@@ -5,7 +5,7 @@ import { userRole } from '../../lib/userRole.js';
 
 export default function Footer() {
   const { user } = useUser();
-  const links = [['Home', '/'], ['Courses', '/courselist'], ['My Learning', '/my-learning'], ['My Planner', '/planner'], ...(userRole(user) === 'teacher' ? [['Teach', '/teacher']] : []), ['About', '/about']];
+  const links = [['Home', '/'], ['Courses', '/courselist'], ...(userRole(user) === 'teacher' ? [['Your courses', '/teacher']] : [['My Learning', '/my-learning'], ['My Planner', '/planner']]), ['About', '/about']];
   return <footer className="mt-10 border-t border-outline bg-surface px-6 py-6 text-ink">
     <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
       <div><p className="mb-1 text-xl font-bold">LearnEase</p><p className="text-sm text-muted">Learn coding, plan your study time and track your progress.</p></div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { userRole } from '../../../lib/userRole.js';
 import { useUser } from '@clerk/clerk-react';
 import { toast } from 'react-toastify';
 import { getTimetable } from '../../../services/timetable.service.js';
@@ -84,5 +85,5 @@ function ReminderSession({ userId, children }) {
 // Mounted once outside route/hidden-tool boundaries; no permission request on load.
 export default function ClassNotification({ children }) {
   const { user } = useUser();
-  return <ReminderSession userId={user?.id ?? null}>{children}</ReminderSession>;
+  return <ReminderSession userId={userRole(user) === 'student' ? user.id : null}>{children}</ReminderSession>;
 }

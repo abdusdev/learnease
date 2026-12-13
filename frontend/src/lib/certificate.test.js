@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { certificateStatus, enrol, getLearningSnapshot, getState, issueCertificate, markComplete, saveQuiz, unmark } from "./learningStore.js";
-import { courses } from "../data/courses.js";
+import { courses } from "../testFixtures/courses.js";
 
 test("certificate eligibility requires enrolment, every actual lesson and a saved passing score", () => {
   const course = courses[0];

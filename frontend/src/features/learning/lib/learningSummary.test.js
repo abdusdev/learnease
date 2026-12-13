@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { learningSummary } from "./learningSummary.js";
-import { courses } from "../../../data/courses.js";
+import { courses } from "../../../testFixtures/courses.js";
 
 test("summary counts current valid lessons/requirements and saved certificate issuance, including locked rechecks", () => {
   const first = courses[0], second = courses[1];
